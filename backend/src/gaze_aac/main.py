@@ -22,6 +22,7 @@ from .api.routes import expansion as expansion_routes
 from .api.routes import health as health_routes
 from .api.ws import router as ws_router
 from .config import get_settings
+from .gaze.display import resolve_screen_width
 from .nlp.expander import ExpansionService, build_provider
 from .nlp.schemes import warm_up_schemes
 from .utils.logging import get_logger, setup_logging
@@ -39,12 +40,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # S4 geri kontrolü Zemberek'i kullanır; yüklemesi ilk isteğe kalmasın.
     warm_up_schemes()
     app.state.expansion = ExpansionService(provider, max_refills=settings.expander_max_refills)
+    # Windows'a sorulur ve önbelleğe alınır; ilk bağlantı beklemesin.
+    screen = resolve_screen_width(settings)
 
     logger.info(
-        "Hazır | bakış kaynağı=%s | genişletici=%s | dwell=%d ms",
+        "Hazır | bakış kaynağı=%s | genişletici=%s | dwell=%d ms | ekran=%g cm (%s)",
         settings.gaze_source,
         settings.expander_provider,
         settings.dwell_ms,
+        screen.cm,
+        screen.source,
     )
     yield
     logger.info("Kapanıyor")

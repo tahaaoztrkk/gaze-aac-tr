@@ -52,7 +52,15 @@ class Settings(BaseSettings):
     screen_distance_cm: float = Field(
         default=60.0, description="Göz–ekran mesafesi; dereceye çevirmede kullanılır"
     )
-    screen_width_cm: float = Field(default=34.5, description="Ekranın fiziksel genişliği")
+    screen_width_cm: float | None = Field(
+        default=None,
+        gt=0,
+        description="Ekranın fiziksel genişliği. Boşsa Windows'tan otomatik okunur "
+        "(gaze/display.py); cetvelle ölçülen değer yazılırsa o kullanılır.",
+    )
+    screen_width_fallback_cm: float = Field(
+        default=34.5, gt=0, description="Otomatik okuma da yapılamazsa kullanılan genişlik"
+    )
 
     # Genişletici
     expander_provider: ExpanderProvider = "mock"

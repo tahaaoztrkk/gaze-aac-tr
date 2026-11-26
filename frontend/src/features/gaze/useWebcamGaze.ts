@@ -70,8 +70,20 @@ export interface CalibrationCheck {
   /** Ekran ölçüsü bilinmiyorsa `null`. */
   thetaDeg: number | null;
   keyShortCm: number | null;
+  /** Hesapta kullanılan ekran genişliği ve kaynağı (sunucudan). */
+  screenWidthCm: number | null;
+  screenWidthSource: ScreenWidthSource | null;
   /** Son kabulden beri kaçıncı kalibrasyon (1'den başlar). */
   attempt: number;
+}
+
+/** env: SCREEN_WIDTH_CM · auto: Windows'tan okundu · default: okunamadı (güvenilmez). */
+export type ScreenWidthSource = 'env' | 'auto' | 'default';
+
+export interface ScreenSize {
+  widthCm: number;
+  widthSource: ScreenWidthSource;
+  distanceCm: number;
 }
 
 /** Kalibrasyon ekranının çizeceği her şey. */
@@ -122,7 +134,7 @@ interface Options {
   sending: boolean;
   onSample: (sample: RawGazeSample) => void;
   /** Ekranın fiziksel ölçüsü (sunucudan, `ready`); yoksa hata dereceye çevrilemez. */
-  screen: { widthCm: number; distanceCm: number } | null;
+  screen: ScreenSize | null;
   /** Bir tuşun normalize boyutu; θ bundan hesaplanır. */
   keySize: { width: number; height: number };
 }
@@ -151,7 +163,7 @@ function currentWindow() {
   return { width: window.innerWidth, height: window.innerHeight };
 }
 
-function geometry(screen: { widthCm: number; distanceCm: number }): ScreenGeometry {
+function geometry(screen: ScreenSize): ScreenGeometry {
   return {
     widthCm: screen.widthCm,
     distanceCm: screen.distanceCm,
@@ -431,6 +443,8 @@ export function useWebcamGaze({
         result: geo ? validationError(model, groups, geo) : null,
         thetaDeg: theta?.thetaDeg ?? null,
         keyShortCm: theta?.keyShortCm ?? null,
+        screenWidthCm: known?.widthCm ?? null,
+        screenWidthSource: known?.widthSource ?? null,
         attempt,
       });
       setView(null);

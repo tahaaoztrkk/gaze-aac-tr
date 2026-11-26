@@ -108,7 +108,12 @@ kenarı (`layout.ts` `KEY_SIZE`'dan hesaplanır; ön kayıt k'nın deney ekranı
 cetvelle doğrulanmasını ister). Deneme sayacı son kabulden beri sayar (en
 fazla 3: ilk + 2 yeniden); karar deneyi yürütenindir, arayüz zorlamaz.
 Ekran ölçüleri sunucudan `ready.screen_width_cm` / `ready.screen_distance_cm`
-ile gelir (ayar tek yerde: `backend/.env`).
+ile gelir. Tarayıcı fiziksel boyutu bilemediği için genişliği sunucu bulur
+(`gaze/display.py`): `SCREEN_WIDTH_CM` yazılıysa o, değilse Windows WMI
+(`WmiMonitorBasicDisplayParams`, tam cm, açılışta bir kez, tek etkin monitör
+şartı), o da olmazsa `SCREEN_WIDTH_FALLBACK_CM`; kaynak `screen_width_source`
+ile gider ve sonuç ekranında yazar. Testler `conftest.py`'de
+`SCREEN_WIDTH_CM`'i sabitler, Windows'a sormaz.
 
 Eksikler: doğrulama sonucu yalnızca ekranda; deney kaydına girmesi K4a
 (`calibration_sample.purpose: "validate"`) ile olacak. Kalibrasyon tarayıcı

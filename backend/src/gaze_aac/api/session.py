@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 
 from ..config import Settings
 from ..gaze.calibration import CalibrationError, GazeMapper
+from ..gaze.display import resolve_screen_width
 from ..gaze.dwell import DwellDetector, DwellEvent
 from ..gaze.filters import GazeSmoother
 from ..schemas.gaze import CalibrationReport, CalibrationSample, GazeTarget
@@ -88,7 +89,7 @@ class GazeSession:
             self.calibration_samples,
             screen_width_px=self.screen_width,
             screen_height_px=self.screen_height,
-            screen_width_cm=self.settings.screen_width_cm,
+            screen_width_cm=resolve_screen_width(self.settings).cm,
             distance_cm=self.settings.screen_distance_cm,
         )
 

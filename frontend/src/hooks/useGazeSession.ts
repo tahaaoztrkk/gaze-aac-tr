@@ -16,6 +16,13 @@ import type {
   ServerStudyPlan,
 } from '@/types/messages';
 
+export interface ScreenInfo {
+  widthCm: number;
+  /** env: elle yazıldı · auto: Windows'tan okundu · default: okunamadı. */
+  widthSource: 'env' | 'auto' | 'default';
+  distanceCm: number;
+}
+
 export interface SessionState {
   connection: ConnectionState;
   sessionId: string | null;
@@ -23,7 +30,7 @@ export interface SessionState {
   expanderProvider: string | null;
   dwellMs: number;
   /** Ekranın fiziksel ölçüleri (backend/.env); kalibrasyon hatasını dereceye çevirmek için. */
-  screen: { widthCm: number; distanceCm: number } | null;
+  screen: ScreenInfo | null;
   gaze: { x: number; y: number } | null;
   dwellTargetId: string | null;
   dwellProgress: number;
@@ -96,6 +103,7 @@ export function useGazeSession(
               dwellMs: message.dwell_ms,
               screen: {
                 widthCm: message.screen_width_cm,
+                widthSource: message.screen_width_source,
                 distanceCm: message.screen_distance_cm,
               },
             }));

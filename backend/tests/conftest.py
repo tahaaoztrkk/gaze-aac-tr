@@ -9,6 +9,8 @@ import pytest
 # Testler hiçbir zaman model indirmemeli: sağlayıcı sabitlenir.
 os.environ.setdefault("EXPANDER_PROVIDER", "mock")
 os.environ.setdefault("GAZE_SOURCE", "mouse")
+# Testler Windows'a ekran sormasın (yavaş ve makineye bağlı): genişlik sabit.
+os.environ.setdefault("SCREEN_WIDTH_CM", "34.5")
 
 
 @pytest.fixture(autouse=True)

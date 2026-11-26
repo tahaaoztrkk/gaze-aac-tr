@@ -114,7 +114,7 @@ export function verdictOf(check: CalibrationCheck): Verdict {
 function CheckResult({ gaze }: Props) {
   const check = gaze.check;
   if (!check) return null;
-  const { result, thetaDeg, keyShortCm, attempt } = check;
+  const { result, thetaDeg, keyShortCm, attempt, screenWidthCm, screenWidthSource } = check;
   const verdict = verdictOf(check);
 
   return (
@@ -150,7 +150,13 @@ function CheckResult({ gaze }: Props) {
       )}
       {result && thetaDeg === null && (
         <p className="calibration__error">
-          Ekran ölçüsü bilinmiyor: sunucuda SCREEN_WIDTH_CM ayarlı mı?
+          Ekran ölçüsü bilinmiyor: sunucuya bağlı mısınız?
+        </p>
+      )}
+      {screenWidthSource === 'default' && (
+        <p className="calibration__error">
+          Ekran genişliği otomatik okunamadı; varsayılan {fmt(screenWidthCm ?? 0)} cm kullanıldı,
+          derece güvenilmez. Ekranı cetvelle ölçüp backend/.env içine SCREEN_WIDTH_CM yazın.
         </p>
       )}
 
@@ -158,6 +164,13 @@ function CheckResult({ gaze }: Props) {
         <p className="calibration__details">
           Yatay {fmt(result.horizontalDeg)}° · dikey {fmt(result.verticalDeg)}° · medyan{' '}
           {fmt(result.medianDeg)}° · {result.frames} kare ({result.skipped} kırpış atlandı)
+          {screenWidthCm !== null && screenWidthSource !== 'default' && (
+            <>
+              <br />
+              Ekran genişliği {fmt(screenWidthCm)} cm (
+              {screenWidthSource === 'auto' ? "Windows'tan otomatik okundu" : 'elle girildi'}).
+            </>
+          )}
           {keyShortCm !== null && (
             <>
               <br />θ, tuşun kısa kenarından ({fmt(keyShortCm)} cm) hesaplandı; deney ekranında

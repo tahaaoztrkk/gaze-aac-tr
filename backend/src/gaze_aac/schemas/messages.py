@@ -171,8 +171,12 @@ class ServerReady(_Message):
     expander_provider: str
     dwell_ms: int
     screen_width_cm: float = Field(
-        description="Ekranın fiziksel genişliği (SCREEN_WIDTH_CM); "
+        description="Ekranın fiziksel genişliği, cm; "
         "tarayıcı içi kalibrasyon hatasını dereceye çevirmek için",
+    )
+    screen_width_source: Literal["env", "auto", "default"] = Field(
+        description="Genişliğin kaynağı: env (SCREEN_WIDTH_CM), auto (Windows'tan okundu), "
+        "default (okunamadı, SCREEN_WIDTH_FALLBACK_CM; güvenilmez)",
     )
     screen_distance_cm: float = Field(
         description="Göz–ekran mesafesi (SCREEN_DISTANCE_CM)",

@@ -20,6 +20,7 @@ import { useEffect, useRef } from 'react';
 import {
   useWebcamGaze,
   type RawGazeSample,
+  type ScreenSize,
   type WebcamGaze,
 } from '@/features/gaze/useWebcamGaze';
 
@@ -35,7 +36,7 @@ interface Options {
   /** Örnek gönderilsin mi (ör. bağlantı açıkken). Kamera bundan bağımsız açık kalır. */
   enabled?: boolean;
   /** Kamera modu: ekranın fiziksel ölçüsü (`ready`'den) ve tuş boyutu, doğrulama hatası için. */
-  screen?: { widthCm: number; distanceCm: number } | null;
+  screen?: ScreenSize | null;
   keySize?: { width: number; height: number };
 }
 

@@ -134,8 +134,10 @@ export interface ServerReady {
   gaze_source: string;
   expander_provider: string;
   dwell_ms: number;
-  /** Ekranın fiziksel genişliği (SCREEN_WIDTH_CM); tarayıcı içi kalibrasyon hatasını dereceye çevirmek için */
+  /** Ekranın fiziksel genişliği, cm; tarayıcı içi kalibrasyon hatasını dereceye çevirmek için */
   screen_width_cm: number;
+  /** Genişliğin kaynağı: env (SCREEN_WIDTH_CM), auto (Windows'tan okundu), default (okunamadı, SCREEN_WIDTH_FALLBACK_CM; güvenilmez) */
+  screen_width_source: string;
   /** Göz–ekran mesafesi (SCREEN_DISTANCE_CM) */
   screen_distance_cm: number;
 }
