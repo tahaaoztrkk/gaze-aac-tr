@@ -34,10 +34,22 @@ interface Options {
   hz?: number;
   /** Örnek gönderilsin mi (ör. bağlantı açıkken). Kamera bundan bağımsız açık kalır. */
   enabled?: boolean;
+  /** Kamera modu: ekranın fiziksel ölçüsü (`ready`'den) ve tuş boyutu, doğrulama hatası için. */
+  screen?: { widthCm: number; distanceCm: number } | null;
+  keySize?: { width: number; height: number };
 }
 
+const NO_KEY = { width: 0, height: 0 };
+
 /** Fare modunda da döner; kamera kapalıyken `phase === 'off'`. */
-export function useGazeSource({ kind, onSample, hz = 30, enabled = true }: Options): WebcamGaze {
+export function useGazeSource({
+  kind,
+  onSample,
+  hz = 30,
+  enabled = true,
+  screen = null,
+  keySize = NO_KEY,
+}: Options): WebcamGaze {
   // Geri çağrıyı ref'te tut: her render'da efekti yeniden kurmak,
   // örnekleme zamanlayıcısını sıfırlar ve akışı kesintiye uğratır.
   const callbackRef = useRef(onSample);
@@ -75,5 +87,7 @@ export function useGazeSource({ kind, onSample, hz = 30, enabled = true }: Optio
     enabled: kind === 'webcam',
     sending: enabled,
     onSample: (sample) => callbackRef.current(sample),
+    screen,
+    keySize,
   });
 }

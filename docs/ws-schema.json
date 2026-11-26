@@ -552,13 +552,25 @@
         "dwell_ms": {
           "title": "Dwell Ms",
           "type": "integer"
+        },
+        "screen_width_cm": {
+          "description": "Ekranın fiziksel genişliği (SCREEN_WIDTH_CM); tarayıcı içi kalibrasyon hatasını dereceye çevirmek için",
+          "title": "Screen Width Cm",
+          "type": "number"
+        },
+        "screen_distance_cm": {
+          "description": "Göz–ekran mesafesi (SCREEN_DISTANCE_CM)",
+          "title": "Screen Distance Cm",
+          "type": "number"
         }
       },
       "required": [
         "session_id",
         "gaze_source",
         "expander_provider",
-        "dwell_ms"
+        "dwell_ms",
+        "screen_width_cm",
+        "screen_distance_cm"
       ],
       "title": "ServerReady",
       "type": "object"

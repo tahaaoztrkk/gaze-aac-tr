@@ -3,14 +3,20 @@
  *
  * Kalibrasyon tam ekran yapılır; klavye de aynı pencere boyutunda kullanılmalı
  * (K4d). Akış ?bakis ile aynı: baş sabitken 9 nokta, sonra dört baş pozunda
- * beşer nokta. Doğrulama noktaları ve derece cinsinden hata ayrı bir adımda
- * eklenecek (Görev 2).
+ * beşer nokta. Sonra modele girmeyen 6 doğrulama noktasında hata ölçülür ve
+ * derece olarak θ ile karşılaştırılır (ön kayıt: θ = atan((k/2)/mesafe)).
+ * Deneyi yürüten sonucu not formuna yazar; kabul ya da yeniden kalibrasyon
+ * kararı onundur, arayüz yalnızca sayar ve gösterir.
  *
  * İmleç durduğunda nedeni yazılır: sessizce donmak en kötüsü.
  */
 
 import type { HoldReason } from '@/features/gaze/browserGaze';
-import type { WebcamGaze } from '@/features/gaze/useWebcamGaze';
+import {
+  MAX_CALIBRATION_ATTEMPTS,
+  type CalibrationCheck,
+  type WebcamGaze,
+} from '@/features/gaze/useWebcamGaze';
 
 interface Props {
   gaze: WebcamGaze;
@@ -48,7 +54,13 @@ export function CalibrationScreen({ gaze }: Props) {
     );
   }
 
+  if (phase === 'validated') {
+    return <CheckResult gaze={gaze} />;
+  }
+
   const point = view?.point ?? null;
+  const label =
+    phase === 'recentering' ? 'Ortalama' : phase === 'validating' ? 'Doğrulama' : 'Kalibrasyon';
   return (
     <div className="calibration">
       {view?.pose && (
@@ -80,9 +92,89 @@ export function CalibrationScreen({ gaze }: Props) {
       )}
 
       <p className="calibration__footer">
-        {phase === 'recentering' ? 'Ortalama' : 'Kalibrasyon'} · adım {view?.step ?? 0}/
-        {view?.totalSteps ?? 0} · Esc: iptal
+        {label} · adım {view?.step ?? 0}/{view?.totalSteps ?? 0} · Esc: iptal
       </p>
+    </div>
+  );
+}
+
+/** Ondalık virgülle: 2.345 → "2,3". */
+function fmt(value: number, digits = 1): string {
+  return value.toFixed(digits).replace('.', ',');
+}
+
+type Verdict = 'pass' | 'fail' | 'exclude' | 'unknown';
+
+export function verdictOf(check: CalibrationCheck): Verdict {
+  if (!check.result || check.thetaDeg === null) return 'unknown';
+  if (check.result.meanDeg <= check.thetaDeg) return 'pass';
+  return check.attempt >= MAX_CALIBRATION_ATTEMPTS ? 'exclude' : 'fail';
+}
+
+function CheckResult({ gaze }: Props) {
+  const check = gaze.check;
+  if (!check) return null;
+  const { result, thetaDeg, keyShortCm, attempt } = check;
+  const verdict = verdictOf(check);
+
+  return (
+    <div className="calibration calibration--setup calibration--result">
+      <h2>Kalibrasyon sonucu</h2>
+      <p className="calibration__dim">
+        Deneme {attempt}/{MAX_CALIBRATION_ATTEMPTS} · sonucu not formuna yazın
+      </p>
+
+      {result ? (
+        <p className="calibration__score">
+          Ortalama hata: <strong>{fmt(result.meanDeg)}°</strong>
+          {thetaDeg !== null && <> · sınır θ: {fmt(thetaDeg)}°</>}
+        </p>
+      ) : (
+        <p className="calibration__error">
+          Hata ölçülemedi: bir doğrulama noktasında geçerli kare yok (gözler kapalı mıydı?).
+        </p>
+      )}
+
+      {verdict === 'pass' && <p className="calibration__ok">✓ Sınırın altında.</p>}
+      {verdict === 'fail' && (
+        <p className="calibration__error">
+          ✗ Sınırın üstünde: yeniden kalibre edin (kalan hak:{' '}
+          {MAX_CALIBRATION_ATTEMPTS - attempt}).
+        </p>
+      )}
+      {verdict === 'exclude' && (
+        <p className="calibration__error">
+          ✗ {MAX_CALIBRATION_ATTEMPTS}. denemede de sınır aşıldı. Ön kayıt kuralına göre katılımcı
+          iki koşuldan da dışlanır.
+        </p>
+      )}
+      {result && thetaDeg === null && (
+        <p className="calibration__error">
+          Ekran ölçüsü bilinmiyor: sunucuda SCREEN_WIDTH_CM ayarlı mı?
+        </p>
+      )}
+
+      {result && (
+        <p className="calibration__details">
+          Yatay {fmt(result.horizontalDeg)}° · dikey {fmt(result.verticalDeg)}° · medyan{' '}
+          {fmt(result.medianDeg)}° · {result.frames} kare ({result.skipped} kırpış atlandı)
+          {keyShortCm !== null && (
+            <>
+              <br />θ, tuşun kısa kenarından ({fmt(keyShortCm)} cm) hesaplandı; deney ekranında
+              cetvelle doğrulayın.
+            </>
+          )}
+        </p>
+      )}
+
+      <div className="calibration__actions">
+        <button type="button" onClick={gaze.calibrate}>
+          Yeniden kalibre et (K)
+        </button>
+        <button type="button" className="calibration__secondary" onClick={gaze.accept}>
+          Devam et (Enter)
+        </button>
+      </div>
     </div>
   );
 }

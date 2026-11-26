@@ -93,12 +93,26 @@ tahmin edilen nokta mevcut `gaze` mesajıyla gider. Protokol değişmedi;
 yumuşatma yalnızca sunucuda yapılır (tarayıcıda ikinci kez yapılmaz).
 Kırpışta, yüz yokken, baş aralık dışındayken ya da pencere boyutu
 kalibrasyondakinden farklıyken örnek gönderilmez ve neden ekrana yazılır.
-Kısayollar: Boşluk ortala, K yeniden kalibre et, Esc kalibrasyonu bırak.
-`browserGaze.ts`'deki sayılar ve kurallar `?bakis` (`GazeLive.tsx`) ile aynı
-tutulur; biri değişirse diğeri gözden geçirilir.
+Kısayollar: Boşluk ortala, K yeniden kalibre et, Esc süren akışı bırak,
+sonuç ekranında Enter kabul et. `browserGaze.ts`'deki sayılar ve kurallar
+`?bakis` (`GazeLive.tsx`) ile aynı tutulur; biri değişirse diğeri gözden
+geçirilir.
 
-Eksikler: doğrulama noktaları ve derece cinsinden hata yok; kalibrasyon
-tarayıcı belleğinde olduğu için `?deney`'e geçiş (sayfa yenilenir) onu siler.
+**Kalibrasyon doğrulaması.** Model kurulunca modele girmeyen 6 doğrulama
+noktası (`VALIDATION_POINTS`, kalibrasyon noktalarına denk gelmez) gösterilir;
+`validationError` kare başına açısal hatanın ortalamasını (ön kayıt ölçütü),
+yatay/dikey ayrımını ve nokta başına hatayı `gaze_accuracy.py` ile aynı
+yöntemle hesaplar (cm/px = `SCREEN_WIDTH_CM` / `window.screen.width`). Sonuç
+ekranı hatayı θ ile karşılaştırır: θ = atan((k/2)/mesafe), k = tuşun kısa
+kenarı (`layout.ts` `KEY_SIZE`'dan hesaplanır; ön kayıt k'nın deney ekranında
+cetvelle doğrulanmasını ister). Deneme sayacı son kabulden beri sayar (en
+fazla 3: ilk + 2 yeniden); karar deneyi yürütenindir, arayüz zorlamaz.
+Ekran ölçüleri sunucudan `ready.screen_width_cm` / `ready.screen_distance_cm`
+ile gelir (ayar tek yerde: `backend/.env`).
+
+Eksikler: doğrulama sonucu yalnızca ekranda; deney kaydına girmesi K4a
+(`calibration_sample.purpose: "validate"`) ile olacak. Kalibrasyon tarayıcı
+belleğinde olduğu için `?deney`'e geçiş (sayfa yenilenir) onu siler.
 İlk gerçek kamera denemesinde (26 Kasım, Yusuf) zincir uçtan uca çalıştı ama
 imleç dikeyde kayıyor (ör. "j k l m" yerine hemen altındaki "Boşluk"). Bu,
 10–13 Kasım ölçümlerindeki dikey hatayla uyumlu; ayrıca ana uygulamada ızgara

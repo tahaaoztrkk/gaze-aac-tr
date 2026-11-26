@@ -353,6 +353,8 @@ async def gaze_socket(websocket: WebSocket) -> None:
                 gaze_source=settings.gaze_source,
                 expander_provider=expansion.provider_name,
                 dwell_ms=settings.dwell_ms,
+                screen_width_cm=settings.screen_width_cm,
+                screen_distance_cm=settings.screen_distance_cm,
             ),
         )
 

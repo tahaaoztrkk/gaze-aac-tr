@@ -22,6 +22,8 @@ export interface SessionState {
   gazeSource: string | null;
   expanderProvider: string | null;
   dwellMs: number;
+  /** Ekranın fiziksel ölçüleri (backend/.env); kalibrasyon hatasını dereceye çevirmek için. */
+  screen: { widthCm: number; distanceCm: number } | null;
   gaze: { x: number; y: number } | null;
   dwellTargetId: string | null;
   dwellProgress: number;
@@ -41,6 +43,7 @@ const INITIAL: SessionState = {
   gazeSource: null,
   expanderProvider: null,
   dwellMs: 700,
+  screen: null,
   gaze: null,
   dwellTargetId: null,
   dwellProgress: 0,
@@ -91,6 +94,10 @@ export function useGazeSession(
               gazeSource: message.gaze_source,
               expanderProvider: message.expander_provider,
               dwellMs: message.dwell_ms,
+              screen: {
+                widthCm: message.screen_width_cm,
+                distanceCm: message.screen_distance_cm,
+              },
             }));
             break;
 

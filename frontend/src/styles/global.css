@@ -475,6 +475,34 @@ button {
   cursor: default;
 }
 
+.calibration--result {
+  justify-content: center;
+  padding-top: 0;
+}
+
+.calibration__score {
+  font-size: 40px !important;
+}
+
+.calibration__ok {
+  color: var(--ok);
+}
+
+.calibration__details {
+  font-size: 18px !important;
+  color: var(--text-dim);
+}
+
+.calibration__actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.calibration--setup .calibration__secondary {
+  background: var(--surface-hover);
+}
+
 .calibration__pose,
 .calibration__hint {
   position: absolute;

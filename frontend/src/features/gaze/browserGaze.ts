@@ -52,6 +52,20 @@ export const RECENTER_POINTS: readonly [Point, Point] = [
   [0.85, 0.85],
 ];
 
+/**
+ * Doğrulama noktaları: modele GİRMEZ, yalnızca hatayı ölçer. Kalibrasyon
+ * noktalarına (0,1 / 0,5 / 0,9) denk gelmez, yoksa ölçülen şey ezber olur.
+ * Çoğu klavyenin bulunduğu alt üçte ikide.
+ */
+export const VALIDATION_POINTS: readonly Point[] = [
+  [0.3, 0.25],
+  [0.7, 0.25],
+  [0.2, 0.6],
+  [0.8, 0.6],
+  [0.35, 0.8],
+  [0.65, 0.8],
+];
+
 /** Kalibrasyonda bu kadar az örnek kalırsa model kurulmaz. */
 export const MIN_SAMPLES = 12;
 /** Kalibrasyonda bu güvenin altındaki kareler örneğe girmez. */
@@ -121,6 +135,8 @@ export interface WindowSize {
 export class BrowserGazeModel {
   private readonly model: LinearGazeModel;
   private readonly gate: BlinkGate;
+  /** Kırpış eşiği (göz açıklığı); doğrulamada kırpış karelerini elemek için. */
+  readonly blinkThreshold: number;
   private correction: AxisCorrection;
   private headRange: Range;
   private headBaseline: { yaw: number; pitch: number };
@@ -130,7 +146,7 @@ export class BrowserGazeModel {
 
   private constructor(
     model: LinearGazeModel,
-    gate: BlinkGate,
+    threshold: number,
     correction: AxisCorrection,
     headRange: Range,
     headBaseline: { yaw: number; pitch: number },
@@ -138,7 +154,8 @@ export class BrowserGazeModel {
     sampleCount: number,
   ) {
     this.model = model;
-    this.gate = gate;
+    this.gate = new BlinkGate(threshold);
+    this.blinkThreshold = threshold;
     this.correction = correction;
     this.headRange = headRange;
     this.headBaseline = headBaseline;
@@ -180,7 +197,7 @@ export class BrowserGazeModel {
 
     return new BrowserGazeModel(
       model,
-      new BlinkGate(threshold),
+      threshold,
       { gainX: fx.gain, offsetX: fx.offset, gainY: fy.gain, offsetY: fy.offset },
       headRange,
       baseline,
@@ -190,7 +207,7 @@ export class BrowserGazeModel {
   }
 
   /** Kırpılmamış, düzeltilmiş tahmin (kırpış ve baş denetimi olmadan). */
-  private project(features: readonly number[]): [number, number] {
+  project(features: readonly number[]): [number, number] {
     const [rawX, rawY] = predictLinear(this.model, features);
     const { gainX, offsetX, gainY, offsetY } = this.correction;
     return [rawX * gainX + offsetX, rawY * gainY + offsetY];
@@ -266,6 +283,119 @@ export function sameWindow(a: WindowSize, b: WindowSize): boolean {
     Math.abs(a.width - b.width) <= a.width * WINDOW_TOLERANCE &&
     Math.abs(a.height - b.height) <= a.height * WINDOW_TOLERANCE
   );
+}
+
+// --- Doğrulama: derece cinsinden hata --------------------------------------
+
+/** Ekranın fiziksel ölçüsü ve tarayıcıdaki karşılığı. */
+export interface ScreenGeometry {
+  /** Ekranın görünen fiziksel genişliği, cm (backend SCREEN_WIDTH_CM). */
+  widthCm: number;
+  /** Göz–ekran mesafesi, cm (backend SCREEN_DISTANCE_CM). */
+  distanceCm: number;
+  /** Ekranın CSS piksel genişliği (window.screen.width): cm/px buradan. */
+  screenWidthPx: number;
+  /** Kalibrasyon penceresi, CSS piksel (normalize koordinatların paydası). */
+  windowWidthPx: number;
+  windowHeightPx: number;
+}
+
+export interface ValidationResult {
+  /** Kare başına açısal hatanın ortalaması (ön kayıttaki ölçüt). */
+  meanDeg: number;
+  medianDeg: number;
+  /** Yatay ve dikey hatanın mutlak ortalaması, derece. */
+  horizontalDeg: number;
+  verticalDeg: number;
+  /** Nokta başına ortalama tahminin hatası: titreşim çıkınca kalan kayma. */
+  pointDeg: number[];
+  frames: number;
+  /** Kırpış yüzünden atlanan kareler. */
+  skipped: number;
+}
+
+function toDeg(cm: number, distanceCm: number): number {
+  return (Math.atan2(cm, distanceCm) * 180) / Math.PI;
+}
+
+/**
+ * Doğrulama noktalarındaki hata (gaze_accuracy.py ile aynı yöntem).
+ *
+ * Tahmin kırpılmaz ve baş aralığı denetlenmez: amaç hatayı dürüstçe
+ * ölçmek. Yalnızca kırpış kareleri atlanır. Bir noktada hiç geçerli kare
+ * yoksa `null` döner (ölçüm yapılamadı).
+ */
+export function validationError(
+  model: BrowserGazeModel,
+  groups: ReadonlyArray<{ target: Point; samples: readonly GazeSample[] }>,
+  screen: ScreenGeometry,
+): ValidationResult | null {
+  const cmPerPx = screen.widthCm / screen.screenWidthPx;
+  const widthCm = screen.windowWidthPx * cmPerPx;
+  const heightCm = screen.windowHeightPx * cmPerPx;
+
+  const errors: number[] = [];
+  const horizontal: number[] = [];
+  const vertical: number[] = [];
+  const pointDeg: number[] = [];
+  let skipped = 0;
+
+  for (const { target, samples } of groups) {
+    const kept = samples.filter((sample) => {
+      const ok = openness(sample.features) >= model.blinkThreshold;
+      if (!ok) skipped += 1;
+      return ok;
+    });
+    if (kept.length === 0) return null;
+
+    let sumX = 0;
+    let sumY = 0;
+    for (const sample of kept) {
+      const [x, y] = model.project(sample.features);
+      const dx = (x - target[0]) * widthCm;
+      const dy = (y - target[1]) * heightCm;
+      errors.push(toDeg(Math.hypot(dx, dy), screen.distanceCm));
+      horizontal.push(toDeg(Math.abs(dx), screen.distanceCm));
+      vertical.push(toDeg(Math.abs(dy), screen.distanceCm));
+      sumX += x;
+      sumY += y;
+    }
+    const mx = (sumX / kept.length - target[0]) * widthCm;
+    const my = (sumY / kept.length - target[1]) * heightCm;
+    pointDeg.push(toDeg(Math.hypot(mx, my), screen.distanceCm));
+  }
+  if (errors.length === 0) return null;
+
+  const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
+  return {
+    meanDeg: mean(errors),
+    medianDeg: median(errors),
+    horizontalDeg: mean(horizontal),
+    verticalDeg: mean(vertical),
+    pointDeg,
+    frames: errors.length,
+    skipped,
+  };
+}
+
+/**
+ * Ön kayıttaki eşik: θ = atan((k/2) / mesafe), k = tuşun kısa kenarı (cm).
+ *
+ * `keyWidth`/`keyHeight` normalize (pencereye göre). Buradan çıkan değer
+ * yalnızca bir tahmindir; ön kayıt k'nın deney ekranında cetvelle
+ * ölçülmesini ister.
+ */
+export function thresholdDeg(
+  keyWidth: number,
+  keyHeight: number,
+  screen: ScreenGeometry,
+): { thetaDeg: number; keyShortCm: number } {
+  const cmPerPx = screen.widthCm / screen.screenWidthPx;
+  const keyShortCm = Math.min(
+    keyWidth * screen.windowWidthPx * cmPerPx,
+    keyHeight * screen.windowHeightPx * cmPerPx,
+  );
+  return { thetaDeg: toDeg(keyShortCm / 2, screen.distanceCm), keyShortCm };
 }
 
 // --- Baş pozu onayı --------------------------------------------------------

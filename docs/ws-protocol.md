@@ -81,7 +81,7 @@ böylece farklı çözünürlükler arasında taşınabilir kalır.
 
 | type | Ne zaman | Alanlar |
 | --- | --- | --- |
-| `ready` | `hello` sonrası | `session_id`, `gaze_source`, `expander_provider`, `dwell_ms` |
+| `ready` | `hello` sonrası | `session_id`, `gaze_source`, `expander_provider`, `dwell_ms`, `screen_width_cm`, `screen_distance_cm` |
 | `gaze` | Her bakış örneğine karşılık | `x`, `y`, `t` |
 | `dwell_progress` | Bakış bir hedefin üstündeyken | `target_id`, `progress` (0–1) |
 | `selection` | Dwell eşiği aşılınca | `target_id`, `dwell_ms` |
@@ -89,6 +89,12 @@ böylece farklı çözünürlükler arasında taşınabilir kalır.
 | `candidates` | `expand` sonrası | `abbreviation`, `scheme`, `candidates[]`, `latency_ms` |
 | `study_plan` | `study_start` sonrası | `participant_id`, `order` (`AB` \| `BA`), `blocks[]{condition, scheme, trials[]{index, text, practice}}` |
 | `error` | Mesaj doğrulanamazsa ya da deney isteği geçersizse | `code`, `detail` |
+
+`ready.screen_width_cm` ve `ready.screen_distance_cm`, `backend/.env` içindeki
+`SCREEN_WIDTH_CM` ve `SCREEN_DISTANCE_CM` ayarlarıdır. Kamera modunda arayüz
+kalibrasyonu tarayıcıda yaptığı için (K1-a) doğrulama hatasını dereceye bu iki
+sayıyla çevirir; ayar tek yerde, sunucuda durur. Deney bilgisayarında ekran
+genişliği cetvelle ölçülüp yazılmalıdır.
 
 Deney hataları `code` ile ayrılır: `invalid_participant` (kod K07 biçiminde
 değil), `study_materials_missing` / `study_materials_invalid` (cümle dosyası
@@ -130,7 +136,8 @@ ister; bu yüzden bazı `candidates` yanıtları normalden geç gelebilir.
 ```json
 → {"type":"hello","screen_width":1920,"screen_height":1080}
 ← {"type":"ready","session_id":"a3f9c2","gaze_source":"mouse",
-   "expander_provider":"mock","dwell_ms":700}
+   "expander_provider":"mock","dwell_ms":700,
+   "screen_width_cm":34.5,"screen_distance_cm":60.0}
 
 → {"type":"targets","targets":[
      {"id":"group:0","x":0.03,"y":0.37,"width":0.22,"height":0.19,

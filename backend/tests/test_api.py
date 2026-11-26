@@ -60,6 +60,9 @@ class TestWebSocket:
             assert message["type"] == "ready"
             assert message["session_id"]
             assert message["dwell_ms"] > 0
+            # Kamera modunda arayüz doğrulama hatasını bu ikisiyle dereceye çevirir.
+            assert message["screen_width_cm"] > 0
+            assert message["screen_distance_cm"] > 0
 
     def test_gaze_sample_echoes_smoothed_position(self, client: TestClient) -> None:
         with client.websocket_connect("/ws") as socket:

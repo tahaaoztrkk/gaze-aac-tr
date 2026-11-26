@@ -6,9 +6,13 @@ import {
   HEAD_POSE_POINTS,
   PoseWatcher,
   RECENTER_POINTS,
+  VALIDATION_POINTS,
   fitAxis,
   sameWindow,
+  thresholdDeg,
+  validationError,
   type Point,
+  type ScreenGeometry,
 } from './browserGaze';
 import { PITCH, YAW, type GazeSample } from './gazeLinear';
 
@@ -31,12 +35,12 @@ function noise(seed: number): () => number {
 function features(
   [x, y]: Point,
   rand: () => number,
-  { shift = 0, open = 0.3, yaw = 0, pitch = 0 } = {},
+  { shift = 0, shiftY = 0, open = 0.3, yaw = 0, pitch = 0 } = {},
 ): number[] {
   const lx = 0.4 + 0.2 * x + shift + rand() * 0.002;
-  const ly = 0.4 + 0.2 * y + rand() * 0.002;
+  const ly = 0.4 + 0.2 * y + shiftY + rand() * 0.002;
   const rx = 0.42 + 0.2 * x + shift + rand() * 0.002;
-  const ry = 0.41 + 0.2 * y + rand() * 0.002;
+  const ry = 0.41 + 0.2 * y + shiftY + rand() * 0.002;
   return [lx, ly, rx, ry, open, open, yaw + rand() * 0.02, pitch + rand() * 0.02, lx * ly, rx * ry];
 }
 
@@ -167,6 +171,100 @@ describe('BrowserGazeModel', () => {
     const model = fitted(14);
     const groups = RECENTER_POINTS.map((target) => ({ target, samples: [] }));
     expect(model.recenter(groups)).toBe(false);
+  });
+});
+
+describe('validationError', () => {
+  // 34,5 cm genişlik, 1920 px: 1 px ≈ 0,018 cm; 60 cm'de 1° ≈ 1,05 cm.
+  const GEO: ScreenGeometry = {
+    widthCm: 34.5,
+    distanceCm: 60,
+    screenWidthPx: 1920,
+    windowWidthPx: 1920,
+    windowHeightPx: 1080,
+  };
+
+  const groupsFor = (rand: () => number, options = {}) =>
+    VALIDATION_POINTS.map((target) => ({
+      target,
+      samples: Array.from({ length: 10 }, () => ({
+        features: features(target, rand, options),
+        x: target[0],
+        y: target[1],
+      })),
+    }));
+
+  it('doğrulama noktaları kalibrasyon noktalarına denk gelmiyor (ezber ölçülmesin)', () => {
+    const used = new Set([...CALIBRATION_GRID, ...HEAD_POSE_POINTS].map((p) => p.join(',')));
+    for (const point of VALIDATION_POINTS) expect(used.has(point.join(','))).toBe(false);
+    expect(VALIDATION_POINTS.length).toBeGreaterThanOrEqual(4);
+    expect(VALIDATION_POINTS.length).toBeLessThanOrEqual(8);
+  });
+
+  it('iyi kalibrasyonda hata küçük', () => {
+    const result = validationError(fitted(20), groupsFor(noise(21)), GEO);
+    expect(result).not.toBeNull();
+    expect(result!.meanDeg).toBeLessThan(1);
+    expect(result!.frames).toBe(VALIDATION_POINTS.length * 10);
+    expect(result!.pointDeg).toHaveLength(VALIDATION_POINTS.length);
+  });
+
+  it('dikey kaymayı dikey hata olarak ayırıyor', () => {
+    const result = validationError(fitted(22), groupsFor(noise(23), { shiftY: 0.02 }), GEO);
+    expect(result).not.toBeNull();
+    expect(result!.verticalDeg).toBeGreaterThan(1);
+    expect(result!.verticalDeg).toBeGreaterThan(3 * result!.horizontalDeg);
+  });
+
+  it('kırpış karelerini atlıyor; bir noktada hiç kare kalmazsa ölçmüyor', () => {
+    const model = fitted(24);
+    const rand = noise(25);
+    const groups = groupsFor(rand);
+    const first = groups[0]!;
+    first.samples[0] = { ...first.samples[0]!, features: features(first.target, rand, { open: 0.05 }) };
+    expect(validationError(model, groups, GEO)!.skipped).toBe(1);
+
+    first.samples = first.samples.map((s) => ({
+      ...s,
+      features: features(first.target, rand, { open: 0.05 }),
+    }));
+    expect(validationError(model, groups, GEO)).toBeNull();
+  });
+
+  it('dereceyi gaze_accuracy.py ile aynı formülle hesaplıyor', () => {
+    // Model tam ortaya bakıyor desin: hata, hedefin merkeze uzaklığı kadar.
+    const model = fitted(26);
+    const rand = noise(27);
+    const center: Point = [0.5, 0.5];
+    const target: Point = [0.6, 0.5];
+    const samples = Array.from({ length: 10 }, () => ({
+      features: features(center, rand),
+      x: target[0],
+      y: target[1],
+    }));
+    const result = validationError(model, [{ target, samples }], GEO)!;
+    const cm = 0.1 * 1920 * (34.5 / 1920);
+    const expected = (Math.atan2(cm, 60) * 180) / Math.PI; // ≈ 3,3°
+    expect(result.meanDeg).toBeCloseTo(expected, 0);
+  });
+});
+
+describe('thresholdDeg', () => {
+  it('ön kayıttaki θ = atan((k/2)/60) formülünü tuşun kısa kenarıyla uyguluyor', () => {
+    const geo: ScreenGeometry = {
+      widthCm: 34.5,
+      distanceCm: 60,
+      screenWidthPx: 1920,
+      windowWidthPx: 1920,
+      windowHeightPx: 1080,
+    };
+    // Ana uygulamanın 4×3 tuşu: 0,232 × 0,2027 (pencereye göre).
+    const { thetaDeg, keyShortCm } = thresholdDeg(0.232, 0.62 / 3 - 0.008, geo);
+    const expectedK = (0.62 / 3 - 0.008) * 1080 * (34.5 / 1920);
+    expect(keyShortCm).toBeCloseTo(expectedK, 5);
+    expect(thetaDeg).toBeCloseTo((Math.atan(expectedK / 2 / 60) * 180) / Math.PI, 5);
+    expect(thetaDeg).toBeGreaterThan(1.5);
+    expect(thetaDeg).toBeLessThan(2.5);
   });
 });
 

@@ -151,6 +151,10 @@ export interface ServerReady {
   gaze_source: string;
   expander_provider: string;
   dwell_ms: number;
+  /** Ekranın fiziksel genişliği, cm (SCREEN_WIDTH_CM). */
+  screen_width_cm: number;
+  /** Göz–ekran mesafesi, cm (SCREEN_DISTANCE_CM). */
+  screen_distance_cm: number;
 }
 
 export interface ServerGaze {
