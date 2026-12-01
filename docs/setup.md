@@ -409,6 +409,20 @@ LLAMACPP_MODEL=turkish-gemma-aac-v2-Q4_K_M.gguf
 Backend açılırken günlükte `llama-server modeli: turkish-gemma-aac-v2-Q4_K_M.gguf`
 satırı görünmeli.
 
+**Aday eleme.** Örnekleme kısaltmaya uyan ama anlamsız cümleler de üretir
+("s i" → "Salyamı içemiyorum."). Bu yüzden `EXPANDER_TOP_K`'dan
+`LLAMACPP_EXTRA_SAMPLES` (varsayılan 3) kadar fazla aday üretilir, her biri
+modelin kendi olasılığıyla (belirteç başına ortalama log olasılık, `n_probs`)
+puanlanır ve en olası `TOP_K` aday gösterilir. `LLAMACPP_MIN_MEAN_LOGPROB`
+verilirse (örn. `-1.5`) eşiğin altındakiler hiç gösterilmez; eşik
+doğrulama kümesinde simülasyonla seçilmelidir. `--parallel 5` ile 8 istek iki
+toplu işte üretilir, gecikme biraz artar; eski davranış için
+`LLAMACPP_EXTRA_SAMPLES=0`. Karşılaştırma için iki ayarla ayrı ayrı:
+
+```bash
+python -m gaze_aac.evaluation.simulate --providers llamacpp --schemes S1 --limit 100 --out results/eleme_3.csv
+```
+
 Gecikmeyi ölçmek için (sunucu açıkken):
 
 ```bash
