@@ -690,6 +690,20 @@ class TestLlamaCppProvider:
         await provider.expand(ExpansionRequest(abbreviation="c", top_k=2, attempt=1))
         assert sorted(int(str(body["seed"])) for body in seen) == [0, 1, 2, 3, 4, 5]
 
+    async def test_missing_probabilities_warn_once(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from gaze_aac.nlp.providers import llamacpp
+
+        messages: list[str] = []
+        monkeypatch.setattr(llamacpp.logger, "warning", lambda msg, *a: messages.append(msg))
+        seen: list[dict[str, object]] = []
+        provider = LlamaCppProvider(
+            transport=self._server(["Su istiyorum.", "Sabun.", "Sıcak.", "Süt."], seen)
+        )
+        await provider.expand(ExpansionRequest(abbreviation="s i", top_k=2))
+        await provider.expand(ExpansionRequest(abbreviation="s i", top_k=2, attempt=1))
+        assert len(messages) == 1
+        assert "olasılığı dönmedi" in messages[0]
+
     def test_mean_logprob_reads_the_old_format(self) -> None:
         import math
 

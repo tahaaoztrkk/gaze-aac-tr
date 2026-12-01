@@ -39,7 +39,10 @@ from pathlib import PureWindowsPath
 from typing import Any
 
 from ...schemas.expansion import Candidate, ExpansionRequest
+from ...utils.logging import get_logger
 from ..prompts import build_prompt
+
+logger = get_logger(__name__)
 
 
 class LlamaCppProvider:
@@ -72,6 +75,7 @@ class LlamaCppProvider:
             raise ValueError("extra_samples negatif olamaz")
         self.extra_samples = extra_samples
         self.min_mean_logprob = min_mean_logprob
+        self._warned_no_scores = False
 
     def payload(self, prompt: str, index: int, attempt: int = 0, top_k: int = 1) -> dict[str, Any]:
         """Tek aday için istek gövdesi.
@@ -119,6 +123,13 @@ class LlamaCppProvider:
                 self.model_id = str(model) if model else None
             texts.append(str(body.get("content", "")))
             scores.append(mean_logprob(body))
+        if any(score is None for score in scores) and not self._warned_no_scores:
+            # Sessizce eski sıralamaya düşmek, elemenin çalıştığını sandırır.
+            self._warned_no_scores = True
+            logger.warning(
+                "UYARI: llama-server belirteç olasılığı dönmedi (completion_probabilities). "
+                "Adaylar puanlanamıyor, üretim sırasıyla gösteriliyor; eleme ve eşik devre dışı."
+            )
         return candidates_from_texts(texts, scores, self.min_mean_logprob)
 
     def warm_up(self) -> None:

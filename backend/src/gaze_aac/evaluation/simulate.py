@@ -396,6 +396,14 @@ def main() -> None:
         for name in args.providers
     }
 
+    if "llamacpp" in args.providers:
+        # Aday eleme sonuçları değiştirir; hangi ayarla ölçüldüğü çıktıda görünsün.
+        print(
+            "llamacpp ayarları: "
+            f"LLAMACPP_EXTRA_SAMPLES={settings.llamacpp_extra_samples}, "
+            f"LLAMACPP_TEMPERATURE={settings.llamacpp_temperature}, "
+            f"LLAMACPP_MIN_MEAN_LOGPROB={settings.llamacpp_min_mean_logprob}"
+        )
     warm_up_services(services)
 
     # Bağlamı olmayan cümlelerde "bağlam var" koşulu aynı istemi ikinci kez
