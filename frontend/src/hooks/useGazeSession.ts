@@ -67,6 +67,8 @@ export function useGazeSession(
 ): UseGazeSessionResult {
   const [state, setState] = useState<SessionState>(INITIAL);
   const socketRef = useRef<GazeSocket | null>(null);
+  /** Yanıtı beklenen son kısaltma; başka kısaltmanın adayları yok sayılır. */
+  const pendingExpansionRef = useRef<string | null>(null);
 
   // Seçim geri çağrısı her render'da değişir; ref ile sabitlenmezse
   // WebSocket her render'da yeniden kurulur.
@@ -112,6 +114,9 @@ export function useGazeSession(
             break;
 
           case 'candidates':
+            // Sunucu derlem önerilerini önce, tam listeyi sonra yollar. Bu arada
+            // cümle söylenip liste temizlendiyse geç gelen liste gösterilmez.
+            if (message.abbreviation !== pendingExpansionRef.current) break;
             setState((prev) => ({
               ...prev,
               candidates: message.candidates,
@@ -164,21 +169,23 @@ export function useGazeSession(
   );
 
   const requestExpansion = useCallback(
-    (abbreviation: string, scheme: string, context?: string) =>
+    (abbreviation: string, scheme: string, context?: string) => {
+      pendingExpansionRef.current = abbreviation;
       send({
         type: 'expand',
         abbreviation,
         scheme,
         context: context ?? null,
         top_k: 5,
-      }),
+      });
+    },
     [send],
   );
 
-  const clearCandidates = useCallback(
-    () => setState((prev) => ({ ...prev, candidates: [], candidatesFor: null })),
-    [],
-  );
+  const clearCandidates = useCallback(() => {
+    pendingExpansionRef.current = null;
+    setState((prev) => ({ ...prev, candidates: [], candidatesFor: null }));
+  }, []);
 
   return { state, send, sendTargets, sendGaze, requestExpansion, clearCandidates };
 }

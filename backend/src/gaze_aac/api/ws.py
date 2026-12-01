@@ -14,6 +14,7 @@ gelir ve tarayıcı sekmesi kapansa bile o ana kadarki olaylar diskte kalır.
 
 from __future__ import annotations
 
+import time
 from datetime import datetime
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -22,7 +23,7 @@ from pydantic import TypeAdapter, ValidationError
 from ..config import get_settings
 from ..gaze.calibration import CalibrationError
 from ..nlp.expander import ExpansionService
-from ..schemas.expansion import ExpansionRequest
+from ..schemas.expansion import Candidate, ExpansionRequest
 from ..schemas.messages import (
     ClientCalibrationFit,
     ClientCalibrationSample,
@@ -284,13 +285,29 @@ async def _handle_message(
         return
 
     if isinstance(message, ClientExpand):
+        started = time.perf_counter()
+
+        async def send_partial(candidates: list[Candidate]) -> None:
+            # Derlem önerileri modeli beklemeden gider; tam liste aynı mesajla gelir
+            # ve bunun yerine geçer. Kayda yalnızca tam liste yazılır.
+            await _send(
+                websocket,
+                ServerCandidates(
+                    abbreviation=message.abbreviation,
+                    scheme=message.scheme,
+                    candidates=candidates,
+                    latency_ms=(time.perf_counter() - started) * 1000.0,
+                ),
+            )
+
         result = await expansion.expand(
             ExpansionRequest(
                 abbreviation=message.abbreviation,
                 scheme=message.scheme,
                 context=message.context,
                 top_k=message.top_k,
-            )
+            ),
+            on_partial=send_partial,
         )
         session.last_candidates = [c.text for c in result.candidates if c.valid]
         # Geçersiz adaylar da yazılır: modelin ne kadar saptığı buradan ölçülür.

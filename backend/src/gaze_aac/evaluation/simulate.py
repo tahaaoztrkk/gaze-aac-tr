@@ -401,6 +401,7 @@ def main() -> None:
         print(
             "llamacpp ayarları: "
             f"LLAMACPP_EXTRA_SAMPLES={settings.llamacpp_extra_samples}, "
+            f"LLAMACPP_PARALLEL={settings.llamacpp_parallel}, "
             f"LLAMACPP_TEMPERATURE={settings.llamacpp_temperature}, "
             f"LLAMACPP_MIN_MEAN_LOGPROB={settings.llamacpp_min_mean_logprob}"
         )

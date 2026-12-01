@@ -12,7 +12,7 @@ Geri kontrol (back-check) burada, sağlayıcıdan bağımsız olarak uygulanır:
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
@@ -87,7 +87,11 @@ class ExpansionService:
     def provider_name(self) -> str:
         return self._provider.name
 
-    async def expand(self, request: ExpansionRequest) -> ExpansionResult:
+    async def expand(
+        self,
+        request: ExpansionRequest,
+        on_partial: Callable[[list[Candidate]], Awaitable[None]] | None = None,
+    ) -> ExpansionResult:
         """Kısaltmayı genişletir ve doğrulanmış adayları döner.
 
         Arayüz geçersiz adayları gizler. Model beş adaydan üçünü kısaltmaya
@@ -95,6 +99,11 @@ class ExpansionService:
         cümle o turda hiç çıkmayabilir. Bu yüzden geçerli aday ``top_k``'dan
         azsa sağlayıcıdan ``attempt`` artırılarak ek aday istenir. Ek istek
         süreye eklenir, ölçülen gecikme bunu içerir.
+
+        Derlem önerileri varsa model beklenmeden ``on_partial`` ile hemen
+        bildirilir (arayüz onları anında gösterir) ve sağlayıcıdan yalnızca
+        kalan yer kadar aday istenir: llama-server'da bir tur az istek, daha
+        kısa süre demektir.
         """
         started = time.perf_counter()
         # (deneme sırası, aday): önceki denemenin adayı sonrakinin önünde kalır,
@@ -104,10 +113,15 @@ class ExpansionService:
         pinned = self._pinned(request)
         seen.update(candidate.text for candidate in pinned)
         needed = request.top_k - len(pinned)
+        if pinned and on_partial is not None:
+            await on_partial(list(pinned))
         for attempt in range(self.max_refills + 1):
             if needed <= 0:
                 break
-            current = request if attempt == 0 else request.model_copy(update={"attempt": attempt})
+            update: dict[str, int] = {"top_k": needed} if pinned else {}
+            if attempt > 0:
+                update["attempt"] = attempt
+            current = request.model_copy(update=update) if update else request
             raw = await self._provider.expand(current)
             for candidate in back_check(raw, request):
                 if candidate.text in seen:
@@ -207,6 +221,7 @@ def build_provider(
             expected_model=getattr(settings, "llamacpp_model", ""),
             temperature=getattr(settings, "llamacpp_temperature", 0.7),
             extra_samples=getattr(settings, "llamacpp_extra_samples", 0),
+            parallel=getattr(settings, "llamacpp_parallel", 0),
             min_mean_logprob=getattr(settings, "llamacpp_min_mean_logprob", None),
         )
 

@@ -430,9 +430,11 @@ düşünülmeli.
 modelin kendi olasılığıyla (belirteç başına ortalama log olasılık, `n_probs`)
 puanlanır ve en olası `TOP_K` aday gösterilir. `LLAMACPP_MIN_MEAN_LOGPROB`
 verilirse (örn. `-1.5`) eşiğin altındakiler hiç gösterilmez; eşik
-doğrulama kümesinde simülasyonla seçilmelidir. `--parallel 5` ile 8 istek iki
-toplu işte üretilir, gecikme biraz artar; eski davranış için
-`LLAMACPP_EXTRA_SAMPLES=0`. Karşılaştırma için iki ayarla ayrı ayrı:
+doğrulama kümesinde simülasyonla seçilmelidir. İstek sayısı
+`LLAMACPP_PARALLEL`'i (llama-server `--parallel` ile aynı, varsayılan 5) aşmaz:
+aşan istekler ikinci tura kalıyor, gecikmeyi neredeyse ikiye katlıyordu. Ana
+uygulamada derlem önerileri modeli beklemeden hemen gösterilir ve modelden
+yalnızca kalan yer kadar aday istenir (5 yuvada 3 aday + 2 fazladan, tek tur). Karşılaştırma için iki ayarla ayrı ayrı:
 
 ```bash
 python -m gaze_aac.evaluation.simulate --providers llamacpp --schemes S1 --limit 100 --out results/eleme_3.csv

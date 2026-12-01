@@ -718,6 +718,15 @@ class TestLlamaCppProvider:
         assert mean_logprob(body) == pytest.approx((math.log(0.5) + math.log(0.25)) / 2)
         assert mean_logprob({"content": "x"}) is None
 
+    def test_request_count_stays_within_server_slots(self) -> None:
+        provider = LlamaCppProvider(extra_samples=3, parallel=5)
+        assert provider.request_count(5) == 5
+        assert provider.request_count(3) == 5
+        assert provider.request_count(1) == 4
+        assert provider.request_count(7) == 7
+        assert LlamaCppProvider(extra_samples=3).request_count(5) == 8
+        assert build_provider("llamacpp", Settings()).parallel == 5  # type: ignore[attr-defined]
+
     def test_extra_settings_reach_the_provider(self) -> None:
         settings = Settings(
             llamacpp_extra_samples=4, llamacpp_min_mean_logprob=-2.0, llamacpp_temperature=0.5
