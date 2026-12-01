@@ -69,7 +69,8 @@ data/study/                       Kullanıcı testi cümleleri (sentences.json) 
 data/processed/, data/sessions/, models/, results/*   Repoya girmez (.gitignore)
 docs/                             architecture, setup, ws-protocol (+ ws-schema.json), hipotezler, yönergeler
 notebooks/qlora_colab.ipynb       Colab'da ince ayar ve GGUF dışa aktarma
-report/                           LaTeX rapor (İngilizce; tek kaynak burası, PR'la yazılır; PDF CI'da derlenir)
+report/                           rapor.docx: bölüm şablonundan Word rapor (İngilizce; tek kaynak, aynı anda tek kişi
+                                  düzenler, PR'la girer; CI LibreOffice ile önizleme PDF'i üretir; kurallar report/README.md)
 ```
 
 ## Veri akışı
