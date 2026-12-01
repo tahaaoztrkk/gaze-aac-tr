@@ -92,25 +92,27 @@ export function CandidateList({
 
   return (
     <div className="candidates" ref={listRef}>
-      {visible.map((candidate, index) => {
-        const targetId = `candidate:${index}`;
-        const active = dwellTargetId === targetId;
-        return (
-          <button
-            key={candidate.text}
-            type="button"
-            data-target-id={targetId}
-            className={`candidate${active ? ' candidate--active' : ''}`}
-            onClick={() => onSelect(targetId)}
-          >
-            <span className="candidate__index">{index + 1}</span>
-            <span className="candidate__text">{candidate.text}</span>
-            {active && (
-              <span className="candidate__progress" style={{ width: `${dwellProgress * 100}%` }} />
-            )}
-          </button>
-        );
-      })}
+      <div className="candidates__grid">
+        {visible.map((candidate, index) => {
+          const targetId = `candidate:${index}`;
+          const active = dwellTargetId === targetId;
+          return (
+            <button
+              key={candidate.text}
+              type="button"
+              data-target-id={targetId}
+              className={`candidate${active ? ' candidate--active' : ''}`}
+              onClick={() => onSelect(targetId)}
+            >
+              <span className="candidate__index">{index + 1}</span>
+              <span className="candidate__text">{candidate.text}</span>
+              {active && (
+                <span className="candidate__progress" style={{ width: `${dwellProgress * 100}%` }} />
+              )}
+            </button>
+          );
+        })}
+      </div>
       {latencyMs !== null && (
         <p className="candidates__latency">{Math.round(latencyMs)} ms</p>
       )}
