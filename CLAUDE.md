@@ -34,7 +34,10 @@ backend/src/gaze_aac/
   nlp/
     schemes.py       S1–S4 şemaları, Türkçe küçük harf, kısaltma kanonikleştirme
     morphology.py    Zemberek ile S4 ek etiketleri (NEG PAST FUT PROG Q 1S 2S PLUR)
-    expander.py      ExpansionService: sağlayıcı çağrısı, geri kontrol, ek istek, süre ölçümü
+    expander.py      ExpansionService: sağlayıcı çağrısı, geri kontrol, ek istek, süre ölçümü;
+                     ana uygulamada dilbilgisi süzgeci ve derlem önerisi (simülasyonda yok)
+    plausibility.py  Zemberek ile bozuk aday süzgeci (tanınmayan kelime, yüklemsiz cümle)
+    phrasebook.py    Eğitim kümesinde kısaltması birebir uyan hazır cümleler
     prompts.py       İstem şablonu; eğitim ve çıkarım AYNI fonksiyonu kullanır
     providers/       mock, ngram, hf_local (transformers+peft), llamacpp (llama-server /completion),
                      openai_compatible

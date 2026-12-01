@@ -409,6 +409,21 @@ LLAMACPP_MODEL=turkish-gemma-aac-v2-Q4_K_M.gguf
 Backend açılırken günlükte `llama-server modeli: turkish-gemma-aac-v2-Q4_K_M.gguf`
 satırı görünmeli.
 
+**Dilbilgisi süzgeci ve derlem önerileri (yalnızca ana uygulama).** Model
+olasılığı "Salyamımın ilacını." gibi bozuk adayları her zaman eleyemiyor.
+`EXPANDER_GRAMMAR_FILTER=true` iken Zemberek'in tanımadığı ve eğitim
+derleminde de geçmeyen kelime içeren ya da son kelimesi belirtme/tamlayan
+halinde isim olan (yüklemsiz) adaylar gizlenir. Eğitim kümesinde hiçbir
+cümleyi, doğrulama kümesinde 291 cümleden 4'ünü ("kanülüm", "başucuma",
+"ayakucuma", "emojisi") atıyor. `EXPANDER_PHRASEBOOK_SLOTS=2` iken eğitim
+kümesinde kısaltması birebir uyan en fazla iki cümle (kısa olan önce) adayların
+başına konur: "s i" → "Su istiyorum.", "Sütlaç istiyorum.". İkisi de
+`data/processed/train.jsonl` ister (`python -m gaze_aac.data.build_corpus`);
+dosya yoksa backend uyarı yazar ve ikisi de kapalı kalır. Simülasyon bunları
+kullanmaz. Kullanıcı testinde deney cümleleri derlemde olmadığından derlem
+önerileri iki aday yerini doldurur; testte `EXPANDER_PHRASEBOOK_SLOTS=0`
+düşünülmeli.
+
 **Aday eleme.** Örnekleme kısaltmaya uyan ama anlamsız cümleler de üretir
 ("s i" → "Salyamı içemiyorum."). Bu yüzden `EXPANDER_TOP_K`'dan
 `LLAMACPP_EXTRA_SAMPLES` (varsayılan 3) kadar fazla aday üretilir, her biri

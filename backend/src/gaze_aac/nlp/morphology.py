@@ -187,6 +187,21 @@ class ZemberekTagger:
             filtered.append(word_analysis)
         return list(morphology.disambiguate(text, filtered).best_analysis())
 
+    def analyze_words(self, words: typing.Sequence[str]) -> list[Any] | None:
+        """Kelimelerin cümle bağlamındaki en iyi çözümlemeleri.
+
+        Zemberek metni farklı sayıda parçaya bölerse None döner.
+        """
+        best = self._analyze_tuple(tuple(words))
+        return list(best) if best is not None else None
+
+    @lru_cache(maxsize=8192)  # noqa: B019 - etiketleyici süreç boyunca yaşar
+    def _analyze_tuple(self, words: tuple[str, ...]) -> tuple[Any, ...] | None:
+        if not words:
+            return None
+        best = self._best(" ".join(words))
+        return tuple(best) if len(best) == len(words) else None
+
     @lru_cache(maxsize=65536)  # noqa: B019 - etiketleyici süreç boyunca yaşar
     def _tag_tuple(self, words: tuple[str, ...]) -> tuple[str, ...]:
         if not words:

@@ -12,10 +12,12 @@ Geri kontrol (back-check) burada, sağlayıcıdan bağımsız olarak uygulanır:
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from ..schemas.expansion import Candidate, ExpansionRequest, ExpansionResult
+from .phrasebook import Phrasebook
 from .schemes import get_scheme
 
 
@@ -47,17 +49,35 @@ def back_check(candidates: list[Candidate], request: ExpansionRequest) -> list[C
 class ExpansionService:
     """Sağlayıcıyı çağırır, geri kontrolü uygular, süreyi ölçer."""
 
-    def __init__(self, provider: ExpansionProvider, max_refills: int = 1) -> None:
+    def __init__(
+        self,
+        provider: ExpansionProvider,
+        max_refills: int = 1,
+        plausibility: Callable[[str], bool] | None = None,
+        phrasebook: Phrasebook | None = None,
+        phrasebook_slots: int = 0,
+    ) -> None:
         """
         Args:
             provider: Adayları üreten sağlayıcı.
             max_refills: Geri kontrolden sonra ``top_k``'dan az geçerli aday
                 kalırsa sağlayıcıya en fazla kaç ek istek gideceği.
+            plausibility: Verilirse geri kontrolden geçen ama Türkçe olarak
+                bozuk adaylar (``plausibility.PlausibilityFilter``) geçersiz
+                sayılır; arayüz göstermez, eksik kalırsa ek istek gider.
+            phrasebook: Verilirse derlemde kısaltması birebir uyan cümleler
+                adayların başına konur, en fazla ``phrasebook_slots`` tane.
+                Simülasyon bunu vermez; ölçülen şey sağlayıcı kalır.
         """
         if max_refills < 0:
             raise ValueError("max_refills negatif olamaz")
+        if phrasebook_slots < 0:
+            raise ValueError("phrasebook_slots negatif olamaz")
         self._provider = provider
         self.max_refills = max_refills
+        self._plausibility = plausibility
+        self._phrasebook = phrasebook
+        self.phrasebook_slots = phrasebook_slots
 
     @property
     def provider(self) -> ExpansionProvider:
@@ -81,15 +101,26 @@ class ExpansionService:
         # çünkü puanlar ayrı çağrılardan gelir ve karşılaştırılamaz.
         collected: list[tuple[int, Candidate]] = []
         seen: set[str] = set()
+        pinned = self._pinned(request)
+        seen.update(candidate.text for candidate in pinned)
+        needed = request.top_k - len(pinned)
         for attempt in range(self.max_refills + 1):
+            if needed <= 0:
+                break
             current = request if attempt == 0 else request.model_copy(update={"attempt": attempt})
             raw = await self._provider.expand(current)
             for candidate in back_check(raw, request):
                 if candidate.text in seen:
                     continue
                 seen.add(candidate.text)
+                if (
+                    candidate.valid
+                    and self._plausibility
+                    and not self._plausibility(candidate.text)
+                ):
+                    candidate = candidate.model_copy(update={"valid": False})
                 collected.append((attempt, candidate))
-            if sum(c.valid for _, c in collected) >= request.top_k:
+            if sum(c.valid for _, c in collected) >= needed:
                 break
 
         # Geçerli adaylar öne; kendi içlerinde önce deneme sırası, sonra puan.
@@ -101,11 +132,19 @@ class ExpansionService:
         ]
 
         return ExpansionResult(
-            candidates=ordered[: request.top_k],
+            candidates=(pinned + ordered)[: request.top_k],
             provider=self._provider.name,
             latency_ms=(time.perf_counter() - started) * 1000.0,
             model_id=getattr(self._provider, "model_id", None),
         )
+
+    def _pinned(self, request: ExpansionRequest) -> list[Candidate]:
+        """Derlemden gelen hazır adaylar; en üstte durur, geri kontrolden geçmiş sayılır."""
+        if self._phrasebook is None or self.phrasebook_slots == 0:
+            return []
+        limit = min(self.phrasebook_slots, request.top_k)
+        texts = self._phrasebook.lookup(request.abbreviation, request.scheme, limit)
+        return [Candidate(text=text, score=0.0, valid=True) for text in texts]
 
 
 def default_corpus_path(settings: object) -> Path | None:

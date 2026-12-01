@@ -64,6 +64,12 @@ class Settings(BaseSettings):
         description="Geri kontrolden sonra top_k'dan az geçerli aday kalırsa en fazla kaç ek istek",
     )
     expander_timeout_s: float = 2.0
+    # Ana uygulama: Türkçe olarak bozuk adayları (tanınmayan kelime, yüklemsiz
+    # cümle) gizle. Simülasyon bunu kullanmaz.
+    expander_grammar_filter: bool = True
+    # Ana uygulama: eğitim derleminde kısaltması birebir uyan en fazla bu kadar
+    # cümle adayların başına konur. 0: kapalı. Simülasyon bunu kullanmaz.
+    expander_phrasebook_slots: int = Field(default=2, ge=0, le=10)
 
     hf_model_id: str = "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1"
     hf_load_in_4bit: bool = True
