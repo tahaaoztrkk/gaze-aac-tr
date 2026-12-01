@@ -11,6 +11,7 @@ istek başına kurulmaz.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -39,6 +40,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # S4 geri kontrolü Zemberek'i kullanır; yüklemesi ilk isteğe kalmasın.
     warm_up_schemes()
     app.state.expansion = ExpansionService(provider, max_refills=settings.expander_max_refills)
+    check_model = getattr(provider, "check_model", None)
+    if callable(check_model):
+        # Hangi ince ayar sürümünün yüklü olduğu açılışta görünsün (llamacpp).
+        message = await asyncio.to_thread(check_model)
+        (logger.warning if message.startswith("UYARI") else logger.info)("%s", message)
 
     logger.info(
         "Hazır | bakış kaynağı=%s | genişletici=%s | dwell=%d ms",

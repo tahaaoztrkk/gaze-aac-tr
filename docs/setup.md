@@ -364,16 +364,34 @@ model GGUF'a çevrilip llama.cpp ile çalışır.
 **1. GGUF üretimi (Colab).** Defterdeki "GGUF dışa aktarma" bölümü adaptörü
 modelle birleştirir ve Q4_K_M dosyasını (~5,5 GB) Drive'a
 `gaze-aac/turkish-gemma-aac-Q4_K_M.gguf` olarak yazar. Dosyayı demo
-bilgisayarına indirin, örn. `models/` klasörüne.
+bilgisayarında repo kökündeki `models/` klasörüne koyun (`models/` repoya girmez).
+
+**Model sürümleri.** Varsayılan model ikinci ince ayar koşusunun çıktısı
+`turkish-gemma-aac-v2-Q4_K_M.gguf`'tur; ilk sürüm `turkish-gemma-aac-Q4_K_M.gguf`
+adıyla durur. Hangisinin kullanılacağı `backend/.env` içindeki
+`LLAMACPP_MODEL` ile seçilir. Model dosyasını backend değil llama-server
+yükler; backend açılışta llama-server'a hangi dosyanın yüklü olduğunu sorar ve
+`LLAMACPP_MODEL`'den farklıysa günlüğe `UYARI` yazar. Her aday kümesi
+kayıtta `model_id` ile birlikte tutulur.
 
 **2. llama-server.** [llama.cpp sürümlerinden](https://github.com/ggml-org/llama.cpp/releases)
 Windows CUDA derlemesini indirin. RTX 50 serisi kartlar için yeni CUDA
 sürümlü (cu12.8 ve üstü) derleme gerekir; çalışmazsa Vulkan derlemesini
-deneyin. Sonra:
+deneyin. Sonra repo kökünden:
 
 ```powershell
-llama-server -m models\turkish-gemma-aac-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 5 --port 8080
+powershell -ExecutionPolicy Bypass -File backend\scripts\llama_server.ps1
 ```
+
+Betik modeli `LLAMACPP_MODEL`'e göre `models\` altında bulur ve şu komutu
+çalıştırır (elle de yazılabilir):
+
+```powershell
+llama-server -m models\turkish-gemma-aac-v2-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 5 --port 8080
+```
+
+Eski sürümü bir kez denemek için `-Model turkish-gemma-aac-Q4_K_M.gguf`;
+`llama-server` PATH'te değilse `-LlamaServer C:\yol\llama-server.exe` ekleyin.
 
 - `-ngl 99`: bütün katmanlar GPU'da.
 - `--parallel 5`: beş aday aynı anda, tek toplu işte üretilir.
@@ -385,7 +403,11 @@ llama-server -m models\turkish-gemma-aac-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 
 ```
 EXPANDER_PROVIDER=llamacpp
 LLAMACPP_URL=http://127.0.0.1:8080
+LLAMACPP_MODEL=turkish-gemma-aac-v2-Q4_K_M.gguf
 ```
+
+Backend açılırken günlükte `llama-server modeli: turkish-gemma-aac-v2-Q4_K_M.gguf`
+satırı görünmeli.
 
 Gecikmeyi ölçmek için (sunucu açıkken):
 

@@ -634,6 +634,43 @@ class TestLlamaCppProvider:
         assert provider.base_url == "http://127.0.0.1:9090"
         assert provider.payload("x", 0)["n_predict"] == 16
 
+    @staticmethod
+    def _props(model_path: str) -> object:
+        import httpx
+
+        def handle(request: httpx.Request) -> httpx.Response:
+            assert request.url.path == "/props"
+            return httpx.Response(200, json={"model_path": model_path})
+
+        return httpx.MockTransport(handle)
+
+    def test_expected_model_comes_from_settings(self) -> None:
+        provider = build_provider("llamacpp", Settings(llamacpp_model="eski.gguf"))
+        assert isinstance(provider, LlamaCppProvider)
+        assert provider.expected_model == "eski.gguf"
+        assert Settings().llamacpp_model == "turkish-gemma-aac-v2-Q4_K_M.gguf"
+
+    def test_check_model_accepts_the_expected_file(self) -> None:
+        provider = LlamaCppProvider(
+            transport=self._props(r"models\turkish-gemma-aac-v2-Q4_K_M.gguf"),
+            expected_model="turkish-gemma-aac-v2-Q4_K_M.gguf",
+        )
+        assert provider.loaded_model() == "turkish-gemma-aac-v2-Q4_K_M.gguf"
+        assert not provider.check_model().startswith("UYARI")
+
+    def test_check_model_warns_on_old_version(self) -> None:
+        provider = LlamaCppProvider(
+            transport=self._props("/home/x/models/turkish-gemma-aac-Q4_K_M.gguf"),
+            expected_model="turkish-gemma-aac-v2-Q4_K_M.gguf",
+        )
+        message = provider.check_model()
+        assert message.startswith("UYARI")
+        assert "turkish-gemma-aac-Q4_K_M.gguf" in message
+
+    def test_check_model_does_not_raise_without_server(self) -> None:
+        provider = LlamaCppProvider(base_url="http://127.0.0.1:9", expected_model="a.gguf")
+        assert "denetlenemedi" in provider.check_model()
+
     def test_warm_up_explains_missing_server(self) -> None:
         provider = LlamaCppProvider(base_url="http://127.0.0.1:9")
         with pytest.raises(RuntimeError, match="llama-server"):

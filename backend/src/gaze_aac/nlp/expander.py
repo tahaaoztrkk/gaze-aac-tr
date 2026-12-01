@@ -165,6 +165,7 @@ def build_provider(
         return LlamaCppProvider(
             base_url=getattr(settings, "llamacpp_url", "http://127.0.0.1:8080"),
             max_tokens=getattr(settings, "llamacpp_max_tokens", 24),
+            expected_model=getattr(settings, "llamacpp_model", ""),
         )
 
     if provider_name == "openai_compatible":
