@@ -76,6 +76,10 @@ class Settings(BaseSettings):
 
     # llamacpp: ince ayarlı GGUF modeli çalıştıran llama-server adresi
     llamacpp_url: str = "http://127.0.0.1:8080"
+    # llama-server'da yüklü olması beklenen GGUF dosyasının adı. Açılışta
+    # sunucuya sorulur, farklıysa günlüğe uyarı düşer. Boş bırakılırsa denetlenmez.
+    # Eski sürüm: turkish-gemma-aac-Q4_K_M.gguf
+    llamacpp_model: str = "turkish-gemma-aac-v2-Q4_K_M.gguf"
     llamacpp_max_tokens: int = Field(default=24, ge=4, le=128)
 
     llm_base_url: str = ""

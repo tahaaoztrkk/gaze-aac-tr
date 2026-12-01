@@ -15,11 +15,17 @@ Aday başına bir istek gider ve istekler aynı anda yollanır. Sunucu
 (sıcaklık 0) üretilir, gerisi örneklemeyle; tekrar eden adaylar atılır.
 Ek isteklerde (``attempt`` > 0) açgözlü aday yeniden üretilmez, bütün adaylar
 yeni tohumlarla örneklenir.
+
+Hangi GGUF dosyasının yüklü olduğunu llama-server belirler (``-m``); backend
+yalnızca adrese istek atar. Yanlış sürümle deney yapılmasın diye
+``LLAMACPP_MODEL`` ayarı beklenen dosya adını taşır ve açılışta
+``check_model`` sunucunun ``/props`` yanıtıyla karşılaştırır.
 """
 
 from __future__ import annotations
 
 import asyncio
+from pathlib import PureWindowsPath
 from typing import Any
 
 from ...schemas.expansion import Candidate, ExpansionRequest
@@ -38,6 +44,7 @@ class LlamaCppProvider:
         temperature: float = 0.7,
         timeout_s: float = 30.0,
         transport: Any = None,
+        expected_model: str = "",
     ) -> None:
         if not base_url:
             raise ValueError("LLAMACPP_URL ayarlanmalı, örn. http://127.0.0.1:8080")
@@ -48,6 +55,7 @@ class LlamaCppProvider:
         # Testler sahte bir httpx taşıyıcısı verir; gerçekte None.
         self._transport = transport
         self.model_id: str | None = None
+        self.expected_model = expected_model.strip()
 
     def payload(self, prompt: str, index: int, attempt: int = 0, top_k: int = 1) -> dict[str, Any]:
         """Tek aday için istek gövdesi.
@@ -103,6 +111,43 @@ class LlamaCppProvider:
                 f"llama.cpp sunucusuna ulaşılamadı: {self.base_url}. "
                 "llama-server çalışıyor mu? (docs/setup.md, 'Demo bilgisayarı')"
             ) from exc
+
+    def loaded_model(self) -> str | None:
+        """Sunucunun yüklediği GGUF dosyasının adı; öğrenilemezse None."""
+        import httpx
+
+        try:
+            with httpx.Client(timeout=5.0, transport=self._transport) as client:
+                response = client.get(f"{self.base_url}/props")
+                response.raise_for_status()
+                body = response.json()
+        except (httpx.HTTPError, ValueError):
+            return None
+        path = body.get("model_path") if isinstance(body, dict) else None
+        return model_file_name(str(path)) if path else None
+
+    def check_model(self) -> str:
+        """Yüklü modeli beklenenle karşılaştırır, sonucu tek satırla döner.
+
+        Hata fırlatmaz: llama-server backend'den sonra da açılabilir.
+        """
+        loaded = self.loaded_model()
+        if loaded is None:
+            return (
+                f"UYARI: llama-server'a ({self.base_url}) sorulamadı; yüklü model denetlenemedi. "
+                f"Beklenen: {self.expected_model or '(belirtilmedi)'}"
+            )
+        if self.expected_model and loaded != model_file_name(self.expected_model):
+            return (
+                f"UYARI: llama-server'da {loaded} yüklü, beklenen {self.expected_model}. "
+                "Sunucuyu doğru dosyayla yeniden başlatın ya da LLAMACPP_MODEL'i düzeltin."
+            )
+        return f"llama-server modeli: {loaded}"
+
+
+def model_file_name(path: str) -> str:
+    """Windows ya da POSIX yolundan yalnızca dosya adını alır."""
+    return PureWindowsPath(path).name
 
 
 def candidates_from_texts(texts: list[str]) -> list[Candidate]:
