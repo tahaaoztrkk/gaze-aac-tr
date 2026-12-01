@@ -236,6 +236,12 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
 
 - **Koşullar:** A harf harf (aynı arayüz, aynı ızgara, dil modeli yok), B kısaltma + aday listesi (S1). Dwell süresi iki koşulda da
   **700 ms** (`DWELL_MS`), hedef boyutu, kamera ve çene desteği aynı.
+- **B'nin aday listesi (karar, 1 Aralık):** Adayları yalnızca ince ayarlı model üretir. Ana uygulamadaki derlem önerileri
+  (`phrasebook.py`, eğitim kümesinden en fazla 2 hazır cümle listenin başına) deney ve provalarda **kapalıdır**:
+  `EXPANDER_PHRASEBOOK_SLOTS=0`. Gerekçe: deney cümleleri bilerek derlemin dışında tutulduğu için bu yerler deneyde hiçbir
+  zaman doğru cümleyi veremez; açık kalsa B'yi sistematik olarak yavaşlatır ve ölçülen şey modelin değil önerilerin etkisi
+  olur. Dilbilgisi süzgeci (`plausibility.py`) ve model olasılığıyla sıralama (#45–#47) sistemin parçası olarak **açıktır**;
+  ayarları ve yüklü model dosyası (`LLAMACPP_MODEL`) her oturumun not formuna yazılır ve oturumlar arasında değişmez.
 - **Katılımcılar:** Proje ekibinin 4 üyesi, `K01`–`K04`. Kodlar oturumdan önce kurayla dağıtılır.
 - **Sıra:** Katılımcı kodundan çıkar: tek numara A→B, çift numara B→A; yani 2 kişi A→B, 2 kişi B→A. Deneyi yürüten seçmez.
   Dışlanan ekip üyesinin yerine kimse alınmaz; denge bozulursa raporlanır.
@@ -326,3 +332,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-11-20 | 0, 1.1, 1.2, 3.3, 3.4, 4, 5 | Çalışma B yalnızca ekibin 4 üyesiyle; hipotez testi yerine katılımcı başına betimsel raporlama; sıra 2/2, yerine alma yok; ekip içi yanlılıklar sınırlılık olarak eklendi; etik kurul ifadeleri çıkarıldı | Danışmanla kararlaştırılan örneklem; 4 kişiyle test gücü yetersiz (d_z ≈ 2,13) | Evet (katılımcı verisi yok) |
 | 2026-11-21 | 4, 5 | Kalibrasyon eşiği sabit 2,5° yerine tuş boyutundan türetiliyor (θ = atan((k/2)/60 cm)); Polat'ın K oturumu ilk ve Taha yürütür; prova ve pilot ayrı cümle setiyle (`prova_sentences.json`) | Ekip ölçümleri (1,8–4,5°) sabit eşiğin üstünde; ekip içi testte prova deney cümlelerini açığa çıkarırdı | Evet (katılımcı verisi yok; yalnızca ekibin göz takibi ölçümleri görüldü) |
 | 2026-11-25 | 2.4 | Kilit öncesi düzeltme: SUS-TR kaynağı yazıldı (10 Kasım'da doğrulanmıştı); WPM tanımının kaynağı (Wobbrock, 2007) eklendi ve künyesi doğrulandı (s. 47–74); k'nin deney ekranındaki ana uygulama tuşundan ölçüleceği ve ekran boyutuna göre θ notu eklendi; kalibrasyon maddesindeki eskimiş tarih yerine "ayrım yazılmadan K oturumu başlamaz" | Kilitli belgede eskimiş bilgi kalmaması | Evet (katılımcı verisi yok); kural değişmedi |
+| 2026-12-01 | 4 | B koşulunda derlem önerileri kapalı (`EXPANDER_PHRASEBOOK_SLOTS=0`); dilbilgisi süzgeci ve olasılık sıralaması açık, ayarlar oturumlar arasında sabit | #47–#48 aday listesinin ilk 2 yerini derlem cümlelerine ayırdı; deney cümleleri derlemde olmadığı için bu yerler deneyde hep yanlış olur | Evet (katılımcı verisi yok) |

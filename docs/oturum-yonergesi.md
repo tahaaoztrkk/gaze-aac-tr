@@ -54,7 +54,8 @@ sistemin koda göre belirlediği koşul sırası olmalı.
 
 **Yazılım**
 - [ ] Sunucu ve arayüz çalışıyor; tarayıcı **tam ekran**, adres `http://localhost:5173/?deney`.
-- [ ] `.env`: `DWELL_MS=700`, `GAZE_SOURCE=webcam`.
+- [ ] `.env`: `DWELL_MS=700`, `GAZE_SOURCE=webcam`, **`EXPANDER_PHRASEBOOK_SLOTS=0`** (derlem önerileri kapalı; ön kayıt
+      Bölüm 4). Dilbilgisi süzgeci açık kalır. Bu üç satır ve `LLAMACPP_MODEL` not formuna yazılır.
 - [ ] Sağlayıcı `EXPANDER_PROVIDER=llamacpp` (demo dizüstü, RTX 5060 Laptop 8 GB; karar: Taha, 20 Kasım). `mock` değil;
       `mock` ile alınan kayıt analizde uyarı verir. Bütün katılımcılarda aynı sağlayıcı ve aynı model dosyası kullanılır.
 - [ ] `llama-server` ince ayarlı GGUF modelle çalışıyor; `.env`'de `LLAMACPP_URL` doğru (`docs/setup.md` → "Demo bilgisayarı
