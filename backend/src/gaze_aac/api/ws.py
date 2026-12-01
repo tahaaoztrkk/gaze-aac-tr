@@ -14,7 +14,9 @@ gelir ve tarayıcı sekmesi kapansa bile o ana kadarki olaylar diskte kalır.
 
 from __future__ import annotations
 
+import asyncio
 import time
+from collections.abc import Callable
 from datetime import datetime
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -353,6 +355,22 @@ async def _handle_message(
         return
 
 
+def _finish_expand(
+    pending: set[asyncio.Task[None]], session_id: str
+) -> Callable[[asyncio.Task[None]], None]:
+    """Biten genişletme görevini kümeden çıkarır, hatasını günlüğe yazar."""
+
+    def done(task: asyncio.Task[None]) -> None:
+        pending.discard(task)
+        if task.cancelled():
+            return
+        exc = task.exception()
+        if exc is not None and not isinstance(exc, WebSocketDisconnect):
+            logger.error("Genişletme hata verdi (%s): %r", session_id, exc)
+
+    return done
+
+
 @router.websocket("/ws")
 async def gaze_socket(websocket: WebSocket) -> None:
     """Bakış akışı ve genişletme için ana kanal."""
@@ -361,6 +379,7 @@ async def gaze_socket(websocket: WebSocket) -> None:
     settings = get_settings()
     expansion: ExpansionService = websocket.app.state.expansion
     session = registry.create(settings)
+    pending: set[asyncio.Task[None]] = set()
 
     try:
         await _send(
@@ -385,6 +404,15 @@ async def gaze_socket(websocket: WebSocket) -> None:
                 )
                 continue
 
+            if isinstance(message, ClientExpand):
+                # Genişletme saniyeler sürebilir. Döngüde beklenirse o sürede
+                # gelen bakış örnekleri kuyrukta birikir: imleç donar, sonra
+                # topluca yetişir. Bu yüzden ayrı görevde koşar.
+                task = asyncio.create_task(_handle_message(message, session, websocket, expansion))
+                pending.add(task)
+                task.add_done_callback(_finish_expand(pending, session.session_id))
+                continue
+
             await _handle_message(message, session, websocket, expansion)
 
     except WebSocketDisconnect:
@@ -392,6 +420,8 @@ async def gaze_socket(websocket: WebSocket) -> None:
     except Exception:  # pragma: no cover - beklenmeyen hata
         logger.exception("WebSocket oturumu hata ile kapandı: %s", session.session_id)
     finally:
+        for task in pending:
+            task.cancel()
         # Deney bitmeden kopan bağlantı kayıtta görünsün; analiz o cümleyi
         # yeni bağlantıdaki tekrarından alır.
         session.log("disconnect", wall=_now())

@@ -59,14 +59,3 @@ class Phrasebook:
                 if len(found) == limit:
                     break
         return found
-
-    def warm_up(self, scheme: str = "S4") -> None:
-        """Şemanın kısaltmalarını önceden hesaplar.
-
-        S4 her cümleyi Zemberek'le çözümler; önbellek boşken ilk arama
-        saniyeler sürer. Açılışta arka planda çağrılır.
-        """
-        matcher = get_scheme(scheme)
-        for group in self._by_length.values():
-            for sentence in group:
-                matcher.abbreviate(sentence)

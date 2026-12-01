@@ -12,7 +12,6 @@ istek başına kurulmaz.
 from __future__ import annotations
 
 import asyncio
-import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Any
@@ -86,10 +85,9 @@ def expansion_extras(settings: Settings) -> dict[str, Any]:
         if tagger is not None and hasattr(tagger, "analyze_words"):
             extras["plausibility"] = PlausibilityFilter(tagger, corpus_words(settings.train_path))
     if settings.expander_phrasebook_slots > 0:
-        phrasebook = Phrasebook.from_file(settings.train_path)
-        # S4 aramaları Zemberek önbelleği dolunca hızlanır; açılışı bekletmeden doldur.
-        threading.Thread(target=phrasebook.warm_up, name="phrasebook-s4", daemon=True).start()
-        extras["phrasebook"] = phrasebook
+        # S4 önbelleği arka planda doldurulmaz: Zemberek GIL'i tutar ve açılıştan
+        # sonraki yarım dakika bakış akışını ve genişletmeyi yavaşlatıyordu.
+        extras["phrasebook"] = Phrasebook.from_file(settings.train_path)
         extras["phrasebook_slots"] = settings.expander_phrasebook_slots
     logger.info(
         "Aday iyileştirme | dilbilgisi süzgeci=%s | derlem önerisi=%d",
