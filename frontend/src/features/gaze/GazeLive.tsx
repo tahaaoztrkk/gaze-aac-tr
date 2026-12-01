@@ -207,8 +207,6 @@ export function GazeLive() {
   const poseInfoRef = useRef<HTMLParagraphElement>(null);
   // TEŞHİS AMAÇLI: dikey tahminin gerçekte ne kadar genişlediğini görmek için.
   // Teşhis bitince kaldırılacak.
-  const debugRef = useRef<HTMLParagraphElement>(null);
-  const rawRangeRef = useRef({ minY: Infinity, maxY: -Infinity });
   const modelRef = useRef<LinearGazeModel | null>(null);
   const correctionRef = useRef<AxisCorrection>({ gainX: 1, offsetX: 0, gainY: 1, offsetY: 0 });
   const liveRef = useRef(false);
@@ -358,14 +356,6 @@ export function GazeLive() {
     }
 
     const [rawX, rawY] = predictLinear(model, features.values);
-    const rawRange = rawRangeRef.current;
-    if (rawY < rawRange.minY) rawRange.minY = rawY;
-    if (rawY > rawRange.maxY) rawRange.maxY = rawY;
-    if (debugRef.current) {
-      debugRef.current.textContent =
-        `ham y: ${rawY.toFixed(2)} (görülen aralık ${rawRange.minY.toFixed(2)}–${rawRange.maxY.toFixed(2)}) · ` +
-        `ham x: ${rawX.toFixed(2)}`;
-    }
     const { gainX, offsetX, gainY, offsetY } = correctionRef.current;
     const x = filterRef.current.x.apply(
       medianRef.current.x.apply(clamp01(rawX * gainX + offsetX)),
@@ -521,7 +511,6 @@ export function GazeLive() {
     medianRef.current.x.reset();
     medianRef.current.y.reset();
     closedFramesRef.current = 0;
-    rawRangeRef.current = { minY: Infinity, maxY: -Infinity };
     // Hücreler kalibrasyon sırasında DOM'dan kalkar; eski vurgu geçersizdir.
     activeTileRef.current = -1;
     liveRef.current = true;
@@ -902,19 +891,6 @@ export function GazeLive() {
                   color: 'var(--warn)',
                   fontSize: 24,
                   margin: 0,
-                }}
-              />
-              {/* TEŞHİS AMAÇLI: dikey tahmin sorununu incelemek için eklendi, sonra kaldırılacak. */}
-              <p
-                ref={debugRef}
-                style={{
-                  position: 'absolute',
-                  bottom: 40,
-                  right: 16,
-                  margin: 0,
-                  fontSize: 14,
-                  fontFamily: 'monospace',
-                  color: 'var(--text-dim)',
                 }}
               />
               <p
