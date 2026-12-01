@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 GazeSource = Literal["mouse", "webcam"]
@@ -81,6 +81,17 @@ class Settings(BaseSettings):
     # Eski sürüm: turkish-gemma-aac-Q4_K_M.gguf
     llamacpp_model: str = "turkish-gemma-aac-v2-Q4_K_M.gguf"
     llamacpp_max_tokens: int = Field(default=24, ge=4, le=128)
+    llamacpp_temperature: float = Field(default=0.7, ge=0.0, le=2.0)
+    # top_k'ya ek kaç aday üretilip model olasılığıyla elenecek. 0: eleme yok.
+    llamacpp_extra_samples: int = Field(default=3, ge=0, le=10)
+    # Ortalama log olasılığı bunun altındaki adaylar gösterilmez. Boş: eşik yok.
+    llamacpp_min_mean_logprob: float | None = None
+
+    @field_validator("llamacpp_min_mean_logprob", mode="before")
+    @classmethod
+    def _empty_is_none(cls, value: object) -> object:
+        """``.env``'de boş bırakılan eşik "eşik yok" demektir."""
+        return None if value == "" else value
 
     llm_base_url: str = ""
     llm_api_key: str = ""
