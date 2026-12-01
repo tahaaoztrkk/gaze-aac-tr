@@ -94,6 +94,34 @@ class TestServiceExtras:
             "Sabun istiyorum.",
         ]
 
+    async def test_phrasebook_is_sent_early_and_model_asked_for_the_rest(self) -> None:
+        seen_top_k: list[int] = []
+
+        class _Recording(_Scripted):
+            async def expand(self, request: ExpansionRequest) -> list[Candidate]:
+                seen_top_k.append(request.top_k)
+                return await super().expand(request)
+
+        partials: list[list[str]] = []
+
+        async def on_partial(candidates: list[Candidate]) -> None:
+            partials.append([c.text for c in candidates])
+
+        provider = _Recording(["Sabun istiyorum.", "Sıcak içecek.", "Sus işte."])
+        service = ExpansionService(
+            provider, phrasebook=Phrasebook(["Su istiyorum."]), phrasebook_slots=2
+        )
+        result = await service.expand(
+            ExpansionRequest(abbreviation="s i", scheme="S1", top_k=3), on_partial=on_partial
+        )
+        assert partials == [["Su istiyorum."]]
+        assert seen_top_k == [2]
+        assert [c.text for c in result.candidates] == [
+            "Su istiyorum.",
+            "Sabun istiyorum.",
+            "Sıcak içecek.",
+        ]
+
     async def test_full_phrasebook_skips_the_model(self) -> None:
         provider = _Scripted(["Sabun istiyorum."])
         service = ExpansionService(

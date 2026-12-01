@@ -90,6 +90,9 @@ class Settings(BaseSettings):
     llamacpp_temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     # top_k'ya ek kaç aday üretilip model olasılığıyla elenecek. 0: eleme yok.
     llamacpp_extra_samples: int = Field(default=3, ge=0, le=10)
+    # llama-server --parallel ile aynı olmalı. İstek sayısı bunu aşmaz: aşan
+    # istekler ikinci tura kalır ve gecikme neredeyse ikiye katlanır. 0: sınır yok.
+    llamacpp_parallel: int = Field(default=5, ge=0, le=16)
     # Ortalama log olasılığı bunun altındaki adaylar gösterilmez. Boş: eşik yok.
     llamacpp_min_mean_logprob: float | None = None
 

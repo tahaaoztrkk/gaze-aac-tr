@@ -60,6 +60,7 @@ class LlamaCppProvider:
         expected_model: str = "",
         extra_samples: int = 0,
         min_mean_logprob: float | None = None,
+        parallel: int = 0,
     ) -> None:
         if not base_url:
             raise ValueError("LLAMACPP_URL ayarlanmalı, örn. http://127.0.0.1:8080")
@@ -74,6 +75,9 @@ class LlamaCppProvider:
         if extra_samples < 0:
             raise ValueError("extra_samples negatif olamaz")
         self.extra_samples = extra_samples
+        # llama-server'ın yuva sayısı (--parallel). Daha fazla istek ikinci tura
+        # kalır ve süre neredeyse ikiye katlanır; fazladan örnekler bu sınıra kırpılır.
+        self.parallel = parallel
         self.min_mean_logprob = min_mean_logprob
         self._warned_no_scores = False
 
@@ -84,7 +88,7 @@ class LlamaCppProvider:
         için farklıdır: aynı tohum aynı cümleyi verir, ek istek boşa gider.
         """
         greedy = attempt == 0 and index == 0
-        per_attempt = top_k + self.extra_samples
+        per_attempt = self.request_count(top_k)
         return {
             "prompt": prompt,
             "n_predict": self.max_tokens,
@@ -110,7 +114,7 @@ class LlamaCppProvider:
                         f"{self.base_url}/completion",
                         json=self.payload(prompt, index, request.attempt, request.top_k),
                     )
-                    for index in range(request.top_k + self.extra_samples)
+                    for index in range(self.request_count(request.top_k))
                 )
             )
         texts: list[str] = []
@@ -143,6 +147,13 @@ class LlamaCppProvider:
                 f"llama.cpp sunucusuna ulaşılamadı: {self.base_url}. "
                 "llama-server çalışıyor mu? (docs/setup.md, 'Demo bilgisayarı')"
             ) from exc
+
+    def request_count(self, top_k: int) -> int:
+        """Bir denemede gönderilecek istek sayısı: ``top_k`` + fazladan, yuva sınırında."""
+        wanted = top_k + self.extra_samples
+        if self.parallel > 0:
+            wanted = min(wanted, max(top_k, self.parallel))
+        return wanted
 
     def loaded_model(self) -> str | None:
         """Sunucunun yüklediği GGUF dosyasının adı; öğrenilemezse None."""
