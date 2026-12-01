@@ -457,6 +457,64 @@ export function GazeLive() {
       check();
     });
 
+  /**
+   * İki köşegen noktaya bakılarak eksen başına kazanç+offset çözülür ve
+   * izin verilen baş aralığı o anki ölçülen yaw/pitch'e kaydırılır.
+   * `recenter()` (Space) ve kalibrasyon sonu bunu paylaşır: baş hangi
+   * pozdaysa ("düz" olması şart değil) o pozdaki gerçek ölçümle düzeltir —
+   * kullanıcının önceden bilinmeyen bir "başlangıç pozuna" tam dönmesini
+   * beklemek (daha önceki deneme) kamera gürültüsünde güvenilir çalışmadı.
+   */
+  const measureAndFitCorrection = async (model: LinearGazeModel): Promise<void> => {
+    const means: Array<[number, number] | null> = [];
+    let yawSum = 0;
+    let pitchSum = 0;
+    let poseCount = 0;
+    for (const target of RECENTER_POINTS) {
+      const samples = await collectAt(target);
+      if (samples.length === 0) {
+        means.push(null);
+        continue;
+      }
+      let sumX = 0;
+      let sumY = 0;
+      for (const sample of samples) {
+        const [x, y] = predictLinear(model, sample.features);
+        sumX += x;
+        sumY += y;
+        yawSum += sample.features[YAW] ?? 0;
+        pitchSum += sample.features[PITCH] ?? 0;
+        poseCount += 1;
+      }
+      means.push([sumX / samples.length, sumY / samples.length]);
+    }
+
+    const [a, b] = means;
+    if (a && b) {
+      const [rawXa, rawYa] = a;
+      const [rawXb, rawYb] = b;
+      const [trueXa, trueYa] = RECENTER_POINTS[0];
+      const [trueXb, trueYb] = RECENTER_POINTS[1];
+      const fx = fitAxis(rawXa, trueXa, rawXb, trueXb);
+      const fy = fitAxis(rawYa, trueYa, rawYb, trueYb);
+      correctionRef.current = { gainX: fx.gain, offsetX: fx.offset, gainY: fy.gain, offsetY: fy.offset };
+    }
+
+    const baseline = headBaselineRef.current;
+    const range = headRangeRef.current;
+    if (poseCount > 0 && baseline && range) {
+      const yaw = yawSum / poseCount;
+      const pitch = pitchSum / poseCount;
+      const deltaYaw = yaw - baseline.yaw;
+      const deltaPitch = pitch - baseline.pitch;
+      headRangeRef.current = {
+        yaw: [range.yaw[0] + deltaYaw, range.yaw[1] + deltaYaw],
+        pitch: [range.pitch[0] + deltaPitch, range.pitch[1] + deltaPitch],
+      };
+      headBaselineRef.current = { yaw, pitch };
+    }
+  };
+
   const goLive = () => {
     filterRef.current.x.reset();
     filterRef.current.y.reset();
@@ -524,6 +582,7 @@ export function GazeLive() {
       setPrompt(null);
       for (const target of shuffled(HEAD_POINTS)) collected.push(...(await collectAt(target)));
     }
+
     busyRef.current = false;
 
     // Kalibrasyon sırasındaki kırpışlar modele girmesin.
@@ -560,6 +619,15 @@ export function GazeLive() {
     const fy = fitAxis(groupMedian(0.1, 1), 0.1, groupMedian(0.9, 1), 0.9);
     correctionRef.current = { gainX: fx.gain, offsetX: fx.offset, gainY: fy.gain, offsetY: fy.offset };
 
+    // Baş turlarının sonuncusu (örn. "aşağı") bittiğinde baş hâlâ o yönde
+    // kalmış olabilir. Yukarıdaki düzeltme kalibrasyon verisinin ortalamasına
+    // göre hesaplandı; baş şu an tam olarak nerede duruyorsa onunla son bir
+    // kez ölçüp düzeltmek, kullanıcıyı bilmediği bir "başlangıç pozuna"
+    // dönmeye zorlamaktan daha güvenilir — Boşluk (recenter) ile aynı adım.
+    setPrompt('Son olarak şu iki noktaya bak; baş pozun buna göre ayarlanacak.');
+    await measureAndFitCorrection(model);
+    setPrompt(null);
+
     goLive();
   };
 
@@ -580,55 +648,8 @@ export function GazeLive() {
     busyRef.current = true;
     liveRef.current = false;
     setPhase('recenter');
-
-    const means: Array<[number, number] | null> = [];
-    let yawSum = 0;
-    let pitchSum = 0;
-    let poseCount = 0;
-    for (const target of RECENTER_POINTS) {
-      const samples = await collectAt(target);
-      if (samples.length === 0) {
-        means.push(null);
-        continue;
-      }
-      let sumX = 0;
-      let sumY = 0;
-      for (const sample of samples) {
-        const [x, y] = predictLinear(model, sample.features);
-        sumX += x;
-        sumY += y;
-        yawSum += sample.features[YAW] ?? 0;
-        pitchSum += sample.features[PITCH] ?? 0;
-        poseCount += 1;
-      }
-      means.push([sumX / samples.length, sumY / samples.length]);
-    }
+    await measureAndFitCorrection(model);
     busyRef.current = false;
-
-    const [a, b] = means;
-    if (a && b) {
-      const [rawXa, rawYa] = a;
-      const [rawXb, rawYb] = b;
-      const [trueXa, trueYa] = RECENTER_POINTS[0];
-      const [trueXb, trueYb] = RECENTER_POINTS[1];
-      const fx = fitAxis(rawXa, trueXa, rawXb, trueXb);
-      const fy = fitAxis(rawYa, trueYa, rawYb, trueYb);
-      correctionRef.current = { gainX: fx.gain, offsetX: fx.offset, gainY: fy.gain, offsetY: fy.offset };
-    }
-
-    const baseline = headBaselineRef.current;
-    const range = headRangeRef.current;
-    if (poseCount > 0 && baseline && range) {
-      const yaw = yawSum / poseCount;
-      const pitch = pitchSum / poseCount;
-      const deltaYaw = yaw - baseline.yaw;
-      const deltaPitch = pitch - baseline.pitch;
-      headRangeRef.current = {
-        yaw: [range.yaw[0] + deltaYaw, range.yaw[1] + deltaYaw],
-        pitch: [range.pitch[0] + deltaPitch, range.pitch[1] + deltaPitch],
-      };
-      headBaselineRef.current = { yaw, pitch };
-    }
     goLive();
   };
 
