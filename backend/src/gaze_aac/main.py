@@ -11,8 +11,10 @@ istek başına kurulmaz.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -21,9 +23,11 @@ from . import __version__
 from .api.routes import expansion as expansion_routes
 from .api.routes import health as health_routes
 from .api.ws import router as ws_router
-from .config import get_settings
+from .config import Settings, get_settings
 from .nlp.expander import ExpansionService, build_provider
-from .nlp.schemes import warm_up_schemes
+from .nlp.phrasebook import Phrasebook
+from .nlp.plausibility import PlausibilityFilter, corpus_words
+from .nlp.schemes import get_scheme, warm_up_schemes
 from .utils.logging import get_logger, setup_logging
 
 logger = get_logger(__name__)
@@ -38,7 +42,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     provider = build_provider(settings.expander_provider, settings)
     # S4 geri kontrolü Zemberek'i kullanır; yüklemesi ilk isteğe kalmasın.
     warm_up_schemes()
-    app.state.expansion = ExpansionService(provider, max_refills=settings.expander_max_refills)
+    app.state.expansion = ExpansionService(
+        provider,
+        max_refills=settings.expander_max_refills,
+        **expansion_extras(settings),
+    )
+    check_model = getattr(provider, "check_model", None)
+    if callable(check_model):
+        # Hangi ince ayar sürümünün yüklü olduğu açılışta görünsün (llamacpp).
+        message = await asyncio.to_thread(check_model)
+        (logger.warning if message.startswith("UYARI") else logger.info)("%s", message)
 
     logger.info(
         "Hazır | bakış kaynağı=%s | genişletici=%s | dwell=%d ms | ekran=%s",
@@ -51,6 +64,40 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     )
     yield
     logger.info("Kapanıyor")
+
+
+def expansion_extras(settings: Settings) -> dict[str, Any]:
+    """Ana uygulamaya özgü aday iyileştirmeleri: dilbilgisi süzgeci, derlem önerileri.
+
+    İkisi de eğitim kümesini (``train.jsonl``) okur; test ve doğrulama
+    cümleleri uygulamaya sızmasın. Dosya yoksa ikisi de kapalı kalır.
+    """
+    extras: dict[str, Any] = {}
+    wanted = settings.expander_grammar_filter or settings.expander_phrasebook_slots > 0
+    if not wanted:
+        return extras
+    if not settings.train_path.exists():
+        logger.warning(
+            "UYARI: %s yok; dilbilgisi süzgeci ve derlem önerileri kapalı. "
+            "Önce: python -m gaze_aac.data.build_corpus",
+            settings.train_path,
+        )
+        return extras
+    if settings.expander_grammar_filter:
+        tagger = getattr(get_scheme("S4"), "tagger", None)
+        if tagger is not None and hasattr(tagger, "analyze_words"):
+            extras["plausibility"] = PlausibilityFilter(tagger, corpus_words(settings.train_path))
+    if settings.expander_phrasebook_slots > 0:
+        # S4 önbelleği arka planda doldurulmaz: Zemberek GIL'i tutar ve açılıştan
+        # sonraki yarım dakika bakış akışını ve genişletmeyi yavaşlatıyordu.
+        extras["phrasebook"] = Phrasebook.from_file(settings.train_path)
+        extras["phrasebook_slots"] = settings.expander_phrasebook_slots
+    logger.info(
+        "Aday iyileştirme | dilbilgisi süzgeci=%s | derlem önerisi=%d",
+        "açık" if "plausibility" in extras else "kapalı",
+        extras.get("phrasebook_slots", 0),
+    )
+    return extras
 
 
 def create_app() -> FastAPI:

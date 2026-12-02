@@ -12,10 +12,12 @@ Geri kontrol (back-check) burada, sağlayıcıdan bağımsız olarak uygulanır:
 from __future__ import annotations
 
 import time
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 from ..schemas.expansion import Candidate, ExpansionRequest, ExpansionResult
+from .phrasebook import Phrasebook
 from .schemes import get_scheme
 
 
@@ -47,17 +49,35 @@ def back_check(candidates: list[Candidate], request: ExpansionRequest) -> list[C
 class ExpansionService:
     """Sağlayıcıyı çağırır, geri kontrolü uygular, süreyi ölçer."""
 
-    def __init__(self, provider: ExpansionProvider, max_refills: int = 1) -> None:
+    def __init__(
+        self,
+        provider: ExpansionProvider,
+        max_refills: int = 1,
+        plausibility: Callable[[str], bool] | None = None,
+        phrasebook: Phrasebook | None = None,
+        phrasebook_slots: int = 0,
+    ) -> None:
         """
         Args:
             provider: Adayları üreten sağlayıcı.
             max_refills: Geri kontrolden sonra ``top_k``'dan az geçerli aday
                 kalırsa sağlayıcıya en fazla kaç ek istek gideceği.
+            plausibility: Verilirse geri kontrolden geçen ama Türkçe olarak
+                bozuk adaylar (``plausibility.PlausibilityFilter``) geçersiz
+                sayılır; arayüz göstermez, eksik kalırsa ek istek gider.
+            phrasebook: Verilirse derlemde kısaltması birebir uyan cümleler
+                adayların başına konur, en fazla ``phrasebook_slots`` tane.
+                Simülasyon bunu vermez; ölçülen şey sağlayıcı kalır.
         """
         if max_refills < 0:
             raise ValueError("max_refills negatif olamaz")
+        if phrasebook_slots < 0:
+            raise ValueError("phrasebook_slots negatif olamaz")
         self._provider = provider
         self.max_refills = max_refills
+        self._plausibility = plausibility
+        self._phrasebook = phrasebook
+        self.phrasebook_slots = phrasebook_slots
 
     @property
     def provider(self) -> ExpansionProvider:
@@ -67,7 +87,11 @@ class ExpansionService:
     def provider_name(self) -> str:
         return self._provider.name
 
-    async def expand(self, request: ExpansionRequest) -> ExpansionResult:
+    async def expand(
+        self,
+        request: ExpansionRequest,
+        on_partial: Callable[[list[Candidate]], Awaitable[None]] | None = None,
+    ) -> ExpansionResult:
         """Kısaltmayı genişletir ve doğrulanmış adayları döner.
 
         Arayüz geçersiz adayları gizler. Model beş adaydan üçünü kısaltmaya
@@ -75,21 +99,42 @@ class ExpansionService:
         cümle o turda hiç çıkmayabilir. Bu yüzden geçerli aday ``top_k``'dan
         azsa sağlayıcıdan ``attempt`` artırılarak ek aday istenir. Ek istek
         süreye eklenir, ölçülen gecikme bunu içerir.
+
+        Derlem önerileri varsa model beklenmeden ``on_partial`` ile hemen
+        bildirilir (arayüz onları anında gösterir) ve sağlayıcıdan yalnızca
+        kalan yer kadar aday istenir: llama-server'da bir tur az istek, daha
+        kısa süre demektir.
         """
         started = time.perf_counter()
         # (deneme sırası, aday): önceki denemenin adayı sonrakinin önünde kalır,
         # çünkü puanlar ayrı çağrılardan gelir ve karşılaştırılamaz.
         collected: list[tuple[int, Candidate]] = []
         seen: set[str] = set()
+        pinned = self._pinned(request)
+        seen.update(candidate.text for candidate in pinned)
+        needed = request.top_k - len(pinned)
+        if pinned and on_partial is not None:
+            await on_partial(list(pinned))
         for attempt in range(self.max_refills + 1):
-            current = request if attempt == 0 else request.model_copy(update={"attempt": attempt})
+            if needed <= 0:
+                break
+            update: dict[str, int] = {"top_k": needed} if pinned else {}
+            if attempt > 0:
+                update["attempt"] = attempt
+            current = request.model_copy(update=update) if update else request
             raw = await self._provider.expand(current)
             for candidate in back_check(raw, request):
                 if candidate.text in seen:
                     continue
                 seen.add(candidate.text)
+                if (
+                    candidate.valid
+                    and self._plausibility
+                    and not self._plausibility(candidate.text)
+                ):
+                    candidate = candidate.model_copy(update={"valid": False})
                 collected.append((attempt, candidate))
-            if sum(c.valid for _, c in collected) >= request.top_k:
+            if sum(c.valid for _, c in collected) >= needed:
                 break
 
         # Geçerli adaylar öne; kendi içlerinde önce deneme sırası, sonra puan.
@@ -101,11 +146,19 @@ class ExpansionService:
         ]
 
         return ExpansionResult(
-            candidates=ordered[: request.top_k],
+            candidates=(pinned + ordered)[: request.top_k],
             provider=self._provider.name,
             latency_ms=(time.perf_counter() - started) * 1000.0,
             model_id=getattr(self._provider, "model_id", None),
         )
+
+    def _pinned(self, request: ExpansionRequest) -> list[Candidate]:
+        """Derlemden gelen hazır adaylar; en üstte durur, geri kontrolden geçmiş sayılır."""
+        if self._phrasebook is None or self.phrasebook_slots == 0:
+            return []
+        limit = min(self.phrasebook_slots, request.top_k)
+        texts = self._phrasebook.lookup(request.abbreviation, request.scheme, limit)
+        return [Candidate(text=text, score=0.0, valid=True) for text in texts]
 
 
 def default_corpus_path(settings: object) -> Path | None:
@@ -165,6 +218,11 @@ def build_provider(
         return LlamaCppProvider(
             base_url=getattr(settings, "llamacpp_url", "http://127.0.0.1:8080"),
             max_tokens=getattr(settings, "llamacpp_max_tokens", 24),
+            expected_model=getattr(settings, "llamacpp_model", ""),
+            temperature=getattr(settings, "llamacpp_temperature", 0.7),
+            extra_samples=getattr(settings, "llamacpp_extra_samples", 0),
+            parallel=getattr(settings, "llamacpp_parallel", 0),
+            min_mean_logprob=getattr(settings, "llamacpp_min_mean_logprob", None),
         )
 
     if provider_name == "openai_compatible":

@@ -56,3 +56,7 @@ results/gaze/*.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Rapor: önizleme PDF'leri ve Word kilit dosyaları
+report/*.pdf
+report/~$*

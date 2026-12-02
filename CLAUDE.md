@@ -34,7 +34,10 @@ backend/src/gaze_aac/
   nlp/
     schemes.py       S1–S4 şemaları, Türkçe küçük harf, kısaltma kanonikleştirme
     morphology.py    Zemberek ile S4 ek etiketleri (NEG PAST FUT PROG Q 1S 2S PLUR)
-    expander.py      ExpansionService: sağlayıcı çağrısı, geri kontrol, ek istek, süre ölçümü
+    expander.py      ExpansionService: sağlayıcı çağrısı, geri kontrol, ek istek, süre ölçümü;
+                     ana uygulamada dilbilgisi süzgeci ve derlem önerisi (simülasyonda yok)
+    plausibility.py  Zemberek ile bozuk aday süzgeci (tanınmayan kelime, yüklemsiz cümle)
+    phrasebook.py    Eğitim kümesinde kısaltması birebir uyan hazır cümleler
     prompts.py       İstem şablonu; eğitim ve çıkarım AYNI fonksiyonu kullanır
     providers/       mock, ngram, hf_local (transformers+peft), llamacpp (llama-server /completion),
                      openai_compatible
@@ -66,7 +69,8 @@ data/study/                       Kullanıcı testi cümleleri (sentences.json) 
 data/processed/, data/sessions/, models/, results/*   Repoya girmez (.gitignore)
 docs/                             architecture, setup, ws-protocol (+ ws-schema.json), hipotezler, yönergeler
 notebooks/qlora_colab.ipynb       Colab'da ince ayar ve GGUF dışa aktarma
-report/                           LaTeX rapor (İngilizce; tek kaynak burası, PR'la yazılır; PDF CI'da derlenir)
+report/                           rapor.docx: bölüm şablonundan Word rapor (İngilizce; tek kaynak, aynı anda tek kişi
+                                  düzenler, PR'la girer; CI LibreOffice ile önizleme PDF'i üretir; kurallar report/README.md)
 ```
 
 ## Veri akışı
@@ -154,7 +158,10 @@ değerlerini üretir; o p değerleri rapora konmaz.
 grup bazlı %80/%10/%10 bölme, `split` alanı dolu cümleler o kümede sabit) →
 `data/processed/{train,val,test,training_pairs}.jsonl` → `finetune` (Colab) →
 adaptör → `hf_local` ya da GGUF'a çevrilip `llamacpp` (demo bilgisayarı,
-`llama-server --parallel 5`).
+`llama-server --parallel 5`, `backend/scripts/llama_server.ps1`). GGUF'u
+llama-server yükler; backend yalnızca `LLAMACPP_MODEL` (varsayılan
+`turkish-gemma-aac-v2-Q4_K_M.gguf`, eski sürüm `turkish-gemma-aac-Q4_K_M.gguf`)
+ile yüklü dosyayı açılışta `/props`'tan denetler ve uyuşmazlıkta uyarır.
 
 ## Çalıştırma ve test
 

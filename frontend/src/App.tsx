@@ -36,9 +36,6 @@ import { useGazeSource } from '@/hooks/useGazeSource';
 import { speak } from '@/lib/speech';
 import type { GazeTarget } from '@/types/messages';
 
-/** Söylenen cümleler listesinin üst kenarı (global.css `.history` ile aynı). */
-const HISTORY_TOP_PX = 120;
-
 export default function App() {
   const studyEnabled = useMemo(
     () => new URLSearchParams(window.location.search).has('deney'),
@@ -339,36 +336,50 @@ export default function App() {
 
         {block && trial && <StudyTarget study={study} block={block} trial={trial} />}
 
-        <section className="composer">
-          <p className="composer__label">{lettersOnly ? 'Metin' : 'Kısaltma'}</p>
-          <p className="composer__value">{abbreviation || '—'}</p>
-          <p className="composer__hint">
-            {mode === 'groups' &&
-              (lettersOnly
-                ? 'Harf grubuna bakın · kelime bitince Boşluk · cümle bitince Seslendir'
-                : 'Harf grubuna bakın · kelime bitince Boşluk')}
-            {mode === 'letters' &&
-              activeGroup !== null &&
-              `Grup: ${LETTER_GROUPS[activeGroup]?.join(' ')}`}
-            {mode === 'suffixes' && 'Bu kelimenin ekleri hangileri? · bitince Bitti'}
-          </p>
-        </section>
+        {/* Kısaltma solda, adaylar sağda: adaylar üst alanın bütün yüksekliğini kullanır. */}
+        <div className="workspace">
+          <section className="composer">
+            <p className="composer__label">{lettersOnly ? 'Metin' : 'Kısaltma'}</p>
+            <p className="composer__value">{abbreviation || '—'}</p>
+            <p className="composer__hint">
+              {mode === 'groups' &&
+                (lettersOnly
+                  ? 'Harf grubuna bakın · kelime bitince Boşluk · cümle bitince Seslendir'
+                  : 'Harf grubuna bakın · kelime bitince Boşluk')}
+              {mode === 'letters' &&
+                activeGroup !== null &&
+                `Grup: ${LETTER_GROUPS[activeGroup]?.join(' ')}`}
+              {mode === 'suffixes' && 'Bu kelimenin ekleri hangileri? · bitince Bitti'}
+            </p>
+            {!inStudy && spoken.length > 0 && (
+              // Kısaltmanın altında durur; sağda dururken adayların üstüne biniyordu.
+              // En yeni cümle en üstte, sığmayan eskiler gizlenir.
+              <aside className="history" aria-label="Söylenen cümleler">
+                {spoken.map((text, index) => (
+                  <button key={`${text}-${index}`} type="button" onClick={() => speak(text)}>
+                    {text}
+                  </button>
+                ))}
+              </aside>
+            )}
+          </section>
 
-        {!lettersOnly && (
-          <CandidateList
-            candidates={state.candidates}
-            dwellTargetId={state.dwellTargetId}
-            dwellProgress={state.dwellProgress}
-            latencyMs={state.lastLatencyMs}
-            noResult={
-              validCandidates.length === 0 &&
-              abbreviation.trim() !== '' &&
-              state.candidatesFor === abbreviation.trim()
-            }
-            onSelect={handleTileClick}
-            onTargetsChange={setCandidateTargets}
-          />
-        )}
+          {!lettersOnly && (
+            <CandidateList
+              candidates={state.candidates}
+              dwellTargetId={state.dwellTargetId}
+              dwellProgress={state.dwellProgress}
+              latencyMs={state.lastLatencyMs}
+              noResult={
+                validCandidates.length === 0 &&
+                abbreviation.trim() !== '' &&
+                state.candidatesFor === abbreviation.trim()
+              }
+              onSelect={handleTileClick}
+              onTargetsChange={setCandidateTargets}
+            />
+          )}
+        </div>
       </div>
 
       <main className="keyboard">
@@ -382,22 +393,6 @@ export default function App() {
           />
         ))}
       </main>
-
-      {!inStudy && spoken.length > 0 && (
-        // Liste ızgaranın üst kenarında kesilir: uzarsa sağ üstteki tuşun
-        // üstüne biner. En yeni cümle en üstte, sığmayan eskiler gizlenir.
-        <aside
-          className="history"
-          aria-label="Söylenen cümleler"
-          style={{ maxHeight: `calc(${GRID_TOP * 100}% - ${HISTORY_TOP_PX + 8}px)` }}
-        >
-          {spoken.map((text, index) => (
-            <button key={`${text}-${index}`} type="button" onClick={() => speak(text)}>
-              {text}
-            </button>
-          ))}
-        </aside>
-      )}
 
       <StudyOverlay study={study} block={block} onBegin={handleBeginBlock} />
 
