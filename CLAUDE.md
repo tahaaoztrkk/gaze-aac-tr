@@ -89,8 +89,10 @@ bildirir. MediaPipe FaceLandmarker tarayıcıda koşar (`features/gaze/`),
 `useWebcamGaze` tam ekran kalibrasyonu yürütür (9 nokta baş sabit + 4 baş
 pozunda 5'er nokta), `browserGaze.ts` modeli kurar (StandardScaler + Ridge,
 köşe düzeltmesi, kırpış kapısı, baş aralığı, iki noktalı ortalama) ve
-tahmin edilen nokta mevcut `gaze` mesajıyla gider. Protokol değişmedi;
-yumuşatma yalnızca sunucuda yapılır (tarayıcıda ikinci kez yapılmaz).
+tahmin edilen nokta 5 karelik medyandan geçip mevcut `gaze` mesajıyla gider.
+Protokol değişmedi. Yumuşatma `?bakis`'teki sırayla yapılır: medyan tarayıcıda
+(`useWebcamGaze`), One Euro sunucuda (`GazeSmoother`; sunucuda medyan yok,
+One Euro tarayıcıda ikinci kez yapılmaz).
 Kırpışta, yüz yokken, baş aralık dışındayken ya da pencere boyutu
 kalibrasyondakinden farklıyken örnek gönderilmez ve neden ekrana yazılır.
 Kısayollar: Boşluk ortala, K yeniden kalibre et, Esc süren akışı bırak,
@@ -107,13 +109,19 @@ ekranı hatayı θ ile karşılaştırır: θ = atan((k/2)/mesafe), k = tuşun k
 kenarı (`layout.ts` `KEY_SIZE`'dan hesaplanır; ön kayıt k'nın deney ekranında
 cetvelle doğrulanmasını ister). Deneme sayacı son kabulden beri sayar (en
 fazla 3: ilk + 2 yeniden); karar deneyi yürütenindir, arayüz zorlamaz.
-Ekran ölçüleri sunucudan `ready.screen_width_cm` / `ready.screen_distance_cm`
-ile gelir. Tarayıcı fiziksel boyutu bilemediği için genişliği sunucu bulur
-(`gaze/display.py`): `SCREEN_WIDTH_CM` yazılıysa o, değilse Windows WMI
-(`WmiMonitorBasicDisplayParams`, tam cm, açılışta bir kez, tek etkin monitör
-şartı), o da olmazsa `SCREEN_WIDTH_FALLBACK_CM`; kaynak `screen_width_source`
-ile gider ve sonuç ekranında yazar. Testler `conftest.py`'de
-`SCREEN_WIDTH_CM`'i sabitler, Windows'a sormaz.
+Ekran genişliği: tarayıcı fiziksel boyutu bilemez, sayfa komut da
+çalıştıramaz. `backend/.env`'de `SCREEN_WIDTH_CM` (cetvelle) yazılıysa
+`ready.screen_width_cm` ile gelir ve soru çıkmaz. Yoksa `null` gelir;
+kalibrasyondan önce `ScreenSizeDialog` köşegeni (inç) açılır listeden sorar,
+genişlik en-boy oranından hesaplanır ve `localStorage`'da saklanır
+(`features/gaze/screenSize.ts`). "Bilmiyorum" yardımı tarayıcıdan tespit
+edilen işletim sistemine göre kopyalanabilir komut (Windows PowerShell WMI,
+Linux EDID `/sys/class/drm/*/edid` + od/awk, kurulum gerekmez; ikisi de
+köşegeni inç yazar) ya da menü yolu (macOS: Bu Mac Hakkında) gösterir;
+sekmeler yalnızca Windows / macOS / Linux. Kurulum ve sonuç ekranında "Ekran: 16″ (siz seçtiniz)"
+yazar. Windows'tan sunucu tarafında otomatik okuma (eski `gaze/display.py`)
+kaldırıldı: sunucu başka bilgisayardaysa yanlış ekranı ölçüyordu. Mesafe
+`ready.screen_distance_cm` (60 cm, yönergeyle sabit).
 
 Eksikler: doğrulama sonucu yalnızca ekranda; deney kaydına girmesi K4a
 (`calibration_sample.purpose: "validate"`) ile olacak. Kalibrasyon tarayıcı
@@ -123,7 +131,11 @@ imleç dikeyde kayıyor (ör. "j k l m" yerine hemen altındaki "Boşluk"). Bu,
 10–13 Kasım ölçümlerindeki dikey hatayla uyumlu; ayrıca ana uygulamada ızgara
 ekranın yalnızca alt %62'sini kapladığı için (`layout.ts` `GRID_AREA`) tuşlar
 tam ekran `?bakis` ızgarasından ~%40 alçak. Izgara kararı ve θ bunu hesaba
-katmalı.
+katmalı. 27 Kasım'da aynı titreme `?bakis`'te de görüldü (alt sırada, ham y
+aralığı -0,10–1,52'ye kadar büyüyor). Muhtemel sebep `relativeIris`'teki
+`relY`'nin göz kapağı açıklığına bölünmesi: payda birkaç piksel ve aşağı
+bakınca küçülüyor. Berkay'a bırakıldı (öneri: göz genişliğine bölen ek
+öznitelik, `irisFeatures` içinde).
 Kalıcı yol (K1-b) `gaze_features` mesajı ve sunucudaki `GazeMapper`
 (`calibration_sample` / `calibration_fit` hazır) ile olacak; karar
 `docs/oneri-canli-bakis-mesaji.md` içinde bekliyor. `?bakis` sayfası

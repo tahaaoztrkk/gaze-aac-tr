@@ -8,18 +8,39 @@
  * Deneyi yürüten sonucu not formuna yazar; kabul ya da yeniden kalibrasyon
  * kararı onundur, arayüz yalnızca sayar ve gösterir.
  *
+ * Ekran boyutu kalibrasyondan önce ScreenSizeDialog ile sorulur (.env'de
+ * SCREEN_WIDTH_CM yoksa); kurulum ekranında gösterilir ve değiştirilebilir.
+ *
  * İmleç durduğunda nedeni yazılır: sessizce donmak en kötüsü.
  */
 
 import type { HoldReason } from '@/features/gaze/browserGaze';
+import { formatInches } from '@/features/gaze/screenSize';
 import {
   MAX_CALIBRATION_ATTEMPTS,
   type CalibrationCheck,
+  type ScreenSize,
   type WebcamGaze,
 } from '@/features/gaze/useWebcamGaze';
 
 interface Props {
   gaze: WebcamGaze;
+  /** Hesapta kullanılacak ekran ölçüsü (kurulum ekranında gösterilir). */
+  screen?: ScreenSize | null;
+  /** Ekran boyutu kullanıcı seçimiyse değiştirme; .env'den geliyorsa yok. */
+  onChangeScreen?: () => void;
+}
+
+/** "16″ (≈ 35,4 cm genişlik)" ya da "35,4 cm (cetvelle, .env)". */
+function screenText(
+  widthCm: number,
+  source: ScreenSize['widthSource'],
+  inches: number | null,
+): string {
+  const cm = fmt(widthCm);
+  return source === 'user' && inches !== null
+    ? `${formatInches(inches)}″ (≈ ${cm} cm genişlik, siz seçtiniz)`
+    : `${cm} cm genişlik (cetvelle ölçülmüş, backend/.env)`;
 }
 
 function trackingText(gaze: WebcamGaze): string {
@@ -30,7 +51,7 @@ function trackingText(gaze: WebcamGaze): string {
   return 'Kamera bekleniyor…';
 }
 
-export function CalibrationScreen({ gaze }: Props) {
+export function CalibrationScreen({ gaze, screen = null, onChangeScreen }: Props) {
   const { phase, view } = gaze;
   if (phase === 'off' || phase === 'live') return null;
 
@@ -50,6 +71,19 @@ export function CalibrationScreen({ gaze }: Props) {
         <button type="button" disabled={!ready} onClick={gaze.calibrate}>
           Kalibrasyonu başlat
         </button>
+        {screen && (
+          <p className="calibration__dim">
+            Ekran: {screenText(screen.widthCm, screen.widthSource, screen.inches)}
+            {onChangeScreen && (
+              <>
+                {' '}
+                <button type="button" className="calibration__link" onClick={onChangeScreen}>
+                  Değiştir
+                </button>
+              </>
+            )}
+          </p>
+        )}
       </div>
     );
   }
@@ -114,7 +148,8 @@ export function verdictOf(check: CalibrationCheck): Verdict {
 function CheckResult({ gaze }: Props) {
   const check = gaze.check;
   if (!check) return null;
-  const { result, thetaDeg, keyShortCm, attempt, screenWidthCm, screenWidthSource } = check;
+  const { result, thetaDeg, keyShortCm, attempt, screenWidthCm, screenWidthSource, screenInches } =
+    check;
   const verdict = verdictOf(check);
 
   return (
@@ -153,22 +188,15 @@ function CheckResult({ gaze }: Props) {
           Ekran ölçüsü bilinmiyor: sunucuya bağlı mısınız?
         </p>
       )}
-      {screenWidthSource === 'default' && (
-        <p className="calibration__error">
-          Ekran genişliği otomatik okunamadı; varsayılan {fmt(screenWidthCm ?? 0)} cm kullanıldı,
-          derece güvenilmez. Ekranı cetvelle ölçüp backend/.env içine SCREEN_WIDTH_CM yazın.
-        </p>
-      )}
 
       {result && (
         <p className="calibration__details">
           Yatay {fmt(result.horizontalDeg)}° · dikey {fmt(result.verticalDeg)}° · medyan{' '}
           {fmt(result.medianDeg)}° · {result.frames} kare ({result.skipped} kırpış atlandı)
-          {screenWidthCm !== null && screenWidthSource !== 'default' && (
+          {screenWidthCm !== null && screenWidthSource !== null && (
             <>
               <br />
-              Ekran genişliği {fmt(screenWidthCm)} cm (
-              {screenWidthSource === 'auto' ? "Windows'tan otomatik okundu" : 'elle girildi'}).
+              Ekran: {screenText(screenWidthCm, screenWidthSource, screenInches)}.
             </>
           )}
           {keyShortCm !== null && (

@@ -61,8 +61,20 @@ class TestWebSocket:
             assert message["session_id"]
             assert message["dwell_ms"] > 0
             # Kamera modunda arayüz doğrulama hatasını bu ikisiyle dereceye çevirir.
-            assert message["screen_width_cm"] > 0
+            # conftest SCREEN_WIDTH_CM'i sabitliyor: env değeri olduğu gibi gitmeli.
+            assert message["screen_width_cm"] == 34.5
             assert message["screen_distance_cm"] > 0
+
+    def test_ready_without_screen_width_asks_browser(
+        self, client: TestClient, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from gaze_aac.config import get_settings
+
+        monkeypatch.delenv("SCREEN_WIDTH_CM", raising=False)
+        get_settings.cache_clear()
+        with client.websocket_connect("/ws") as socket:
+            message = socket.receive_json()
+            assert message["screen_width_cm"] is None
 
     def test_gaze_sample_echoes_smoothed_position(self, client: TestClient) -> None:
         with client.websocket_connect("/ws") as socket:

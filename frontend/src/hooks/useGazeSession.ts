@@ -17,9 +17,8 @@ import type {
 } from '@/types/messages';
 
 export interface ScreenInfo {
-  widthCm: number;
-  /** env: elle yazıldı · auto: Windows'tan okundu · default: okunamadı. */
-  widthSource: 'env' | 'auto' | 'default';
+  /** backend/.env SCREEN_WIDTH_CM (cetvelle); `null` ise ekran boyutu kullanıcıya sorulur. */
+  widthCm: number | null;
   distanceCm: number;
 }
 
@@ -102,8 +101,7 @@ export function useGazeSession(
               expanderProvider: message.expander_provider,
               dwellMs: message.dwell_ms,
               screen: {
-                widthCm: message.screen_width_cm,
-                widthSource: message.screen_width_source,
+                widthCm: message.screen_width_cm ?? null,
                 distanceCm: message.screen_distance_cm,
               },
             }));

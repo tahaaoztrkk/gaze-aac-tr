@@ -81,7 +81,7 @@ böylece farklı çözünürlükler arasında taşınabilir kalır.
 
 | type | Ne zaman | Alanlar |
 | --- | --- | --- |
-| `ready` | `hello` sonrası | `session_id`, `gaze_source`, `expander_provider`, `dwell_ms`, `screen_width_cm`, `screen_width_source` (`env` \| `auto` \| `default`), `screen_distance_cm` |
+| `ready` | `hello` sonrası | `session_id`, `gaze_source`, `expander_provider`, `dwell_ms`, `screen_width_cm` (sayı ya da `null`), `screen_distance_cm` |
 | `gaze` | Her bakış örneğine karşılık | `x`, `y`, `t` |
 | `dwell_progress` | Bakış bir hedefin üstündeyken | `target_id`, `progress` (0–1) |
 | `selection` | Dwell eşiği aşılınca | `target_id`, `dwell_ms` |
@@ -92,14 +92,13 @@ böylece farklı çözünürlükler arasında taşınabilir kalır.
 
 `ready.screen_width_cm` ve `ready.screen_distance_cm` kamera modunda doğrulama
 hatasını dereceye çevirmek içindir (kalibrasyon tarayıcıda, K1-a). Tarayıcı
-ekranın fiziksel boyutunu bilemez; sunucu aynı bilgisayarda çalıştığı için
-genişliği şu sırayla bulur ve kaynağını `screen_width_source` ile bildirir:
-`env` (`backend/.env` içinde `SCREEN_WIDTH_CM` yazılı, cetvelle ölçülen değer
-her zaman kazanır) → `auto` (Windows'un monitörden okuduğu görüntü alanı, tam
-cm; `gaze/display.py`) → `default` (`SCREEN_WIDTH_FALLBACK_CM`; otomatik
-okuma yapılamadı, ör. Windows dışı ya da birden fazla monitör; derece
-güvenilmez). Mesafe (`SCREEN_DISTANCE_CM`, 60 cm) otomatik bulunamaz; oturum
-yönergesiyle sabit tutulur.
+ekranın fiziksel boyutunu bilemez ve sayfa işletim sisteminde komut
+çalıştıramaz. `screen_width_cm`, `backend/.env` içinde `SCREEN_WIDTH_CM`
+(deney bilgisayarında cetvelle ölçülen genişlik) yazılıysa o değerdir; yoksa
+`null` gelir ve arayüz kalibrasyondan önce ekranın köşegenini (inç) kullanıcıya
+sorar, genişliği ekranın en-boy oranından hesaplar ve tarayıcıda saklar
+(`features/gaze/screenSize.ts`). Mesafe (`SCREEN_DISTANCE_CM`, 60 cm)
+bulunamaz; oturum yönergesiyle sabit tutulur.
 
 Deney hataları `code` ile ayrılır: `invalid_participant` (kod K07 biçiminde
 değil), `study_materials_missing` / `study_materials_invalid` (cümle dosyası
@@ -142,7 +141,7 @@ ister; bu yüzden bazı `candidates` yanıtları normalden geç gelebilir.
 → {"type":"hello","screen_width":1920,"screen_height":1080}
 ← {"type":"ready","session_id":"a3f9c2","gaze_source":"mouse",
    "expander_provider":"mock","dwell_ms":700,
-   "screen_width_cm":36.0,"screen_width_source":"auto","screen_distance_cm":60.0}
+   "screen_width_cm":null,"screen_distance_cm":60.0}
 
 → {"type":"targets","targets":[
      {"id":"group:0","x":0.03,"y":0.37,"width":0.22,"height":0.19,

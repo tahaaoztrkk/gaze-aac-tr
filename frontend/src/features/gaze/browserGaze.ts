@@ -7,9 +7,10 @@
  * Sayılar ve kurallar GazeLive.tsx ile aynı tutuldu; biri değişirse diğeri de
  * gözden geçirilmeli.
  *
- * Yumuşatma burada YAPILMAZ: sunucudaki GazeSmoother (Median5 + One Euro) aynı
- * işi yapıyor; iki kez yumuşatmak imleci gereksiz geciktirir. Çıktı, ekranın
- * 0–1 aralığına kırpılmış ham tahmindir ve mevcut `gaze` mesajıyla gider.
+ * Yumuşatma burada YAPILMAZ. Çıktı, ekranın 0–1 aralığına kırpılmış ham
+ * tahmindir. useWebcamGaze onu 5 karelik medyandan geçirip mevcut `gaze`
+ * mesajıyla yollar; One Euro sunucudaki GazeSmoother'da yapılır (?bakis'teki
+ * medyan → One Euro sırası böylece korunur; sunucuda medyan yok).
  *
  * Kalıcı yol (K1-b) gelince model sunucudaki GazeMapper'a taşınır ve bu dosya
  * yalnızca öznitelik gönderen ince bir katmana iner.

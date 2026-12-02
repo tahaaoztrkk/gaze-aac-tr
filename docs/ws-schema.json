@@ -554,19 +554,17 @@
           "type": "integer"
         },
         "screen_width_cm": {
-          "description": "Ekranın fiziksel genişliği, cm; tarayıcı içi kalibrasyon hatasını dereceye çevirmek için",
-          "title": "Screen Width Cm",
-          "type": "number"
-        },
-        "screen_width_source": {
-          "description": "Genişliğin kaynağı: env (SCREEN_WIDTH_CM), auto (Windows'tan okundu), default (okunamadı, SCREEN_WIDTH_FALLBACK_CM; güvenilmez)",
-          "enum": [
-            "env",
-            "auto",
-            "default"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
           ],
-          "title": "Screen Width Source",
-          "type": "string"
+          "default": null,
+          "description": "Cetvelle ölçülen ekran genişliği, cm (SCREEN_WIDTH_CM). null ise arayüz ekran boyutunu kullanıcıya sorar; kalibrasyon hatasını dereceye çevirmek için",
+          "title": "Screen Width Cm"
         },
         "screen_distance_cm": {
           "description": "Göz–ekran mesafesi (SCREEN_DISTANCE_CM)",
@@ -579,8 +577,6 @@
         "gaze_source",
         "expander_provider",
         "dwell_ms",
-        "screen_width_cm",
-        "screen_width_source",
         "screen_distance_cm"
       ],
       "title": "ServerReady",

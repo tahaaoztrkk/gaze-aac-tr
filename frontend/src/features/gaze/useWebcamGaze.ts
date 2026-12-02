@@ -33,7 +33,7 @@ import {
   type ScreenGeometry,
   type ValidationResult,
 } from './browserGaze';
-import { PITCH, YAW, irisFeatures, type GazeSample } from './gazeLinear';
+import { Median5, PITCH, YAW, irisFeatures, type GazeSample } from './gazeLinear';
 import { useFaceTracking, type FaceFrame, type TrackingStatus } from './useFaceTracking';
 
 // Zamanlamalar GazeLive.tsx ile aynı.
@@ -70,19 +70,22 @@ export interface CalibrationCheck {
   /** Ekran ölçüsü bilinmiyorsa `null`. */
   thetaDeg: number | null;
   keyShortCm: number | null;
-  /** Hesapta kullanılan ekran genişliği ve kaynağı (sunucudan). */
+  /** Hesapta kullanılan ekran genişliği, kaynağı ve (kullanıcı seçtiyse) inç değeri. */
   screenWidthCm: number | null;
   screenWidthSource: ScreenWidthSource | null;
+  screenInches: number | null;
   /** Son kabulden beri kaçıncı kalibrasyon (1'den başlar). */
   attempt: number;
 }
 
-/** env: SCREEN_WIDTH_CM · auto: Windows'tan okundu · default: okunamadı (güvenilmez). */
-export type ScreenWidthSource = 'env' | 'auto' | 'default';
+/** env: backend/.env SCREEN_WIDTH_CM (cetvelle) · user: kullanıcı inç olarak seçti. */
+export type ScreenWidthSource = 'env' | 'user';
 
 export interface ScreenSize {
   widthCm: number;
   widthSource: ScreenWidthSource;
+  /** Kullanıcının seçtiği köşegen; `env` ise `null`. */
+  inches: number | null;
   distanceCm: number;
 }
 
@@ -133,7 +136,7 @@ interface Options {
   /** Örnek gönderilsin mi (ör. bağlantı açıkken). */
   sending: boolean;
   onSample: (sample: RawGazeSample) => void;
-  /** Ekranın fiziksel ölçüsü (sunucudan, `ready`); yoksa hata dereceye çevrilemez. */
+  /** Ekranın fiziksel ölçüsü (.env ya da kullanıcı seçimi); yoksa hata dereceye çevrilemez. */
   screen: ScreenSize | null;
   /** Bir tuşun normalize boyutu; θ bundan hesaplanır. */
   keySize: { width: number; height: number };
@@ -206,6 +209,13 @@ export function useWebcamGaze({
   const poseRef = useRef<PoseWatcher | null>(null);
   const holdRef = useRef<HoldReason | null>(null);
   const closedFramesRef = useRef(0);
+  /**
+   * ?bakis'teki sıra: kırpılmış tahmin → 5 karelik medyan → One Euro. Sunucudaki
+   * GazeSmoother yalnızca One Euro yapıyor; medyan burada, sunucuya gitmeden
+   * önce uygulanır. Medyan, filtreden kaçan tek kare sıçramalarını yutar; o
+   * olmadan imleç ara ara komşu tuşa zıplayıp dwell'i bozuyordu.
+   */
+  const medianRef = useRef({ x: new Median5(), y: new Median5() });
 
   const setHoldOnce = (reason: HoldReason | null) => {
     if (holdRef.current === reason) return;
@@ -266,10 +276,12 @@ export function useWebcamGaze({
     }
     closedFramesRef.current = 0;
     setHoldOnce(null);
+    const x = medianRef.current.x.apply(estimate.x);
+    const y = medianRef.current.y.apply(estimate.y);
     if (!sendingRef.current) return;
     onSampleRef.current({
-      x: estimate.x,
-      y: estimate.y,
+      x,
+      y,
       t: frame.t,
       confidence: features?.confidence ?? 1,
     });
@@ -342,6 +354,8 @@ export function useWebcamGaze({
 
   const goLive = () => {
     closedFramesRef.current = 0;
+    medianRef.current.x.reset();
+    medianRef.current.y.reset();
     setHoldOnce(null);
     setView(null);
     liveRef.current = true;
@@ -445,6 +459,7 @@ export function useWebcamGaze({
         keyShortCm: theta?.keyShortCm ?? null,
         screenWidthCm: known?.widthCm ?? null,
         screenWidthSource: known?.widthSource ?? null,
+        screenInches: known?.inches ?? null,
         attempt,
       });
       setView(null);

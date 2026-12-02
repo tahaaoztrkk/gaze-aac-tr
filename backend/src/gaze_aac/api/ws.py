@@ -21,7 +21,6 @@ from pydantic import TypeAdapter, ValidationError
 
 from ..config import get_settings
 from ..gaze.calibration import CalibrationError
-from ..gaze.display import resolve_screen_width
 from ..nlp.expander import ExpansionService
 from ..schemas.expansion import ExpansionRequest
 from ..schemas.messages import (
@@ -345,7 +344,6 @@ async def gaze_socket(websocket: WebSocket) -> None:
     settings = get_settings()
     expansion: ExpansionService = websocket.app.state.expansion
     session = registry.create(settings)
-    screen = resolve_screen_width(settings)
 
     try:
         await _send(
@@ -355,8 +353,7 @@ async def gaze_socket(websocket: WebSocket) -> None:
                 gaze_source=settings.gaze_source,
                 expander_provider=expansion.provider_name,
                 dwell_ms=settings.dwell_ms,
-                screen_width_cm=screen.cm,
-                screen_width_source=screen.source,
+                screen_width_cm=settings.screen_width_cm,
                 screen_distance_cm=settings.screen_distance_cm,
             ),
         )
