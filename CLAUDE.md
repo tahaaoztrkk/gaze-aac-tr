@@ -171,7 +171,7 @@ Backend (`backend/` içinden, sanal ortam etkin):
 pip install -e ".[dev]"            # [gaze] MediaPipe/OpenCV, [llm] torch/transformers/peft
 cp .env.example .env               # Windows: copy
 uvicorn gaze_aac.main:app --reload --port 8010
-pytest                             # ~311 test
+pytest                             # ~348 test
 ruff check src tests && ruff format src tests
 mypy src                           # strict
 python -m gaze_aac.data.build_corpus
