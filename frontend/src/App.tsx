@@ -8,6 +8,9 @@
  * Kullanıcı testi `?deney` adresiyle açılır. Deneyde koşul plandan gelir:
  * A'da yalnızca harf harf yazılır (aday listesi ve 'Tamamla' yok), B'de
  * kısaltma planın şemasıyla girilir ve şema seçicisi kilitlenir.
+ * "Deneyi başlat"tan önce aynı sayfada serbest deneme yapılabilir (klavye A
+ * gibi, kayıt yok; features/study/freePractice.ts): sayfa değişmediği için
+ * kamera kalibrasyonu korunur.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -17,7 +20,12 @@ import { CandidateList } from '@/components/CandidateList';
 import { GazeCursor } from '@/components/GazeCursor';
 import { ScreenSizeDialog } from '@/components/ScreenSizeDialog';
 import { StatusBar } from '@/components/StatusBar';
-import { StudyControls, StudyOverlay, StudyTarget } from '@/components/StudyPanel';
+import {
+  FreePracticeBanner,
+  StudyControls,
+  StudyOverlay,
+  StudyTarget,
+} from '@/components/StudyPanel';
 import { TargetTile } from '@/components/TargetTile';
 import {
   GRID_TOP,
@@ -30,6 +38,7 @@ import {
 } from '@/features/keyboard/layout';
 import { loadInches, saveInches, widthCmFromInches } from '@/features/gaze/screenSize';
 import type { ScreenSize } from '@/features/gaze/useWebcamGaze';
+import { canStartFreePractice } from '@/features/study/freePractice';
 import { useStudy } from '@/features/study/useStudy';
 import { useGazeSession } from '@/hooks/useGazeSession';
 import { useGazeSource } from '@/hooks/useGazeSource';
@@ -165,8 +174,12 @@ export default function App() {
   );
 
   const inStudy = study.phase !== 'idle';
+  // Serbest deneme yalnızca deney başlamadan sürer; başladığı an (ms) ya da null.
+  const [practiceStartedAt, setPracticeStartedAt] = useState<number | null>(null);
+  const practicing = studyEnabled && !inStudy && practiceStartedAt !== null;
   const condition = inStudy ? (block?.condition ?? null) : null;
-  const lettersOnly = condition === 'A';
+  // Serbest deneme A koşulu gibi: Tamamla ve aday listesi yok (yönerge 4.4b).
+  const lettersOnly = condition === 'A' || practicing;
   const activeScheme = condition === 'B' && block ? block.scheme : scheme;
   schemeRef.current = activeScheme;
   lettersOnlyRef.current = lettersOnly;
@@ -308,6 +321,18 @@ export default function App() {
     beginBlock();
   }, [restartTrial, beginBlock]);
 
+  const canPractice = canStartFreePractice(study.phase, webcam.phase);
+  const startPractice = useCallback(() => {
+    restartTrial();
+    setPracticeStartedAt(performance.now());
+  }, [restartTrial]);
+  // Bitince yazılanlar silinir: deneyin ilk cümlesi boş klavyeyle başlamalı.
+  const stopPractice = useCallback(() => {
+    restartTrial();
+    setSpoken([]);
+    setPracticeStartedAt(null);
+  }, [restartTrial]);
+
   const handleSkip = useCallback(() => {
     skip(abbreviationRef.current.trim());
     restartTrial();
@@ -320,7 +345,7 @@ export default function App() {
           state={state}
           scheme={activeScheme}
           onSchemeChange={setScheme}
-          schemeLocked={condition !== null}
+          schemeLocked={condition !== null || practicing}
         >
           {studyEnabled && (
             <StudyControls
@@ -330,10 +355,15 @@ export default function App() {
               error={state.lastError}
               onStart={start}
               onSkip={handleSkip}
+              practiceStartedAt={practicing ? practiceStartedAt : null}
+              canPractice={canPractice}
+              onStartPractice={startPractice}
+              onStopPractice={stopPractice}
             />
           )}
         </StatusBar>
 
+        {practicing && <FreePracticeBanner />}
         {block && trial && <StudyTarget study={study} block={block} trial={trial} />}
 
         {/* Kısaltma solda, adaylar sağda: adaylar üst alanın bütün yüksekliğini kullanır. */}
@@ -351,7 +381,7 @@ export default function App() {
                 `Grup: ${LETTER_GROUPS[activeGroup]?.join(' ')}`}
               {mode === 'suffixes' && 'Bu kelimenin ekleri hangileri? · bitince Bitti'}
             </p>
-            {!inStudy && spoken.length > 0 && (
+            {!inStudy && !practicing && spoken.length > 0 && (
               // Kısaltmanın altında durur; sağda dururken adayların üstüne biniyordu.
               // En yeni cümle en üstte, sığmayan eskiler gizlenir.
               <aside className="history" aria-label="Söylenen cümleler">
