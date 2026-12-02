@@ -140,6 +140,13 @@ aralığı -0,10–1,52'ye kadar büyüyor). Muhtemel sebep `relativeIris`'teki
 `relY`'nin göz kapağı açıklığına bölünmesi: payda birkaç piksel ve aşağı
 bakınca küçülüyor. Berkay'a bırakıldı (öneri: göz genişliğine bölen ek
 öznitelik, `irisFeatures` içinde).
+2 Aralık'ta doğrulama ekranıyla ilk ölçüm (Yusuf, art arda 3 kalibrasyon,
+θ = 1,9°): ortalama 1,9 / 2,8 / 2,6°, yatay 1,3 / 1,1 / 1,5°, dikey
+1,2 / 2,5 / 1,8°. Sınırın altına yalnızca ilk deneme indi (kıl payı); hata
+farkını dikey belirliyor ve yeniden kalibrasyon iyileştirmedi (yorgunluk ya da
+baş pozu kayması olabilir; Berkay'ın #44'ü bunu yalnızca `?bakis`'te düzeltiyor,
+birleşirse `browserGaze.ts`/`useWebcamGaze.ts`'e taşınmalı). Deneyden önce
+dikey düzeltme ya da tuş boyutu (θ) kararı gerekiyor (PR #51).
 Kalıcı yol (K1-b) `gaze_features` mesajı ve sunucudaki `GazeMapper`
 (`calibration_sample` / `calibration_fit` hazır) ile olacak; karar
 `docs/oneri-canli-bakis-mesaji.md` içinde bekliyor. `?bakis` sayfası
