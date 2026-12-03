@@ -17,20 +17,21 @@
 
 import { useEffect, useRef } from 'react';
 
-import {
-  useWebcamGaze,
-  type RawGazeSample,
-  type ScreenSize,
-  type WebcamGaze,
-} from '@/features/gaze/useWebcamGaze';
+import { useWebcamGaze, type ScreenSize, type WebcamGaze } from '@/features/gaze/useWebcamGaze';
 
-export type { RawGazeSample };
+/** İki kaynağın ortak çıktısı: sunucuya `gaze` mesajıyla giden nokta. */
+export interface SourceSample {
+  x: number;
+  y: number;
+  t: number;
+  confidence: number;
+}
 
 export type GazeSourceKind = 'mouse' | 'webcam';
 
 interface Options {
   kind: GazeSourceKind;
-  onSample: (sample: RawGazeSample) => void;
+  onSample: (sample: SourceSample) => void;
   /** Fare örnekleme hızı. Backend 30 Hz varsayıyor; kamera kare başına bir örnek verir. */
   hz?: number;
   /** Örnek gönderilsin mi (ör. bağlantı açıkken). Kamera bundan bağımsız açık kalır. */
