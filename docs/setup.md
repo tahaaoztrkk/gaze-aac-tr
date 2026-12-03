@@ -16,8 +16,8 @@ komutu değişir (`source .venv/bin/activate`).
 Depoyu klonlayın ve VS Code'da **klasörü** açın (tek dosyayı değil):
 
 ```bash
-git clone <repo-url> FINAL-YEAR-PROJECT
-cd FINAL-YEAR-PROJECT
+git clone https://github.com/tahaaoztrkk/gaze-aac-tr.git
+cd gaze-aac-tr
 code .
 ```
 
@@ -364,16 +364,34 @@ model GGUF'a çevrilip llama.cpp ile çalışır.
 **1. GGUF üretimi (Colab).** Defterdeki "GGUF dışa aktarma" bölümü adaptörü
 modelle birleştirir ve Q4_K_M dosyasını (~5,5 GB) Drive'a
 `gaze-aac/turkish-gemma-aac-Q4_K_M.gguf` olarak yazar. Dosyayı demo
-bilgisayarına indirin, örn. `models/` klasörüne.
+bilgisayarında repo kökündeki `models/` klasörüne koyun (`models/` repoya girmez).
+
+**Model sürümleri.** Varsayılan model ikinci ince ayar koşusunun çıktısı
+`turkish-gemma-aac-v2-Q4_K_M.gguf`'tur; ilk sürüm `turkish-gemma-aac-Q4_K_M.gguf`
+adıyla durur. Hangisinin kullanılacağı `backend/.env` içindeki
+`LLAMACPP_MODEL` ile seçilir. Model dosyasını backend değil llama-server
+yükler; backend açılışta llama-server'a hangi dosyanın yüklü olduğunu sorar ve
+`LLAMACPP_MODEL`'den farklıysa günlüğe `UYARI` yazar. Her aday kümesi
+kayıtta `model_id` ile birlikte tutulur.
 
 **2. llama-server.** [llama.cpp sürümlerinden](https://github.com/ggml-org/llama.cpp/releases)
 Windows CUDA derlemesini indirin. RTX 50 serisi kartlar için yeni CUDA
 sürümlü (cu12.8 ve üstü) derleme gerekir; çalışmazsa Vulkan derlemesini
-deneyin. Sonra:
+deneyin. Sonra repo kökünden:
 
 ```powershell
-llama-server -m models\turkish-gemma-aac-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 5 --port 8080
+powershell -ExecutionPolicy Bypass -File backend\scripts\llama_server.ps1
 ```
+
+Betik modeli `LLAMACPP_MODEL`'e göre `models\` altında bulur ve şu komutu
+çalıştırır (elle de yazılabilir):
+
+```powershell
+llama-server -m models\turkish-gemma-aac-v2-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 5 --port 8080
+```
+
+Eski sürümü bir kez denemek için `-Model turkish-gemma-aac-Q4_K_M.gguf`;
+`llama-server` PATH'te değilse `-LlamaServer C:\yol\llama-server.exe` ekleyin.
 
 - `-ngl 99`: bütün katmanlar GPU'da.
 - `--parallel 5`: beş aday aynı anda, tek toplu işte üretilir.
@@ -385,6 +403,41 @@ llama-server -m models\turkish-gemma-aac-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 
 ```
 EXPANDER_PROVIDER=llamacpp
 LLAMACPP_URL=http://127.0.0.1:8080
+LLAMACPP_MODEL=turkish-gemma-aac-v2-Q4_K_M.gguf
+```
+
+Backend açılırken günlükte `llama-server modeli: turkish-gemma-aac-v2-Q4_K_M.gguf`
+satırı görünmeli.
+
+**Dilbilgisi süzgeci ve derlem önerileri (yalnızca ana uygulama).** Model
+olasılığı "Salyamımın ilacını." gibi bozuk adayları her zaman eleyemiyor.
+`EXPANDER_GRAMMAR_FILTER=true` iken Zemberek'in tanımadığı ve eğitim
+derleminde de geçmeyen kelime içeren ya da son kelimesi belirtme/tamlayan
+halinde isim olan (yüklemsiz) adaylar gizlenir. Eğitim kümesinde hiçbir
+cümleyi, doğrulama kümesinde 291 cümleden 4'ünü ("kanülüm", "başucuma",
+"ayakucuma", "emojisi") atıyor. `EXPANDER_PHRASEBOOK_SLOTS=2` iken eğitim
+kümesinde kısaltması birebir uyan en fazla iki cümle (kısa olan önce) adayların
+başına konur: "s i" → "Su istiyorum.", "Sütlaç istiyorum.". İkisi de
+`data/processed/train.jsonl` ister (`python -m gaze_aac.data.build_corpus`);
+dosya yoksa backend uyarı yazar ve ikisi de kapalı kalır. Simülasyon bunları
+kullanmaz. Kullanıcı testinde deney cümleleri derlemde olmadığından derlem
+önerileri iki aday yerini doldurur; testte `EXPANDER_PHRASEBOOK_SLOTS=0`
+düşünülmeli.
+
+**Aday eleme.** Örnekleme kısaltmaya uyan ama anlamsız cümleler de üretir
+("s i" → "Salyamı içemiyorum."). Bu yüzden `EXPANDER_TOP_K`'dan
+`LLAMACPP_EXTRA_SAMPLES` (varsayılan 3) kadar fazla aday üretilir, her biri
+modelin kendi olasılığıyla (belirteç başına ortalama log olasılık, `n_probs`)
+puanlanır ve en olası `TOP_K` aday gösterilir. `LLAMACPP_MIN_MEAN_LOGPROB`
+verilirse (örn. `-1.5`) eşiğin altındakiler hiç gösterilmez; eşik
+doğrulama kümesinde simülasyonla seçilmelidir. İstek sayısı
+`LLAMACPP_PARALLEL`'i (llama-server `--parallel` ile aynı, varsayılan 5) aşmaz:
+aşan istekler ikinci tura kalıyor, gecikmeyi neredeyse ikiye katlıyordu. Ana
+uygulamada derlem önerileri modeli beklemeden hemen gösterilir ve modelden
+yalnızca kalan yer kadar aday istenir (5 yuvada 3 aday + 2 fazladan, tek tur). Karşılaştırma için iki ayarla ayrı ayrı:
+
+```bash
+python -m gaze_aac.evaluation.simulate --providers llamacpp --schemes S1 --limit 100 --out results/eleme_3.csv
 ```
 
 Gecikmeyi ölçmek için (sunucu açıkken):

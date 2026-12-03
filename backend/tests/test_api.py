@@ -126,6 +126,30 @@ class TestWebSocket:
             assert message["abbreviation"] == "s i"
             assert message["latency_ms"] >= 0.0
 
+    def test_gaze_keeps_flowing_while_expansion_runs(self, client: TestClient) -> None:
+        """Genişletme sürerken bakış örnekleri beklememeli; yoksa imleç donar."""
+        import asyncio
+
+        from gaze_aac.nlp.expander import ExpansionService
+        from gaze_aac.schemas.expansion import Candidate, ExpansionRequest
+
+        class _Slow:
+            name = "slow"
+
+            async def expand(self, request: ExpansionRequest) -> list[Candidate]:
+                await asyncio.sleep(0.5)
+                return [Candidate(text="Su istiyorum.")]
+
+        client.app.state.expansion = ExpansionService(_Slow())  # type: ignore[attr-defined]
+        with client.websocket_connect("/ws") as socket:
+            socket.receive_json()  # ready
+            socket.send_json({"type": "expand", "abbreviation": "s i", "scheme": "S1"})
+            socket.send_json(
+                {"type": "gaze", "point": {"x": 0.5, "y": 0.5, "t": 0.0, "confidence": 1.0}}
+            )
+            order = [socket.receive_json()["type"] for _ in range(2)]
+            assert order == ["gaze", "candidates"]
+
     def test_invalid_message_does_not_close_connection(self, client: TestClient) -> None:
         """Tek bozuk mesaj oturumu düşürmemeli: kullanıcı kalibrasyonunu
         kaybederse baştan başlamak zorunda kalır."""

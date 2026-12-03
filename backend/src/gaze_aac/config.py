@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 GazeSource = Literal["mouse", "webcam"]
@@ -64,6 +64,12 @@ class Settings(BaseSettings):
         description="Geri kontrolden sonra top_k'dan az geçerli aday kalırsa en fazla kaç ek istek",
     )
     expander_timeout_s: float = 2.0
+    # Ana uygulama: Türkçe olarak bozuk adayları (tanınmayan kelime, yüklemsiz
+    # cümle) gizle. Simülasyon bunu kullanmaz.
+    expander_grammar_filter: bool = True
+    # Ana uygulama: eğitim derleminde kısaltması birebir uyan en fazla bu kadar
+    # cümle adayların başına konur. 0: kapalı. Simülasyon bunu kullanmaz.
+    expander_phrasebook_slots: int = Field(default=2, ge=0, le=10)
 
     hf_model_id: str = "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1"
     hf_load_in_4bit: bool = True
@@ -76,7 +82,25 @@ class Settings(BaseSettings):
 
     # llamacpp: ince ayarlı GGUF modeli çalıştıran llama-server adresi
     llamacpp_url: str = "http://127.0.0.1:8080"
+    # llama-server'da yüklü olması beklenen GGUF dosyasının adı. Açılışta
+    # sunucuya sorulur, farklıysa günlüğe uyarı düşer. Boş bırakılırsa denetlenmez.
+    # Eski sürüm: turkish-gemma-aac-Q4_K_M.gguf
+    llamacpp_model: str = "turkish-gemma-aac-v2-Q4_K_M.gguf"
     llamacpp_max_tokens: int = Field(default=24, ge=4, le=128)
+    llamacpp_temperature: float = Field(default=0.7, ge=0.0, le=2.0)
+    # top_k'ya ek kaç aday üretilip model olasılığıyla elenecek. 0: eleme yok.
+    llamacpp_extra_samples: int = Field(default=3, ge=0, le=10)
+    # llama-server --parallel ile aynı olmalı. İstek sayısı bunu aşmaz: aşan
+    # istekler ikinci tura kalır ve gecikme neredeyse ikiye katlanır. 0: sınır yok.
+    llamacpp_parallel: int = Field(default=5, ge=0, le=16)
+    # Ortalama log olasılığı bunun altındaki adaylar gösterilmez. Boş: eşik yok.
+    llamacpp_min_mean_logprob: float | None = None
+
+    @field_validator("llamacpp_min_mean_logprob", mode="before")
+    @classmethod
+    def _empty_is_none(cls, value: object) -> object:
+        """``.env``'de boş bırakılan eşik "eşik yok" demektir."""
+        return None if value == "" else value
 
     llm_base_url: str = ""
     llm_api_key: str = ""

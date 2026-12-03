@@ -623,6 +623,120 @@ class TestLlamaCppProvider:
         candidates = await provider.expand(ExpansionRequest(abbreviation="t", scheme="S1", top_k=4))
         assert [c.text for c in candidates] == ["Tamam.", "Olur."]
 
+    @staticmethod
+    def _scored_server(replies: list[tuple[str, float]], seen: list[dict[str, object]]) -> object:
+        """Her tohum için (metin, belirteç başına log olasılık) döner (yeni biçim)."""
+        import json
+
+        import httpx
+
+        def handle(request: httpx.Request) -> httpx.Response:
+            body = json.loads(request.content)
+            seen.append(body)
+            text, logprob = replies[int(body["seed"])]
+            probs = [{"token": "x", "logprob": logprob} for _ in range(3)]
+            return httpx.Response(200, json={"content": text, "completion_probabilities": probs})
+
+        return httpx.MockTransport(handle)
+
+    async def test_extra_samples_are_ranked_by_model_probability(self) -> None:
+        seen: list[dict[str, object]] = []
+        replies = [
+            ("Su istiyorum.", -0.2),
+            ("Salyamı içemiyorum.", -2.5),
+            ("Sabun istiyorum.", -0.6),
+            ("Sıcak içecek.", -0.9),
+        ]
+        provider = LlamaCppProvider(transport=self._scored_server(replies, seen), extra_samples=2)
+        candidates = await provider.expand(ExpansionRequest(abbreviation="s i", top_k=2))
+
+        assert len(seen) == 4
+        assert all(body["n_probs"] == 1 for body in seen)
+        assert [c.text for c in candidates] == [
+            "Su istiyorum.",
+            "Sabun istiyorum.",
+            "Sıcak içecek.",
+            "Salyamı içemiyorum.",
+        ]
+        assert candidates[0].score == pytest.approx(-0.2)
+
+    async def test_service_keeps_only_the_most_probable(self) -> None:
+        seen: list[dict[str, object]] = []
+        replies = [
+            ("Su istiyorum.", -0.2),
+            ("Salyamı içemiyorum.", -2.5),
+            ("Sabun istiyorum.", -0.6),
+        ]
+        provider = LlamaCppProvider(transport=self._scored_server(replies, seen), extra_samples=1)
+        result = await ExpansionService(provider).expand(
+            ExpansionRequest(abbreviation="s i", scheme="S1", top_k=2)
+        )
+        assert [c.text for c in result.candidates] == ["Su istiyorum.", "Sabun istiyorum."]
+
+    async def test_threshold_drops_improbable_candidates(self) -> None:
+        seen: list[dict[str, object]] = []
+        replies = [("Su istiyorum.", -0.2), ("Salyamı içemiyorum.", -2.5)]
+        provider = LlamaCppProvider(
+            transport=self._scored_server(replies, seen), min_mean_logprob=-1.5
+        )
+        candidates = await provider.expand(ExpansionRequest(abbreviation="s i", top_k=2))
+        assert [c.text for c in candidates] == ["Su istiyorum."]
+
+    async def test_refill_seeds_do_not_repeat_with_extra_samples(self) -> None:
+        seen: list[dict[str, object]] = []
+        replies = [(f"Cümle {i}.", -0.5) for i in range(6)]
+        provider = LlamaCppProvider(transport=self._scored_server(replies, seen), extra_samples=1)
+        await provider.expand(ExpansionRequest(abbreviation="c", top_k=2))
+        await provider.expand(ExpansionRequest(abbreviation="c", top_k=2, attempt=1))
+        assert sorted(int(str(body["seed"])) for body in seen) == [0, 1, 2, 3, 4, 5]
+
+    async def test_missing_probabilities_warn_once(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from gaze_aac.nlp.providers import llamacpp
+
+        messages: list[str] = []
+        monkeypatch.setattr(llamacpp.logger, "warning", lambda msg, *a: messages.append(msg))
+        seen: list[dict[str, object]] = []
+        provider = LlamaCppProvider(
+            transport=self._server(["Su istiyorum.", "Sabun.", "Sıcak.", "Süt."], seen)
+        )
+        await provider.expand(ExpansionRequest(abbreviation="s i", top_k=2))
+        await provider.expand(ExpansionRequest(abbreviation="s i", top_k=2, attempt=1))
+        assert len(messages) == 1
+        assert "olasılığı dönmedi" in messages[0]
+
+    def test_mean_logprob_reads_the_old_format(self) -> None:
+        import math
+
+        from gaze_aac.nlp.providers.llamacpp import mean_logprob
+
+        body = {
+            "completion_probabilities": [
+                {"content": "Su", "probs": [{"tok_str": "Su", "prob": 0.5}]},
+                {"content": " iste", "probs": [{"tok_str": " iste", "prob": 0.25}]},
+            ]
+        }
+        assert mean_logprob(body) == pytest.approx((math.log(0.5) + math.log(0.25)) / 2)
+        assert mean_logprob({"content": "x"}) is None
+
+    def test_request_count_stays_within_server_slots(self) -> None:
+        provider = LlamaCppProvider(extra_samples=3, parallel=5)
+        assert provider.request_count(5) == 5
+        assert provider.request_count(3) == 5
+        assert provider.request_count(1) == 4
+        assert provider.request_count(7) == 7
+        assert LlamaCppProvider(extra_samples=3).request_count(5) == 8
+        assert build_provider("llamacpp", Settings()).parallel == 5  # type: ignore[attr-defined]
+
+    def test_extra_settings_reach_the_provider(self) -> None:
+        settings = Settings(
+            llamacpp_extra_samples=4, llamacpp_min_mean_logprob=-2.0, llamacpp_temperature=0.5
+        )
+        provider = build_provider("llamacpp", settings)
+        assert isinstance(provider, LlamaCppProvider)
+        assert provider.extra_samples == 4
+        assert provider.min_mean_logprob == -2.0
+        assert provider.payload("x", 1)["temperature"] == 0.5
+
     def test_texts_keep_order_as_score(self) -> None:
         scores = [c.score for c in candidates_from_texts(["a", "b", "c"])]
         assert scores == sorted(scores, reverse=True)
@@ -633,6 +747,43 @@ class TestLlamaCppProvider:
         assert isinstance(provider, LlamaCppProvider)
         assert provider.base_url == "http://127.0.0.1:9090"
         assert provider.payload("x", 0)["n_predict"] == 16
+
+    @staticmethod
+    def _props(model_path: str) -> object:
+        import httpx
+
+        def handle(request: httpx.Request) -> httpx.Response:
+            assert request.url.path == "/props"
+            return httpx.Response(200, json={"model_path": model_path})
+
+        return httpx.MockTransport(handle)
+
+    def test_expected_model_comes_from_settings(self) -> None:
+        provider = build_provider("llamacpp", Settings(llamacpp_model="eski.gguf"))
+        assert isinstance(provider, LlamaCppProvider)
+        assert provider.expected_model == "eski.gguf"
+        assert Settings().llamacpp_model == "turkish-gemma-aac-v2-Q4_K_M.gguf"
+
+    def test_check_model_accepts_the_expected_file(self) -> None:
+        provider = LlamaCppProvider(
+            transport=self._props(r"models\turkish-gemma-aac-v2-Q4_K_M.gguf"),
+            expected_model="turkish-gemma-aac-v2-Q4_K_M.gguf",
+        )
+        assert provider.loaded_model() == "turkish-gemma-aac-v2-Q4_K_M.gguf"
+        assert not provider.check_model().startswith("UYARI")
+
+    def test_check_model_warns_on_old_version(self) -> None:
+        provider = LlamaCppProvider(
+            transport=self._props("/home/x/models/turkish-gemma-aac-Q4_K_M.gguf"),
+            expected_model="turkish-gemma-aac-v2-Q4_K_M.gguf",
+        )
+        message = provider.check_model()
+        assert message.startswith("UYARI")
+        assert "turkish-gemma-aac-Q4_K_M.gguf" in message
+
+    def test_check_model_does_not_raise_without_server(self) -> None:
+        provider = LlamaCppProvider(base_url="http://127.0.0.1:9", expected_model="a.gguf")
+        assert "denetlenemedi" in provider.check_model()
 
     def test_warm_up_explains_missing_server(self) -> None:
         provider = LlamaCppProvider(base_url="http://127.0.0.1:9")
