@@ -53,7 +53,10 @@ sistemin koda göre belirlediği koşul sırası olmalı.
 - [ ] Bilgisayar prize takılı; bildirimler, güncellemeler ve diğer uygulamalar kapalı (GPU belleği sınırlı).
 
 **Yazılım**
-- [ ] Sunucu ve arayüz çalışıyor; tarayıcı **tam ekran**, adres `http://localhost:5173/?deney`.
+- [ ] Sunucu ve arayüz çalışıyor; tarayıcı **tam ekran**, adres `http://localhost:5173/?deney`. Oturum baştan sona bu
+      adreste kalır; adres değişirse ya da sayfa yenilenirse kalibrasyon silinir.
+- [ ] `.env`'de `SCREEN_WIDTH_CM` deney ekranının görünen alanının **cetvelle** ölçülmüş genişliği (cm). Yazılıysa arayüz inç
+      sormaz. Kalibrasyon sonuç ekranında yazan tuş kenarı (k) bir kez cetvelle ekranda doğrulandı.
 - [ ] `.env`: `DWELL_MS=700`, `GAZE_SOURCE=webcam`, **`EXPANDER_PHRASEBOOK_SLOTS=0`** (derlem önerileri kapalı; ön kayıt
       Bölüm 4). Dilbilgisi süzgeci açık kalır. Bu üç satır ve `LLAMACPP_MODEL` not formuna yazılır.
 - [ ] Sağlayıcı `EXPANDER_PROVIDER=llamacpp` (demo dizüstü, RTX 5060 Laptop 8 GB; karar: Taha, 20 Kasım). `mock` değil;
@@ -116,11 +119,14 @@ geçilir. Hız önemli ama acele etmeyin; yanlış yazarsanız Sil ile düzelteb
 
 ### 4.4 Kalibrasyon (≤ 3 dk)
 
-**[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı (9 nokta + doğrulama noktaları) henüz repoda yok; adım bu ekrana göre güncellenecek.
+Ekran #51'e göre: önce kalibrasyon noktaları, sonra modele **girmeyen** 6 doğrulama noktası, ardından sonuç ekranı
+(ortalama, yatay ve dikey hata, θ, kalan hak). **K** yeniden kalibre eder, **Enter** devam eder. Arayüz devam etmeyi
+engellemez; karar deneyi yürütenindir ve aşağıdaki kurala göre verilir.
 
 » "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Başınızı çene desteğinde sabit tutun."
 
-- [ ] Doğrulama hatası (kalibrasyona **girmeyen** doğrulama noktalarından, derece) not formuna yazıldı.
+- [ ] Her denemenin sonucu (ortalama, yatay, dikey hata, derece) not formuna yazıldı. Sonuç kayda da otomatik girer
+      (**[BEKLENİYOR — Yusuf]**, #51'e eklenecek); not formu yedektir, analizde ikisi karşılaştırılır.
 - [ ] Hata eşiği aşarsa yeniden kalibrasyon; **en fazla 2 tekrar.** Üçüncü denemede de aşarsa:
       » "Sistem bugün sizin gözünüzü yeterince doğru izleyemedi; bu sizinle değil, sistemle ilgili. Katkınız için teşekkür ederiz."
       Katılımcı **her iki koşuldan** dışlanır, nedeni not formuna yazılır. Yerine kimse alınmaz;
@@ -129,6 +135,11 @@ geçilir. Hız önemli ama acele etmeyin; yanlış yazarsanız Sil ile düzelteb
       yazılır; yazılmadan K oturumu başlamaz).*
 
 ### 4.4b Serbest deneme (2 dk)
+
+Kalibrasyon kabul edilince (sonuç ekranı → **Devam**) `?deney` sayfasında **Serbest deneme** düğmesine basılır (#52). Klavye
+A koşulundaki gibidir (Tamamla ve aday listesi yok), kayıt tutulmaz, ekranda "Serbest deneme · Ölçülmüyor" ve geçen süre
+görünür. Süre dolunca deneme kendiliğinden bitmez; deneyi yürüten **Denemeyi bitir**'e basar, ardından katılımcı kodu girilip
+**Deneyi başlat**'a geçilir. Yeniden kalibrasyon gerekmez.
 
 Amaç: Bakarak seçmeye alışmanın birinci blokta olmasını önlemek. Yoksa ilk blok yavaş çıkar ve sıra etkisi büyür. Deneme
 yalnızca **iki koşulda ortak olan** becerileri çalıştırır: grup ve harf seçmek, Sil. Kısaltma ve aday listesi burada
@@ -139,8 +150,7 @@ istediğiniz harflere bakabilirsiniz."
 
 - [ ] Kelimeler (`evet`, gerekirse `tamam`) deney ve alıştırma cümlelerinde geçmez (17 Kasım'da kontrol edildi).
 - [ ] Süre 2 dakikayı geçmez; katılımcı erken bitirirse bekletilmez.
-- [ ] **[EKİPLE — Yusuf]** Serbest deneme `?deney` modunun dışında yapılıyor. Mod değişince kalibrasyon kaybolmamalı ya da
-      deneme `?deney` içinde bir "serbest deneme" adımı olarak yapılabilmeli. Aksi hâlde 4.4 deneme sonrasında tekrarlanır.
+- [ ] Süre 2:00'ı gösterince **Denemeyi bitir**'e basıldı.
 
 ### 4.5 Blok 1 (8–10 dk)
 
@@ -218,9 +228,10 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 | Deney cümlelerini önceden gördü mü? (evet / hayır / emin değil) | |
 | Gözlük / lens | |
 | Model dosyası (GGUF) | |
-| Kalibrasyon 1: hata (°), deneme sayısı | |
+| Ekran genişliği (cm) ve kaynağı (`.env` / inç sorusu), θ (°), k (cm) | |
+| Kalibrasyon 1: her deneme için ortalama / yatay / dikey hata (°), kabul edilen deneme | |
 | Blok 1 koşulu (A/B) | |
-| Kalibrasyon 2: hata (°), deneme sayısı | |
+| Kalibrasyon 2: her deneme için ortalama / yatay / dikey hata (°), kabul edilen deneme | |
 | Blok 2 koşulu (A/B) | |
 | Atlanan cümleler (blok, sıra, neden) | |
 | Molalar, çökmeler, yeniden kalibrasyonlar (saat, ne oldu) | |
@@ -234,7 +245,8 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 
 - **[EKİPLE — Taha]** Sağlayıcı `llamacpp` olarak kararlaştırıldı (20 Kasım). Hangi ince ayar sürümünün (GGUF) kullanılacağı ince ayar
   koşusundan sonra netleşecek; o sürüm bütün oturumlarda sabit kalır.
-- **[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı ve doğrulama noktalarından hata hesabı (`purpose: "validate"`).
+- **[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı ve derece cinsinden hata #51'de geldi; sonucun kayda yazılması bekleniyor
+  (deneme başına bir satır özet yeterli). Bu olmadan K oturumu başlamaz.
 - 25 Kasım fare provası: Bölüm 8'e göre **prova cümle setiyle** yapılır. 4.4 atlanır (`GAZE_SOURCE=mouse`), geri kalan adımlar ve
   süreler bu yönergeyle denenir; prova `P` koduyla
   yapılır. Okunacak metinler provada **yüksek sesle** okunur; takılınan ya da katılımcının soru sorduğu her yer not edilip
