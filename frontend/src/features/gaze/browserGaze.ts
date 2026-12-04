@@ -1,11 +1,12 @@
 /**
- * Ana uygulamanın tarayıcı içi bakış modeli (K1-a, kestirme yol).
+ * Tarayıcı içi bakış modeli (K1-a, kestirme yol).
  *
- * ?bakis sayfasındaki (GazeLive.tsx) hattın React'ten bağımsız hali:
+ * TEK KAYNAK: `?bakis` (GazeLive.tsx), ana sayfa ve `?deney` hepsi bu modeli
+ * useWebcamGaze.ts üzerinden kullanır; kopyası yoktur. Burada değişen her şey
+ * üç sayfaya birden geçer.
+ *
  * irisFeatures → fitLinear/predictLinear, kırpış kapısı, baş aralığı denetimi,
  * kalibrasyon sonrası köşe düzeltmesi ve iki noktalı yeniden ortalama.
- * Sayılar ve kurallar GazeLive.tsx ile aynı tutuldu; biri değişirse diğeri de
- * gözden geçirilmeli.
  *
  * Yumuşatma burada YAPILMAZ. Çıktı, ekranın 0–1 aralığına kırpılmış ham
  * tahmindir. useWebcamGaze onu 5 karelik medyandan geçirip mevcut `gaze`
@@ -205,6 +206,11 @@ export class BrowserGazeModel {
       window,
       samples.length,
     );
+  }
+
+  /** Modelin düzeltmesiz ham tahmini (teşhis için; ?bakis'te ekranda yazar). */
+  raw(features: readonly number[]): [number, number] {
+    return predictLinear(this.model, features);
   }
 
   /** Kırpılmamış, düzeltilmiş tahmin (kırpış ve baş denetimi olmadan). */
