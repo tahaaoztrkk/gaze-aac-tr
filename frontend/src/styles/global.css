@@ -167,6 +167,15 @@ button {
   border-bottom-color: var(--warn);
 }
 
+/* Serbest deneme: ölçülmediği metinle de yazılır (FreePracticeBanner). */
+.study-target--practice {
+  border-bottom-color: var(--ok);
+}
+
+.study-target--practice .study-target__meta {
+  color: var(--ok);
+}
+
 .study-target__hint {
   font-size: 16px;
   color: var(--warn);

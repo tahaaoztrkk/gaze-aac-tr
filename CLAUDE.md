@@ -129,7 +129,9 @@ kaldırıldı: sunucu başka bilgisayardaysa yanlış ekranı ölçüyordu. Mesa
 
 Eksikler: doğrulama sonucu yalnızca ekranda; deney kaydına girmesi K4a
 (`calibration_sample.purpose: "validate"`) ile olacak. Kalibrasyon tarayıcı
-belleğinde olduğu için `?deney`'e geçiş (sayfa yenilenir) onu siler.
+belleğinde olduğu için adres değişince (sayfa yenilenir) silinir; bu yüzden
+oturum baştan `?deney` adresiyle açılır ve serbest deneme de orada yapılır
+(aşağıda, Kullanıcı testi).
 İlk gerçek kamera denemesinde (26 Kasım, Yusuf) zincir uçtan uca çalıştı ama
 imleç dikeyde kayıyor (ör. "j k l m" yerine hemen altındaki "Boşluk"). Bu,
 10–13 Kasım ölçümlerindeki dikey hatayla uyumlu; ayrıca ana uygulamada ızgara
@@ -156,7 +158,18 @@ sunucusuz, kendi doğrusal modeliyle çalışan bir deneme aracı olarak durur.
 (K01, K02…; tek AB, çift BA) planı kurar ve `study_plan` döner →
 arayüz her cümle için `trial_start` / `trial_end` yollar. Her olay
 `data/sessions/<kod>/<tarih-saat>_<oturum>.jsonl` dosyasına satır tamponlu
-yazılır. Kullanıcı testi 4 kişilik ekiple yapıldığı için rapordaki analiz
+yazılır.
+Serbest deneme (yönerge 4.4b): `?deney`'de deney başlamadan "Serbest deneme"
+düğmesi (`StudyControls`; kamera modunda yalnızca kalibrasyon kabul
+edildikten sonra, fare modunda her zaman; `features/study/freePractice.ts`).
+Durum `App.tsx`'te (`practiceStartedAt`), `useStudy`'ye dokunmaz. Klavye A
+koşulundaki gibidir (`lettersOnly`: Tamamla, aday listesi yok, şema kilitli;
+harf, Boşluk, Sil, Seslendir var). Sunucuya `study_start` gitmez, kayıt
+dosyası açılmaz (`speak` gelse de `session.recorder` yok). Ekranda
+"Serbest deneme · Ölçülmüyor" etiketi ve geçen süre / 2:00; süre dolunca
+kendiliğinden bitmez, yürüten "Denemeyi bitir"e basar (klavye ve söylenenler
+temizlenir). Sayfa değişmediği için kalibrasyon korunur.
+Kullanıcı testi 4 kişilik ekiple yapıldığı için rapordaki analiz
 betimseldir: `python -m gaze_aac.evaluation.study_descriptive --survey <anket.csv>`
 (ön kayıt Bölüm 3.3). `gaze_aac.evaluation.study` cümle ayrıntısını ve p
 değerlerini üretir; o p değerleri rapora konmaz.
