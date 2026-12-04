@@ -88,7 +88,7 @@ class GazeSession:
             self.calibration_samples,
             screen_width_px=self.screen_width,
             screen_height_px=self.screen_height,
-            screen_width_cm=self.settings.screen_width_cm,
+            screen_width_cm=self.settings.screen_width_cm or self.settings.screen_width_fallback_cm,
             distance_cm=self.settings.screen_distance_cm,
         )
 

@@ -24,11 +24,16 @@ import {
   POSE_AXIS,
   PoseWatcher,
   RECENTER_POINTS,
+  VALIDATION_POINTS,
   median,
+  thresholdDeg,
+  validationError,
   type HoldReason,
   type Point,
+  type ScreenGeometry,
+  type ValidationResult,
 } from './browserGaze';
-import { PITCH, YAW, irisFeatures, type GazeSample } from './gazeLinear';
+import { Median5, PITCH, YAW, irisFeatures, type GazeSample } from './gazeLinear';
 import { useFaceTracking, type FaceFrame, type TrackingStatus } from './useFaceTracking';
 
 // Zamanlamalar GazeLive.tsx ile aynı.
@@ -42,7 +47,47 @@ const POSE_SETTLE_MS = 500;
 /** Bu kadar kare üst üste göz kapalıysa uyarı çıkar (~0,5 sn); tek kırpış sessizce atlanır. */
 const CLOSED_WARNING_FRAMES = 15;
 
-export type WebcamPhase = 'off' | 'needs_calibration' | 'calibrating' | 'recentering' | 'live';
+export type WebcamPhase =
+  | 'off'
+  | 'needs_calibration'
+  | 'calibrating'
+  | 'validating'
+  | 'validated'
+  | 'recentering'
+  | 'live';
+
+/**
+ * Ön kayıt: doğrulama hatası θ'yı aşarsa en fazla 2 kez yeniden kalibre
+ * edilir; üçüncüde de aşarsa katılımcı dışlanır. Karar deneyi yürütenindir,
+ * arayüz yalnızca sayar ve gösterir.
+ */
+export const MAX_CALIBRATION_ATTEMPTS = 3;
+
+/** Kalibrasyondan sonraki doğrulamanın sonucu (ekranda gösterilir). */
+export interface CalibrationCheck {
+  /** Ölçülemediyse `null` (bir doğrulama noktasında hiç geçerli kare yok). */
+  result: ValidationResult | null;
+  /** Ekran ölçüsü bilinmiyorsa `null`. */
+  thetaDeg: number | null;
+  keyShortCm: number | null;
+  /** Hesapta kullanılan ekran genişliği, kaynağı ve (kullanıcı seçtiyse) inç değeri. */
+  screenWidthCm: number | null;
+  screenWidthSource: ScreenWidthSource | null;
+  screenInches: number | null;
+  /** Son kabulden beri kaçıncı kalibrasyon (1'den başlar). */
+  attempt: number;
+}
+
+/** env: backend/.env SCREEN_WIDTH_CM (cetvelle) · user: kullanıcı inç olarak seçti. */
+export type ScreenWidthSource = 'env' | 'user';
+
+export interface ScreenSize {
+  widthCm: number;
+  widthSource: ScreenWidthSource;
+  /** Kullanıcının seçtiği köşegen; `env` ise `null`. */
+  inches: number | null;
+  distanceCm: number;
+}
 
 /** Kalibrasyon ekranının çizeceği her şey. */
 export interface CalibrationView {
@@ -69,9 +114,13 @@ export interface WebcamGaze {
   /** Son kalibrasyon başarısızsa nedeni. */
   message: string | null;
   sampleCount: number | null;
+  /** Son doğrulama; `validated` aşamasında ekranda, sonra bilgi olarak durur. */
+  check: CalibrationCheck | null;
   calibrate: () => void;
   recenter: () => void;
   cancel: () => void;
+  /** Doğrulama sonucunu kabul edip klavyeye geç. */
+  accept: () => void;
 }
 
 export interface RawGazeSample {
@@ -87,9 +136,16 @@ interface Options {
   /** Örnek gönderilsin mi (ör. bağlantı açıkken). */
   sending: boolean;
   onSample: (sample: RawGazeSample) => void;
+  /** Ekranın fiziksel ölçüsü (.env ya da kullanıcı seçimi); yoksa hata dereceye çevrilemez. */
+  screen: ScreenSize | null;
+  /** Bir tuşun normalize boyutu; θ bundan hesaplanır. */
+  keySize: { width: number; height: number };
 }
 
-const TOTAL_STEPS = CALIBRATION_GRID.length + HEAD_POSES.length * (HEAD_POSE_POINTS.length + 1);
+const TOTAL_STEPS =
+  CALIBRATION_GRID.length +
+  HEAD_POSES.length * (HEAD_POSE_POINTS.length + 1) +
+  VALIDATION_POINTS.length;
 
 class Cancelled extends Error {}
 
@@ -110,17 +166,40 @@ function currentWindow() {
   return { width: window.innerWidth, height: window.innerHeight };
 }
 
-export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGaze {
+function geometry(screen: ScreenSize): ScreenGeometry {
+  return {
+    widthCm: screen.widthCm,
+    distanceCm: screen.distanceCm,
+    screenWidthPx: window.screen.width,
+    windowWidthPx: window.innerWidth,
+    windowHeightPx: window.innerHeight,
+  };
+}
+
+export function useWebcamGaze({
+  enabled,
+  sending,
+  onSample,
+  screen,
+  keySize,
+}: Options): WebcamGaze {
   const [phase, setPhase] = useState<WebcamPhase>(enabled ? 'needs_calibration' : 'off');
   const [view, setView] = useState<CalibrationView | null>(null);
   const [hold, setHold] = useState<HoldReason | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [sampleCount, setSampleCount] = useState<number | null>(null);
+  const [check, setCheck] = useState<CalibrationCheck | null>(null);
 
   const onSampleRef = useRef(onSample);
   onSampleRef.current = onSample;
   const sendingRef = useRef(sending);
   sendingRef.current = sending;
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+  const keySizeRef = useRef(keySize);
+  keySizeRef.current = keySize;
+  /** Son kabulden beri yapılan kalibrasyon sayısı. */
+  const attemptRef = useRef(0);
 
   const modelRef = useRef<BrowserGazeModel | null>(null);
   const liveRef = useRef(false);
@@ -130,6 +209,13 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
   const poseRef = useRef<PoseWatcher | null>(null);
   const holdRef = useRef<HoldReason | null>(null);
   const closedFramesRef = useRef(0);
+  /**
+   * ?bakis'teki sıra: kırpılmış tahmin → 5 karelik medyan → One Euro. Sunucudaki
+   * GazeSmoother yalnızca One Euro yapıyor; medyan burada, sunucuya gitmeden
+   * önce uygulanır. Medyan, filtreden kaçan tek kare sıçramalarını yutar; o
+   * olmadan imleç ara ara komşu tuşa zıplayıp dwell'i bozuyordu.
+   */
+  const medianRef = useRef({ x: new Median5(), y: new Median5() });
 
   const setHoldOnce = (reason: HoldReason | null) => {
     if (holdRef.current === reason) return;
@@ -190,10 +276,12 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
     }
     closedFramesRef.current = 0;
     setHoldOnce(null);
+    const x = medianRef.current.x.apply(estimate.x);
+    const y = medianRef.current.y.apply(estimate.y);
     if (!sendingRef.current) return;
     onSampleRef.current({
-      x: estimate.x,
-      y: estimate.y,
+      x,
+      y,
       t: frame.t,
       confidence: features?.confidence ?? 1,
     });
@@ -266,6 +354,8 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
 
   const goLive = () => {
     closedFramesRef.current = 0;
+    medianRef.current.x.reset();
+    medianRef.current.y.reset();
     setHoldOnce(null);
     setView(null);
     liveRef.current = true;
@@ -276,11 +366,14 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
     if (status.state !== 'running') return;
     runRef.current += 1;
     const run = runRef.current;
+    attemptRef.current += 1;
+    const attempt = attemptRef.current;
     busyRef.current = true;
     liveRef.current = false;
     modelRef.current = null;
     collectRef.current = null;
     poseRef.current = null;
+    setCheck(null);
     setMessage(null);
     setHoldOnce(null);
     setPhase('calibrating');
@@ -338,8 +431,8 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
       }
 
       const model = BrowserGazeModel.fit(collected, baseline, currentWindow());
-      busyRef.current = false;
       if (!model) {
+        busyRef.current = false;
         setView(null);
         setMessage('Yeterli örnek toplanamadı. Yüzün kamerada görünüyor mu?');
         setPhase('needs_calibration');
@@ -347,7 +440,30 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
       }
       modelRef.current = model;
       setSampleCount(model.sampleCount);
-      goLive();
+
+      // Doğrulama: bu noktalar modele girmez, yalnızca hatayı ölçer.
+      setPhase('validating');
+      const groups: Array<{ target: Point; samples: GazeSample[] }> = [];
+      for (const target of shuffled(VALIDATION_POINTS)) {
+        step += 1;
+        groups.push({ target, samples: await collectAt(run, target, step) });
+      }
+      busyRef.current = false;
+
+      const known = screenRef.current;
+      const geo = known ? geometry(known) : null;
+      const theta = geo ? thresholdDeg(keySizeRef.current.width, keySizeRef.current.height, geo) : null;
+      setCheck({
+        result: geo ? validationError(model, groups, geo) : null,
+        thetaDeg: theta?.thetaDeg ?? null,
+        keyShortCm: theta?.keyShortCm ?? null,
+        screenWidthCm: known?.widthCm ?? null,
+        screenWidthSource: known?.widthSource ?? null,
+        screenInches: known?.inches ?? null,
+        attempt,
+      });
+      setView(null);
+      setPhase('validated');
     };
 
     flow().catch((error: unknown) => {
@@ -394,6 +510,14 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** Doğrulama sonucunu kabul eder; sonraki kalibrasyon sayacı baştan başlar. */
+  const accept = useCallback(() => {
+    if (!modelRef.current) return;
+    attemptRef.current = 0;
+    goLive();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   /** Süren kalibrasyonu ya da ortalamayı bırakır. */
   const cancel = useCallback(() => {
     runRef.current += 1;
@@ -419,9 +543,11 @@ export function useWebcamGaze({ enabled, sending, onSample }: Options): WebcamGa
     hold,
     message,
     sampleCount,
+    check,
     calibrate,
     recenter,
     cancel,
+    accept,
   };
 }
 

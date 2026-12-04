@@ -52,7 +52,17 @@ class Settings(BaseSettings):
     screen_distance_cm: float = Field(
         default=60.0, description="Göz–ekran mesafesi; dereceye çevirmede kullanılır"
     )
-    screen_width_cm: float = Field(default=34.5, description="Ekranın fiziksel genişliği")
+    screen_width_cm: float | None = Field(
+        default=None,
+        gt=0,
+        description="Ekranın cetvelle ölçülen fiziksel genişliği. Yazılırsa arayüz ekran "
+        "boyutunu sormaz, bunu kullanır (deney bilgisayarı). Boşsa kullanıcı tarayıcıda seçer.",
+    )
+    screen_width_fallback_cm: float = Field(
+        default=34.5,
+        gt=0,
+        description="SCREEN_WIDTH_CM yoksa sunucu tarafı değerlendirmede (GazeMapper) kullanılır",
+    )
 
     # Genişletici
     expander_provider: ExpanderProvider = "mock"

@@ -54,10 +54,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         (logger.warning if message.startswith("UYARI") else logger.info)("%s", message)
 
     logger.info(
-        "Hazır | bakış kaynağı=%s | genişletici=%s | dwell=%d ms",
+        "Hazır | bakış kaynağı=%s | genişletici=%s | dwell=%d ms | ekran=%s",
         settings.gaze_source,
         settings.expander_provider,
         settings.dwell_ms,
+        f"{settings.screen_width_cm:g} cm (env)"
+        if settings.screen_width_cm is not None
+        else "tarayıcıda sorulur",
     )
     yield
     logger.info("Kapanıyor")

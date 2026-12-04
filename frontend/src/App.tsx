@@ -15,17 +15,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CalibrationScreen, GazeHoldBanner } from '@/components/CalibrationScreen';
 import { CandidateList } from '@/components/CandidateList';
 import { GazeCursor } from '@/components/GazeCursor';
+import { ScreenSizeDialog } from '@/components/ScreenSizeDialog';
 import { StatusBar } from '@/components/StatusBar';
 import { StudyControls, StudyOverlay, StudyTarget } from '@/components/StudyPanel';
 import { TargetTile } from '@/components/TargetTile';
 import {
   GRID_TOP,
+  KEY_SIZE,
   LETTER_GROUPS,
   buildTargets,
   currentWordTags,
   toggleSuffix,
   type KeyboardMode,
 } from '@/features/keyboard/layout';
+import { loadInches, saveInches, widthCmFromInches } from '@/features/gaze/screenSize';
+import type { ScreenSize } from '@/features/gaze/useWebcamGaze';
 import { useStudy } from '@/features/study/useStudy';
 import { useGazeSession } from '@/hooks/useGazeSession';
 import { useGazeSource } from '@/hooks/useGazeSource';
@@ -188,35 +192,75 @@ export default function App() {
 
   expandRef.current = handleExpand;
 
+  // Ekranın fiziksel genişliği: backend/.env'de cetvelle yazılan değer her zaman
+  // kazanır; yoksa kullanıcının seçtiği inçten hesaplanır (screenSize.ts).
+  const [screenInches, setScreenInches] = useState<number | null>(() => loadInches());
+  const [editingScreen, setEditingScreen] = useState(false);
+  const screen = useMemo((): ScreenSize | null => {
+    if (!state.screen) return null;
+    const { widthCm, distanceCm } = state.screen;
+    if (widthCm !== null) return { widthCm, widthSource: 'env', inches: null, distanceCm };
+    if (screenInches === null) return null;
+    return {
+      widthCm: widthCmFromInches(screenInches, window.screen.width, window.screen.height),
+      widthSource: 'user',
+      inches: screenInches,
+      distanceCm,
+    };
+  }, [state.screen, screenInches]);
+
   // Kaynağı sunucu seçer (ready.gaze_source, backend/.env GAZE_SOURCE; K5).
   // Kamera modunda kalibrasyon tarayıcıda tutulur (K1-a).
   const webcam = useGazeSource({
     kind: state.gazeSource === 'webcam' ? 'webcam' : 'mouse',
     onSample: ({ x, y, t, confidence }) => sendGaze(x, y, t, confidence),
     enabled: state.connection === 'open',
+    screen,
+    keySize: KEY_SIZE,
   });
   const webcamMode = webcam.phase !== 'off';
+  // Kamera modunda kalibrasyondan önce ekran boyutu sorulur (.env'de yoksa).
+  const askScreen =
+    webcamMode &&
+    webcam.phase === 'needs_calibration' &&
+    state.screen !== null &&
+    state.screen.widthCm === null &&
+    (screenInches === null || editingScreen);
+  const confirmScreen = useCallback((inches: number) => {
+    saveInches(inches);
+    setScreenInches(inches);
+    setEditingScreen(false);
+  }, []);
   // Kalibrasyon ekranı açıkken klavyede hiçbir şey seçilmemeli.
   const calibrating = webcamMode && webcam.phase !== 'live';
+  // Nokta toplanırken (kalibrasyon, doğrulama, ortalama) çalışan akış.
+  const collecting =
+    webcam.phase === 'calibrating' ||
+    webcam.phase === 'validating' ||
+    webcam.phase === 'recentering';
 
-  // Boşluk: ortala, K: yeniden kalibre et, Esc: kalibrasyonu bırak (?bakis ile aynı).
-  const { calibrate, recenter, cancel } = webcam;
+  // Boşluk: ortala, K: yeniden kalibre et, Esc: süren akışı bırak (?bakis ile aynı).
+  // Doğrulama sonucunda Enter: kabul et.
+  const { calibrate, recenter, cancel, accept } = webcam;
   useEffect(() => {
-    if (!webcamMode) return;
+    if (!webcamMode || askScreen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
       if (event.code === 'Space' && webcam.phase === 'live') {
         event.preventDefault();
         recenter();
-      } else if (event.key.toLowerCase() === 'k' && webcam.phase !== 'calibrating') {
+      } else if (event.key.toLowerCase() === 'k' && !collecting) {
         calibrate();
-      } else if (event.key === 'Escape' && calibrating) {
+      } else if (event.key === 'Escape' && collecting) {
         cancel();
+      } else if (event.key === 'Enter' && webcam.phase === 'validated') {
+        event.preventDefault();
+        accept();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [webcamMode, webcam.phase, calibrating, calibrate, recenter, cancel]);
+  }, [webcamMode, askScreen, webcam.phase, collecting, calibrate, recenter, cancel, accept]);
 
   // Etiketler bir dize olarak karşılaştırılır: her harfte yeni dizi
   // üretilirse hedefler gereksiz yere yeniden sunucuya gönderilir.
@@ -368,7 +412,20 @@ export default function App() {
             }
           />
           <GazeHoldBanner gaze={webcam} />
-          <CalibrationScreen gaze={webcam} />
+          <CalibrationScreen
+            gaze={webcam}
+            screen={screen}
+            onChangeScreen={
+              state.screen?.widthCm === null ? () => setEditingScreen(true) : undefined
+            }
+          />
+          {askScreen && (
+            <ScreenSizeDialog
+              initial={screenInches}
+              onConfirm={confirmScreen}
+              onCancel={screenInches !== null ? () => setEditingScreen(false) : undefined}
+            />
+          )}
         </>
       )}
 

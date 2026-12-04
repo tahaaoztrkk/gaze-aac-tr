@@ -92,6 +92,15 @@ const GRID_AREA = { x: 0.02, y: 0.36, width: 0.96, height: 0.62 } as const;
 export const GRID_TOP = GRID_AREA.y;
 const GAP = 0.008;
 
+/**
+ * Bir tuşun normalize boyutu (pencereye göre). Kalibrasyon eşiği θ tuşun
+ * kısa kenarından hesaplanır (docs/hipotezler.md); ızgara değişirse θ da değişir.
+ */
+export const KEY_SIZE = {
+  width: GRID_AREA.width / GRID_COLUMNS - GAP,
+  height: GRID_AREA.height / GRID_ROWS - GAP,
+} as const;
+
 export type KeyboardMode = 'groups' | 'letters' | 'suffixes';
 
 export interface KeyboardAction {

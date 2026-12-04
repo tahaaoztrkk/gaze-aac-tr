@@ -134,6 +134,10 @@ export interface ServerReady {
   gaze_source: string;
   expander_provider: string;
   dwell_ms: number;
+  /** Cetvelle ölçülen ekran genişliği, cm (SCREEN_WIDTH_CM). null ise arayüz ekran boyutunu kullanıcıya sorar; kalibrasyon hatasını dereceye çevirmek için */
+  screen_width_cm?: number | null;
+  /** Göz–ekran mesafesi (SCREEN_DISTANCE_CM) */
+  screen_distance_cm: number;
 }
 
 export interface ServerGaze {

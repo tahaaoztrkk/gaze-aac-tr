@@ -170,6 +170,14 @@ class ServerReady(_Message):
     gaze_source: str
     expander_provider: str
     dwell_ms: int
+    screen_width_cm: float | None = Field(
+        default=None,
+        description="Cetvelle ölçülen ekran genişliği, cm (SCREEN_WIDTH_CM). null ise arayüz "
+        "ekran boyutunu kullanıcıya sorar; kalibrasyon hatasını dereceye çevirmek için",
+    )
+    screen_distance_cm: float = Field(
+        description="Göz–ekran mesafesi (SCREEN_DISTANCE_CM)",
+    )
 
 
 class ServerGaze(_Message):

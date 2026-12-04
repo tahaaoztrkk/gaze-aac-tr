@@ -552,13 +552,32 @@
         "dwell_ms": {
           "title": "Dwell Ms",
           "type": "integer"
+        },
+        "screen_width_cm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Cetvelle ölçülen ekran genişliği, cm (SCREEN_WIDTH_CM). null ise arayüz ekran boyutunu kullanıcıya sorar; kalibrasyon hatasını dereceye çevirmek için",
+          "title": "Screen Width Cm"
+        },
+        "screen_distance_cm": {
+          "description": "Göz–ekran mesafesi (SCREEN_DISTANCE_CM)",
+          "title": "Screen Distance Cm",
+          "type": "number"
         }
       },
       "required": [
         "session_id",
         "gaze_source",
         "expander_provider",
-        "dwell_ms"
+        "dwell_ms",
+        "screen_distance_cm"
       ],
       "title": "ServerReady",
       "type": "object"
