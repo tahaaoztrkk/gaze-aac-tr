@@ -1,9 +1,20 @@
 /**
- * Ana uygulamada kamerayla bakış: kamera + kalibrasyon akışı + canlı tahmin.
+ * Kamerayla bakış motoru: kamera + kalibrasyon akışı + canlı tahmin.
+ *
+ * TEK KAYNAK: `?bakis` (GazeLive.tsx), ana sayfa ve `?deney` (App.tsx) bu
+ * hook'u ve browserGaze.ts'i kullanır. Kalibrasyon noktaları, baş pozları,
+ * zamanlamalar, kırpış/baş denetimi, köşe düzeltmesi, Boşluk ile ortalama
+ * burada ve browserGaze.ts'te bir kez yazılır; `?bakis`'te test edilen
+ * değişiklik ana sayfaya ve `?deney`'e kendiliğinden geçer. Sayfalar yalnızca
+ * çizer (ızgara, imleç, D denemesi, klavye).
  *
  * Kare başına bir kez çalışır (useFaceTracking). Canlıdayken tahmin edilen
- * nokta `onSample` ile dışarı verilir; App onu mevcut `gaze` mesajıyla sunucuya
- * yollar, sunucudaki yumuşatma ve dwell olduğu gibi çalışır (K1-a).
+ * nokta (5 karelik medyandan geçmiş) `onSample` ile dışarı verilir. App onu
+ * mevcut `gaze` mesajıyla sunucuya yollar, One Euro ve dwell sunucuda (K1-a);
+ * `?bakis` sunucusuz olduğu için One Euro'yu kendisi uygular.
+ *
+ * Doğrulama (modele girmeyen 6 nokta, derece hatası, θ) `validate` ile açılır:
+ * ana uygulamada açık, `?bakis`'te kapalı (orada ölçüt D denemesi).
  *
  * Kırpışta, yüz yokken, baş kalibrasyon aralığının dışındayken ya da pencere
  * boyutu değişmişken hiçbir şey gönderilmez: imleç yerinde kalır, dwell
@@ -34,9 +45,14 @@ import {
   type ValidationResult,
 } from './browserGaze';
 import { Median5, PITCH, YAW, irisFeatures, type GazeSample } from './gazeLinear';
-import { useFaceTracking, type FaceFrame, type TrackingStatus } from './useFaceTracking';
+import {
+  useFaceTracking,
+  type FaceFrame,
+  type TrackingStats,
+  type TrackingStatus,
+} from './useFaceTracking';
 
-// Zamanlamalar GazeLive.tsx ile aynı.
+// Kalibrasyon zamanlamaları (?bakis ve ana uygulama ortak).
 const PREP_MS = 600;
 const DISCARD_MS = 300;
 const HOLD_MS = 1200;
@@ -108,6 +124,8 @@ export interface CalibrationView {
 export interface WebcamGaze {
   videoRef: RefObject<HTMLVideoElement>;
   status: TrackingStatus;
+  /** fps ve yüz bulunma oranı (?bakis kurulum ekranında gösterilir). */
+  stats: TrackingStats | null;
   phase: WebcamPhase;
   view: CalibrationView | null;
   hold: HoldReason | null;
@@ -124,10 +142,14 @@ export interface WebcamGaze {
 }
 
 export interface RawGazeSample {
+  /** Ekran noktası (0–1): düzeltilmiş, kırpılmış, 5 karelik medyandan geçmiş. */
   x: number;
   y: number;
   t: number;
   confidence: number;
+  /** Modelin düzeltmesiz ham tahmini (?bakis'teki teşhis satırı için). */
+  rawX: number;
+  rawY: number;
 }
 
 interface Options {
@@ -137,15 +159,20 @@ interface Options {
   sending: boolean;
   onSample: (sample: RawGazeSample) => void;
   /** Ekranın fiziksel ölçüsü (.env ya da kullanıcı seçimi); yoksa hata dereceye çevrilemez. */
-  screen: ScreenSize | null;
+  screen?: ScreenSize | null;
   /** Bir tuşun normalize boyutu; θ bundan hesaplanır. */
-  keySize: { width: number; height: number };
+  keySize?: { width: number; height: number } | null;
+  /** Kalibrasyondan sonra doğrulama noktaları gösterilsin mi (varsayılan: evet). */
+  validate?: boolean;
 }
 
-const TOTAL_STEPS =
-  CALIBRATION_GRID.length +
-  HEAD_POSES.length * (HEAD_POSE_POINTS.length + 1) +
-  VALIDATION_POINTS.length;
+function totalSteps(validate: boolean): number {
+  return (
+    CALIBRATION_GRID.length +
+    HEAD_POSES.length * (HEAD_POSE_POINTS.length + 1) +
+    (validate ? VALIDATION_POINTS.length : 0)
+  );
+}
 
 class Cancelled extends Error {}
 
@@ -180,8 +207,9 @@ export function useWebcamGaze({
   enabled,
   sending,
   onSample,
-  screen,
-  keySize,
+  screen = null,
+  keySize = null,
+  validate = true,
 }: Options): WebcamGaze {
   const [phase, setPhase] = useState<WebcamPhase>(enabled ? 'needs_calibration' : 'off');
   const [view, setView] = useState<CalibrationView | null>(null);
@@ -198,6 +226,9 @@ export function useWebcamGaze({
   screenRef.current = screen;
   const keySizeRef = useRef(keySize);
   keySizeRef.current = keySize;
+  const validateRef = useRef(validate);
+  validateRef.current = validate;
+  const emptyView = (): CalibrationView => emptyViewFor(validateRef.current);
   /** Son kabulden beri yapılan kalibrasyon sayısı. */
   const attemptRef = useRef(0);
 
@@ -278,17 +309,20 @@ export function useWebcamGaze({
     setHoldOnce(null);
     const x = medianRef.current.x.apply(estimate.x);
     const y = medianRef.current.y.apply(estimate.y);
-    if (!sendingRef.current) return;
+    if (!sendingRef.current || !features) return;
+    const [rawX, rawY] = model.raw(features.values);
     onSampleRef.current({
       x,
       y,
       t: frame.t,
-      confidence: features?.confidence ?? 1,
+      confidence: features.confidence,
+      rawX,
+      rawY,
     });
   }, []);
 
   const tracking = useFaceTracking({ enabled, onFrame });
-  const { status, videoRef } = tracking;
+  const { status, videoRef, stats } = tracking;
 
   // 10 Kasım ölçümlerinde en düşük hata 1280x720'de çıktı (GazeLive ile aynı).
   useEffect(() => {
@@ -441,6 +475,14 @@ export function useWebcamGaze({
       modelRef.current = model;
       setSampleCount(model.sampleCount);
 
+      // ?bakis: doğrulama yok, doğrudan canlıya (ölçüt orada D denemesi).
+      if (!validateRef.current) {
+        busyRef.current = false;
+        attemptRef.current = 0;
+        goLive();
+        return;
+      }
+
       // Doğrulama: bu noktalar modele girmez, yalnızca hatayı ölçer.
       setPhase('validating');
       const groups: Array<{ target: Point; samples: GazeSample[] }> = [];
@@ -452,7 +494,8 @@ export function useWebcamGaze({
 
       const known = screenRef.current;
       const geo = known ? geometry(known) : null;
-      const theta = geo ? thresholdDeg(keySizeRef.current.width, keySizeRef.current.height, geo) : null;
+      const key = keySizeRef.current;
+      const theta = geo && key ? thresholdDeg(key.width, key.height, geo) : null;
       setCheck({
         result: geo ? validationError(model, groups, geo) : null,
         thetaDeg: theta?.thetaDeg ?? null,
@@ -536,6 +579,7 @@ export function useWebcamGaze({
   return {
     videoRef,
     status,
+    stats,
     // Kamera açıldığı render'da <video> da çizilmeli: useFaceTracking'in
     // efekti aynı commit'te videoRef'e bakar, yoksa kamera hiç başlamaz.
     phase: enabled ? (phase === 'off' ? 'needs_calibration' : phase) : 'off',
@@ -551,7 +595,7 @@ export function useWebcamGaze({
   };
 }
 
-function emptyView(): CalibrationView {
+function emptyViewFor(validate: boolean): CalibrationView {
   return {
     point: null,
     collecting: false,
@@ -560,6 +604,6 @@ function emptyView(): CalibrationView {
     poseWrongWay: false,
     poseReady: false,
     step: 0,
-    totalSteps: TOTAL_STEPS,
+    totalSteps: totalSteps(validate),
   };
 }
