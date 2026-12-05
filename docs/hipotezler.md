@@ -301,6 +301,9 @@ uygulamada ızgara ekranın alt %62'sini kapladığı için (`layout.ts`, `GRID_
 ≈ 0,199'u, `?bakis`'te 1/3'ü. 16:9 ekranda hesapla (ölçülmedi): 14" → θ ≈ 1,7°, 15,6" → ≈ 1,8°, 24" → ≈ 2,8°. Yukarıdaki
 1,9 cm örneği 15,6" ekrandaki ana uygulamayla uyumlu. Eşik ekip ölçümlerinin alt ucunda kaldığı için ön kayıt, ekran / ızgara
 alanı ya da kural ekiple konuşulmadan kilitlenmez.
+**Nasıl karar verilecek (5 Aralık):** Ekran ve eşik, ölçümden önce yazılmış bir kuralla seçilir: dört ekip üyesinin `P` kodlu
+kalibrasyon provası ve karar kuralı `docs/oturum-yonergesi.md` Bölüm 8.1'de. Yusuf'un 2 Aralık ölçümünde (dizüstü, θ = 1,9°)
+3 denemenin 2'si eşiği aştı; hatanın çoğu dikeydi (PR #51).
 `study.py` dışlamayı şu an uygulamıyor; analizden önce eklenecek ya da elle uygulanıp gerekçesiyle raporlanacak.
 
 **Diğer kurallar:**
@@ -333,3 +336,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-11-21 | 4, 5 | Kalibrasyon eşiği sabit 2,5° yerine tuş boyutundan türetiliyor (θ = atan((k/2)/60 cm)); Polat'ın K oturumu ilk ve Taha yürütür; prova ve pilot ayrı cümle setiyle (`prova_sentences.json`) | Ekip ölçümleri (1,8–4,5°) sabit eşiğin üstünde; ekip içi testte prova deney cümlelerini açığa çıkarırdı | Evet (katılımcı verisi yok; yalnızca ekibin göz takibi ölçümleri görüldü) |
 | 2026-11-25 | 2.4 | Kilit öncesi düzeltme: SUS-TR kaynağı yazıldı (10 Kasım'da doğrulanmıştı); WPM tanımının kaynağı (Wobbrock, 2007) eklendi ve künyesi doğrulandı (s. 47–74); k'nin deney ekranındaki ana uygulama tuşundan ölçüleceği ve ekran boyutuna göre θ notu eklendi; kalibrasyon maddesindeki eskimiş tarih yerine "ayrım yazılmadan K oturumu başlamaz" | Kilitli belgede eskimiş bilgi kalmaması | Evet (katılımcı verisi yok); kural değişmedi |
 | 2026-12-01 | 4 | B koşulunda derlem önerileri kapalı (`EXPANDER_PHRASEBOOK_SLOTS=0`); dilbilgisi süzgeci ve olasılık sıralaması açık, ayarlar oturumlar arasında sabit | #47–#48 aday listesinin ilk 2 yerini derlem cümlelerine ayırdı; deney cümleleri derlemde olmadığı için bu yerler deneyde hep yanlış olur | Evet (katılımcı verisi yok) |
+| 2026-12-05 | 5 | Ekran ve θ kararının nasıl verileceği yazıldı: 4 kişilik kalibrasyon provası ve önceden yazılmış karar kuralı (yönerge 8.1) | #51 ölçümünde 3 denemenin 2'si θ = 1,9°'yi aştı | Evet (katılımcı verisi yok; kalibrasyon ölçümü sonuç ölçütü değil) |

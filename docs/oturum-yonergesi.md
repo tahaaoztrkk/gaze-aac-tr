@@ -279,3 +279,34 @@ git restore data/study/sentences.json
 - [ ] Bölüm 3'teki "asıl cümle dosyası yerinde" kontrolü yapıldı (`git status` boş, özet `55630ed3d54f`).
 - [ ] Provada takılınan yerler, süreler ve 4.3'teki üç arayüz sorusunun cevabı not edildi; yönerge gerekiyorsa düzeltildi.
 
+### 8.1 Kalibrasyon ölçüm provası (7 Aralık; ölçümden önce, 5 Aralık'ta yazıldı)
+
+Amaç: Deney ekranını ve eşiği (θ) ön kayıt kilitlenmeden önce gerçek ölçümle seçmek. Bu provada **cümle yazılmaz**; yalnızca
+kalibrasyon yapılır, yani deney cümleleri ve sonuç ölçütleri (WPM, düzeltme, SUS) görülmez.
+
+- Dört ekip üyesi de `P01`–`P04` koduyla kalibre edilir. Düzen asıl oturumdaki gibi: çene desteği, 60 cm, harici kamera, `?deney`,
+  `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
+- Aday düzenler: (1) demo dizüstü, (2) bulunabilirse 24" civarı harici monitör. Her düzende tuşun kısa kenarı (k) cetvelle ölçülür
+  ve θ = atan((k/2)/60 cm) hesaplanır.
+- Her kişi her düzende asıl kuraldaki gibi **en fazla 3 deneme** yapar (ilk kalibrasyon + 2 tekrar). Her denemenin ortalama, yatay
+  ve dikey hatası tabloya yazılır.
+
+| Kod | Düzen | k (cm) | θ (°) | Deneme 1: ort / yatay / dikey (°) | Deneme 2 | Deneme 3 | θ'nın altına indi mi? |
+|---|---|---|---|---|---|---|---|
+| P01 | | | | | | | |
+| P02 | | | | | | | |
+| P03 | | | | | | | |
+| P04 | | | | | | | |
+
+**Karar kuralı (ölçümden önce yazıldı):**
+
+1. Dizüstünde 4 kişiden **en az 3'ü** 3 deneme içinde θ'nın altına iniyorsa: deney dizüstünde yapılır, kural değişmez.
+2. Değilse ve monitörde en az 3 kişi iniyorsa: deney monitörde yapılır, kural değişmez.
+3. İkisi de tutmazsa kural kilitten önce değişir. Yeni kural ekiple konuşulur, değişiklik günlüğüne bu tablonun sonuçlarıyla birlikte
+   yazılır ve raporun sapmalar ile sınırlılıklar kısmında açıkça söylenir: eşik, ekibin kalibrasyon hataları görüldükten sonra
+   seçilmiştir.
+
+Neden "en az 3": 4 kişiden 2'si dışlanırsa A→B ve B→A sıralarından birer kişi kalabilir; bu durumda karşılaştırma anlamını yitirir.
+Kalibrasyon hatası bir sonuç ölçütü değildir. Bu yüzden ekranı ve eşiği bu ölçüme göre seçmek koşulları karşılaştırmayı doğrudan
+etkilemez, ama kimin katılabileceğini belirler. Bu nedenle tablo, kararla birlikte rapora girer.
+
