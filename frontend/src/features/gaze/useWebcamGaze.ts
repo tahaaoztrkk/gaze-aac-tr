@@ -170,6 +170,7 @@ function totalSteps(validate: boolean): number {
   return (
     CALIBRATION_GRID.length +
     HEAD_POSES.length * (HEAD_POSE_POINTS.length + 1) +
+    RECENTER_POINTS.length +
     (validate ? VALIDATION_POINTS.length : 0)
   );
 }
@@ -474,6 +475,16 @@ export function useWebcamGaze({
       }
       modelRef.current = model;
       setSampleCount(model.sampleCount);
+
+      // Son baş pozu turundan sonra baş düz pozisyona tam dönmemiş olabilir
+      // (PR #44); recenter() ile aynı iki noktalı ölçüm+düzeltme burada bir
+      // kez daha, otomatik uygulanır — kullanıcının o anki gerçek pozuna göre.
+      const recenterGroups: Array<{ target: Point; samples: GazeSample[] }> = [];
+      for (const target of RECENTER_POINTS) {
+        step += 1;
+        recenterGroups.push({ target, samples: await collectAt(run, target, step) });
+      }
+      model.recenter(recenterGroups);
 
       // ?bakis: doğrulama yok, doğrudan canlıya (ölçüt orada D denemesi).
       if (!validateRef.current) {
