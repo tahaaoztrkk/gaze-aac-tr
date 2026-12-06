@@ -45,7 +45,10 @@ hafta (b)'ye geçilsin. (c) yapılmasın.
 Sunucu `map_features` → `process_gaze` yapar. `gaze`, `dwell_progress` ve
 `selection` hiç değişmez.
 
-**Karar:** ______________________
+**Karar (6 Aralık, Berkay + Yusuf):** (a) bu projenin kalıcı yolu. (b)
+yapılmadı, raporda future work olarak geçer. CLAUDE.md'deki "Kalıcı yol
+(K1-b) … karar bekliyor" cümlesi ve `useGazeSource.ts`'teki ilgili yorum
+Yusuf tarafından düzeltilecek.
 
 ### K2. `gaze_features` ayrıntıları (K1-b seçilirse)
 
@@ -59,7 +62,13 @@ Sunucu `map_features` → `process_gaze` yapar. `gaze`, `dwell_progress` ve
 | 2f | Hız | Kare başına bir mesaj (~30 Hz), kuyruk yok |
 | 2g | Kayıt | Deney kaydındaki `gaze` olayına öznitelik vektörü de yazılsın; görüntü yine yazılmaz |
 
-**Karar:** ______________________
+**Karar (6 Aralık, Berkay + Yusuf):** K1-b seçilmediği için `gaze_features`
+mesajı eklenmedi; bu madde kapandı. Var olan `calibration_sample`/
+`calibration_fit` sunucu mesajları (GazeMapper için, bugün hiçbir sayfadan
+çağrılmıyor) deneyden önce silinmeyecek — testler geçiyor, şu an bir zararı
+yok, risk almaya değmez; deneyden sonra temizlenecek. 2g (öznitelik vektörü
+deney kaydına yazılsın mı?): **hayır** — (a) yolunda zaten yazılmıyor, KVKK
+tarafı en sade haliyle kalıyor.
 
 ### K3. Baş kalibrasyon aralığının dışına çıkınca
 
@@ -69,7 +78,13 @@ Sunucu `map_features` → `process_gaze` yapar. `gaze`, `dwell_progress` ve
 nedeni yazar, dwell ilerlemez. Kullanıcıya "ortadaki noktaya bak" ile tek
 noktalı düzeltme önerilir (`?bakis`'teki Boşluk).
 
-**Karar:** ______________________
+**Karar (6 Aralık, Berkay + Yusuf):** Sunucu mesajına `hold` alanı eklenmedi;
+ihtiyaç tamamen istemcide karşılandı (`browserGaze.ts`'in `estimate()`'i
+`hold` döndürüyor, `useWebcamGaze.ts` o karede sunucuya örnek göndermiyor,
+`GazeHoldBanner` nedeni ekranda yazıyor). Eksik: sunucu, kullanıcının baş/
+kırpış yüzünden ne zaman beklediğini bilmiyor; bu süre deneme süresine
+giriyor ama kayıtta görünmüyor. Deneyi engellemiyor (analiz betimsel);
+raporda bir cümleyle belirtilecek.
 
 ### K4. Kalibrasyon mesajları
 
@@ -80,7 +95,15 @@ noktalı düzeltme önerilir (`?bakis`'teki Boşluk).
 | 4c | Baş pozlu turlar | Kalibrasyon ekranı `?bakis` gibi: 9 nokta baş sabit + 4 baş pozunda (sağ, sol, yukarı, aşağı) 5'er nokta. Turlar olmazsa sunucu baş özniteliklerini kullanmaz, model yine çalışır ama baş oynayınca hata büyür |
 | 4d | Ekran | Kalibrasyon ve klavye aynı pencere boyutunda (tam ekran) |
 
-**Karar:** ______________________
+**Karar (6 Aralık, Berkay + Yusuf):** 4a/4c/4d'nin niyeti istemcide çözüldü
+(doğrulama noktaları `VALIDATION_POINTS` modele girmiyor; baş pozlu turlar
+`HEAD_POSES` var; kalibrasyon `requestFullscreen()` ile tam ekran ve
+pencere boyutu `sameWindow()` ile denetleniyor). 4b otomatik: her
+`calibrate()` çağrısı modeli sıfırdan kuruyor. Ama 4a'nın asıl sorusu —
+doğrulama sonucu deney kaydına girsin mi? — hâlâ açık: **istemcide çözüldü,
+kayda yazılması Polat'ın cevabına bağlı** ("not formu yeterli mi, kayda mı
+girmeli?", Görev 6a). Sunucu tarafında yeni bir kalibrasyon mesajı
+eklenmedi (K1-a seçildiği için gerekmedi).
 
 ### K5. Bakış kaynağını kim seçer?
 
@@ -88,7 +111,9 @@ noktalı düzeltme önerilir (`?bakis`'teki Boşluk).
 sunucunun `.env`'indeki `GAZE_SOURCE` olsun. `App.tsx` bugün `'mouse'`
 olarak sabit.
 
-**Karar:** ______________________
+**Karar (6 Aralık, Berkay + Yusuf):** Öneri aynen uygulandı — sunucu
+`ready.gaze_source` (backend `.env` `GAZE_SOURCE`) döner, `App.tsx`/
+`useGazeSource.ts` buna göre `mouse`/`webcam` seçer.
 
 ## 3. Tuş boyutu ve ızgara (ölçüm sonuçlarına göre)
 
@@ -144,6 +169,17 @@ cevabı):**
 
 Seçilen düzenin şemalara etkisi (S1–S4'te tuş sayısı, grup adımı) Yusuf'un
 kararı.
+
+**Bugünkü sıra (Yusuf, 6 Aralık):** K1–K5'in hiçbiri deneyi engellemiyor;
+tek engel bu madde. Sıra önemli — #57 baş pozu düzeltmesini içeriyor ve
+ölçümü etkiliyor, bu yüzden #58'den önce birleştirilmeli:
+
+1. PR #57 birleştirilir (baş pozu/post-cal düzeltmesi).
+2. PR #58 birleştirilir (`&alan=uygulama`, `&izgara=6x2`).
+3. Herkes `?bakis&alan=uygulama` ile 10 deneme yapar.
+4. Sonuca göre 4×3'te kalınır ya da 6×2'ye geçilir (6×2 olursa `layout.ts`'i
+   Yusuf yazar, S4 satırı için Taha'ya sorulur).
+5. Tuş cetvelle ölçülür, θ Polat'a iletilir.
 
 | Ölçüm | Değer |
 |---|---|
