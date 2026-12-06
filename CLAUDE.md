@@ -86,7 +86,7 @@ hesaplayıp girilenle karşılaştırır (geri kontrol), `top_k`'dan az geçerli
 aday kalırsa `EXPANDER_MAX_REFILLS` kadar yeniden ister ve `candidates` döner.
 Seslendirme tarayıcıda yapılır; `speak` mesajı yalnızca kayıt içindir.
 
-**Ana uygulama, kamera modu (`GAZE_SOURCE=webcam`; K1-a, kestirme yol).**
+**Ana uygulama, kamera modu (`GAZE_SOURCE=webcam`; K1-a, projenin kalıcı yolu).**
 App kaynağı `ready.gaze_source`'tan seçer (K5); sunucu bu ayarı yalnızca
 bildirir. MediaPipe FaceLandmarker tarayıcıda koşar (`features/gaze/`),
 `irisFeatures` (12 özniteliğin ilk 8'i + göz başına x·y çarpımı) çıkar.
@@ -165,10 +165,17 @@ sonra `recenter` adımı olarak uygulanmalı; böylece üç sayfaya birden geçe
 Ana uygulamada son baş pozu turu "aşağı" ve hemen ardından doğrulama geliyor;
 baş tam düzelmezse fark dikey hata olarak ölçülür). Deneyden önce
 dikey düzeltme ya da tuş boyutu (θ) kararı gerekiyor (PR #51).
-Kalıcı yol (K1-b) `gaze_features` mesajı ve sunucudaki `GazeMapper`
-(`calibration_sample` / `calibration_fit` hazır) ile olacak; karar
-`docs/oneri-canli-bakis-mesaji.md` içinde bekliyor. `?bakis` sayfası
-sunucusuz, ortak motorla çalışan bir deneme aracı olarak durur.
+6 Aralık kararı (Berkay + Yusuf, `docs/oneri-canli-bakis-mesaji.md` K1–K5):
+K1-a bu projenin kalıcı yoludur. K1-b (`gaze_features` mesajı, eşlemenin
+sunucudaki `GazeMapper`'a geçmesi) yapılmadı, raporda gelecek çalışma olarak
+geçer. Sunucudaki `calibration_sample` / `calibration_fit` ve `GazeMapper`
+hiçbir sayfadan çağrılmıyor (ölü kod); testleri geçtiği için deneyden sonra
+temizlenecek. Öznitelik vektörü deney kaydına yazılmaz (K2g). Baş aralık
+dışı ve kırpış istemcide çözüldü (K3): o karelerde örnek gönderilmez, bu
+bekleme deneme süresine girer ama kayıtta ayrıca görünmez (raporda sınırlama
+olarak yazılacak). Doğrulama sonucunun kayda girmesi (K4a) Polat'ın cevabına
+bağlı. `?bakis` sayfası sunucusuz, ortak motorla çalışan bir deneme aracı
+olarak durur.
 
 **Kullanıcı testi (`?deney`).** `study_start` → sunucu katılımcı kodundan
 (K01, K02…; tek AB, çift BA) planı kurar ve `study_plan` döner →
