@@ -92,31 +92,66 @@ olarak sabit.
 
 ## 3. Tuş boyutu ve ızgara (ölçüm sonuçlarına göre)
 
-Ölçüm: `docs/olcum-yonergesi-goz.md`. İki girdi var:
+Ölçüm: `docs/olcum-yonergesi-goz.md`. 20 Kasım'da yazılan ilk karar kuralı
+(aşağıdaki güncel kuralla değiştirildi), 2–4 Aralık ölçümleri ve Yusuf'un
+incelemesiyle geçersiz kaldı.
 
-- `?bakis` dwell denemesi: kişi başına 10 denemede doğru sayısı (4×3).
-- Analiz raporundaki "Tuş boyutu" tablosu: aynı hatalarla 4×3, 3×3, 3×2 ve
-  2×2 düzenlerinde isabet, baş sabit ve baş oynamış ayrı.
+**2 Aralık ölçümü (Yusuf, doğrulama ekranıyla, art arda 3 kalibrasyon,
+θ = 1,9°):** ortalama hata 1,9 / 2,8 / 2,6°; yatay 1,3 / 1,1 / 1,5°; dikey
+1,2 / 2,5 / 1,8°. Sınırın altına yalnızca ilk deneme indi (kıl payı); hata
+farkını **dikey** belirliyor, yeniden kalibrasyon iyileştirmedi.
 
-**Karar kuralı (öneri):**
+**Yusuf'un incelemesi (4 Aralık, "?bakis dikey kayma — ızgara uyuşmazlığı"
+cevabı):**
 
-1. Her kişide 4×3'te `?bakis` ≥ 8/10 ise **4×3 kalır**.
-2. Değilse: raporda **baş oynamış** ortalama isabeti ≥ %80 olan en çok
-   hücreli düzen seçilir. O düzende `?bakis` yeniden koşulur
-   (`?bakis&izgara=3x2` gibi) ve herkes ≥ 8/10 ise karar verilir.
-3. 2×2 de tutmazsa göz takibi yalnızca grup adımında kullanılır (T9 benzeri:
-   önce grup, sonra grup içi seçim) ya da plan bölüm 7'deki yedek yola geçilir.
+- Doğru olan: ana uygulamada tuşlar `?bakis`'tekinden ~%40 alçak (4×3, alt
+  %62'de), aynı açısal hata alçak tuşta komşu satıra taşıyor (26 Kasım'daki
+  "j k l m" yerine "Boşluk" bununla uyumlu).
+- Yanlış olan: uyuşmazlık **ölçekte değil, tuş boyutunda**. Kalibrasyon ana
+  uygulamada da tam ekran yapılıyor, model tahmini ve tuşlar aynı pencere
+  çerçevesinde; eşlenecek iki ayrı koordinat yok. Bu yüzden `browserGaze.ts`/
+  `useWebcamGaze.ts`'e bir rescale adımı eklemek (8 Kasım taslağının
+  seçenek 2'si) **yanlış tahmini bozar** (ekran ortasına bakış ikinci sıraya
+  kayar) ve tek motor olduğu için `?bakis`'i de etkiler — ayrı tutulamaz.
+  Eski karar kuralındaki "4×3'te `?bakis` ≥ 8/10" ölçütü de tam ekran
+  tuşlarla ölçülüyordu (ana uygulamadakinden ~%60 yüksek), yani fazla
+  iyimserdi.
+- Eksik olan: θ zaten tuş boyutunu içeriyor (θ = atan((k/2)/60); 16″ 16:9'da
+  4×3 alt %62'de k ≈ 4,0 cm → θ ≈ 1,9°). Ölçülen hata (1,9/2,8/2,6°) θ'dan
+  büyük — sorun "bir satır kayması" değil, hatanın tuştan büyük olması.
+  Dikey hatanın kendisi (ve dakikalar içindeki kayması) ayrı bir sorun,
+  ızgara kararı bunu çözmez, yalnızca tolere eder.
+
+**Güncel karar kuralı (Yusuf'un önerisi, PR #28):**
+
+1. `browserGaze.ts`/`useWebcamGaze.ts`'e dokunulmaz: ölçekleme yok,
+   kalibrasyon tam ekran kalır.
+2. `?bakis`'te yalnızca TEST ızgarası değişir: `&alan=uygulama` eklenince
+   ızgara ana uygulamanın tuş alanına (`layout.ts` `GRID_AREA`) daralır,
+   `&izgara=6x2` ile 6×2 de denenebilir (uygulandı — bkz. `dwellTrial.ts`
+   `parseArea`/`gazeToTile`, `GazeLive.tsx`, commit `178c281`).
+3. Denenecek: `?bakis&alan=uygulama` (4×3) ve
+   `?bakis&izgara=6x2&alan=uygulama`, kişi başı 10 deneme.
+4. 6×2 neden: hata dikeyde büyük olduğu için tuşu daraltıp uzatmak alanı
+   doğru yöne verir; 16″/60 cm'de 4×3 → θ ≈ 1,9°, 6×2 → θ ≈ 2,6°. 12 hücre
+   aynı kalır (7 grup + Boşluk + 4 eylem), harf grupları ve `SUFFIX_TAGS`
+   sırası değişmez. (Alternatif: 4×3'ü alt %72'ye büyütmek → θ ≈ 2,2°; üstteki
+   aday alanı daralır.)
+5. **Karar kuralı:** `?bakis&alan=uygulama` (4×3) herkeste ≥ 8/10 ise ızgara
+   **değişmez**. Değilse 6×2'ye geçilir: `layout.ts`'i Yusuf çevirir
+   (eylemler alt satırın son 4 hücresi), Taha'ya haber verilir, tuşun kısa
+   kenarı (k) deney ekranında cetvelle ölçülür, θ Polat'a iletilir.
 
 Seçilen düzenin şemalara etkisi (S1–S4'te tuş sayısı, grup adımı) Yusuf'un
 kararı.
 
 | Ölçüm | Değer |
 |---|---|
-| `?bakis` 4×3, kişi başına doğru / 10 | |
-| Rapor: baş oynamış ortalama isabet (4×3 / 3×3 / 3×2 / 2×2) | |
-| Seçilen düzen ve tuş boyutu (cm) | |
+| `?bakis&alan=uygulama` (4×3), kişi başına doğru / 10 | |
+| `?bakis&izgara=6x2&alan=uygulama`, kişi başına doğru / 10 (gerekirse) | |
+| Seçilen düzen ve tuş boyutu (cm, cetvelle ölçülmüş) | |
 
-**Karar:** ______________________
+**Karar:** ______________________ *(deneme tamamlanınca doldurulacak)*
 
 ## 4. Kim ne yapacak
 
