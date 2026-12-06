@@ -15,7 +15,7 @@
  * ve `?deney` de aynı motoru kullanır. Kalibrasyonla ilgili bir düzeltme orada
  * yapılır, burada test edilir ve üç sayfaya birden geçer. Kalibrasyon ekranı da
  * ortaktır (CalibrationScreen). Bu dosyada yalnızca bu sayfaya özgü olanlar
- * durur: ızgara, imleç, D denemesi, teşhis satırı.
+ * durur: ızgara, imleç, D denemesi.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -81,10 +81,6 @@ function download(name: string, data: unknown): void {
 export function GazeLive() {
   const [trialSummary, setTrialSummary] = useState<TrialSummary | null>(null);
 
-  // TEŞHİS AMAÇLI: dikey tahminin gerçekte ne kadar genişlediğini görmek için.
-  // Teşhis bitince kaldırılacak.
-  const debugRef = useRef<HTMLParagraphElement>(null);
-  const rawRangeRef = useRef({ minY: Infinity, maxY: -Infinity });
   // Sunucu olmadığı için One Euro burada (ana uygulamada sunucuda yapılır).
   const filterRef = useRef({ x: new OneEuro(), y: new OneEuro() });
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -147,15 +143,6 @@ export function GazeLive() {
   // React durumu değil, doğrudan DOM güncellenir: 30 Hz render imleci
   // gecikmeli gösterirdi.
   const onSample = useCallback((sample: RawGazeSample) => {
-    const rawRange = rawRangeRef.current;
-    if (sample.rawY < rawRange.minY) rawRange.minY = sample.rawY;
-    if (sample.rawY > rawRange.maxY) rawRange.maxY = sample.rawY;
-    if (debugRef.current) {
-      debugRef.current.textContent =
-        `ham y: ${sample.rawY.toFixed(2)} (görülen aralık ${rawRange.minY.toFixed(2)}–${rawRange.maxY.toFixed(2)}) · ` +
-        `ham x: ${sample.rawX.toFixed(2)}`;
-    }
-
     const x = filterRef.current.x.apply(sample.x, sample.t);
     const y = filterRef.current.y.apply(sample.y, sample.t);
 
@@ -214,7 +201,6 @@ export function GazeLive() {
     if (phase !== 'live') return;
     filterRef.current.x.reset();
     filterRef.current.y.reset();
-    rawRangeRef.current = { minY: Infinity, maxY: -Infinity };
     activeTileRef.current = -1;
     // Süren denemenin hedefi ve yazısı yeniden çizilir.
     const trial = trialRef.current;
@@ -442,19 +428,6 @@ export function GazeLive() {
             </div>
           )}
           <GazeHoldBanner gaze={gaze} />
-          {/* TEŞHİS AMAÇLI: dikey tahmin sorununu incelemek için eklendi, sonra kaldırılacak. */}
-          <p
-            ref={debugRef}
-            style={{
-              position: 'absolute',
-              bottom: 40,
-              right: 16,
-              margin: 0,
-              fontSize: 14,
-              fontFamily: 'monospace',
-              color: 'var(--text-dim)',
-            }}
-          />
           <p
             style={{
               position: 'absolute',
