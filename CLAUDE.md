@@ -158,16 +158,6 @@ bakınca küçülüyor. Berkay'a bırakıldı (öneri: göz genişliğine bölen
 θ = 1,9°): ortalama 1,9 / 2,8 / 2,6°, yatay 1,3 / 1,1 / 1,5°, dikey
 1,2 / 2,5 / 1,8°. Sınırın altına yalnızca ilk deneme indi (kıl payı); hata
 farkını dikey belirliyor ve yeniden kalibrasyon iyileştirmedi (yorgunluk ya da
-
-baş pozu kayması olabilir; Berkay'ın #44'ü kalibrasyon sonunda baş pozunu
-son ölçümle düzeltiyor ama eski `GazeLive.tsx` kopyasına yazılmıştı: tek motora
-geçildiği için `useWebcamGaze.ts`'in `calibrate` akışına, baş pozu turlarından
-sonra `recenter` adımı olarak uygulanmalı; böylece üç sayfaya birden geçer.
-Ana uygulamada son baş pozu turu "aşağı" ve hemen ardından doğrulama geliyor;
-baş tam düzelmezse fark dikey hata olarak ölçülür). Deneyden önce
-dikey düzeltme ya da tuş boyutu (θ) kararı gerekiyor (PR #51).
-
-
 baş pozu kayması olabilir). Berkay'ın #44'ü (kalibrasyon sonunda baş pozunu
 son ölçümle düzeltme) eski `GazeLive.tsx` kopyasına yazılmıştı; tek motora
 geçildikten sonra çakıştığı için kapatıldı ve `useWebcamGaze.ts`'in `calibrate`
