@@ -110,7 +110,7 @@ Kalibrasyon ekranı da ortaktır (`CalibrationScreen`, `GazeHoldBanner`).
 Kalibrasyonla ilgili her düzeltme yalnızca bu dosyalarda yapılır; `?bakis`'te
 test edilir ve ana sayfaya ve `?deney`'e kendiliğinden geçer. Kopya yazılmaz.
 Sayfalara özgü olanlar kendi dosyalarında: `?bakis` tam ekran ızgara, imleç,
-One Euro (sunucusuz olduğu için), D dwell denemesi, teşhis satırı; doğrulama
+One Euro (sunucusuz olduğu için), D dwell denemesi; doğrulama
 kapalı (`validate: false`). Ana uygulama: klavye, sunucuya `gaze`, doğrulama
 açık. (Önceden `GazeLive.tsx` kendi kopya kalibrasyonunu taşıyordu; ana
 uygulama onun ayrı bir yeniden yazımını kullanıyordu ve `?bakis`'teki
@@ -158,6 +158,7 @@ bakınca küçülüyor. Berkay'a bırakıldı (öneri: göz genişliğine bölen
 θ = 1,9°): ortalama 1,9 / 2,8 / 2,6°, yatay 1,3 / 1,1 / 1,5°, dikey
 1,2 / 2,5 / 1,8°. Sınırın altına yalnızca ilk deneme indi (kıl payı); hata
 farkını dikey belirliyor ve yeniden kalibrasyon iyileştirmedi (yorgunluk ya da
+
 baş pozu kayması olabilir; Berkay'ın #44'ü kalibrasyon sonunda baş pozunu
 son ölçümle düzeltiyor ama eski `GazeLive.tsx` kopyasına yazılmıştı: tek motora
 geçildiği için `useWebcamGaze.ts`'in `calibrate` akışına, baş pozu turlarından
@@ -165,6 +166,25 @@ sonra `recenter` adımı olarak uygulanmalı; böylece üç sayfaya birden geçe
 Ana uygulamada son baş pozu turu "aşağı" ve hemen ardından doğrulama geliyor;
 baş tam düzelmezse fark dikey hata olarak ölçülür). Deneyden önce
 dikey düzeltme ya da tuş boyutu (θ) kararı gerekiyor (PR #51).
+
+
+baş pozu kayması olabilir). Berkay'ın #44'ü (kalibrasyon sonunda baş pozunu
+son ölçümle düzeltme) eski `GazeLive.tsx` kopyasına yazılmıştı; tek motora
+geçildikten sonra çakıştığı için kapatıldı ve `useWebcamGaze.ts`'in `calibrate`
+akışına taşındı: baş pozu turlarından sonra, model kurulur kurulmaz
+`RECENTER_POINTS`'e bakılarak `recenter()` ile aynı ölçüm+düzeltme bir kez
+daha, otomatik uygulanır (üç sayfaya birden geçer). Ana uygulamada son baş
+pozu turu "aşağı" ve hemen ardından doğrulama geliyor; bu adım onu telafi
+eder, ama dikey hatanın kendisini (ızgara/tuş boyutu kararı) çözmez — bkz.
+PR #28 (`docs/gaze-protokol`).
+Yusuf'un PR #28 cevabına göre (4 Aralık): uyuşmazlık ölçekte değil, tuş
+boyutunda (`browserGaze.ts`/`useWebcamGaze.ts` dokunulmaz); bunun yerine
+`?bakis`'in TEST ızgarası `&alan=uygulama` ile ana uygulamanın tuş alanına
+(`GRID_AREA`) daraltılabilir (`dwellTrial.ts` `parseArea`/`gazeToTile`; alan
+dışı bakış hiçbir hücreye düşmez) ve `&izgara=6x2` denenebilir (θ ≈ 2,6° vs
+4×3'ün ≈ 1,9°). Karar henüz verilmedi: `?bakis&alan=uygulama` (4×3) kişi
+başı 10 denemede ≥ 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir (bkz.
+PR #28'deki tam gerekçe).
 6 Aralık kararı (Berkay + Yusuf, `docs/oneri-canli-bakis-mesaji.md` K1–K5):
 K1-a bu projenin kalıcı yoludur. K1-b (`gaze_features` mesajı, eşlemenin
 sunucudaki `GazeMapper`'a geçmesi) yapılmadı, raporda gelecek çalışma olarak

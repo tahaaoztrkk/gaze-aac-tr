@@ -85,8 +85,12 @@ export function toggleSuffix(abbreviation: string, tag: string): string {
 export const GRID_COLUMNS = 4;
 export const GRID_ROWS = 3;
 
-/** Izgaranın ekranda kapladığı alan (normalize). Üstteki üçte bir metin için. */
-const GRID_AREA = { x: 0.02, y: 0.36, width: 0.96, height: 0.62 } as const;
+/**
+ * Izgaranın ekranda kapladığı alan (normalize). Üstteki üçte bir metin için.
+ * `?bakis&alan=uygulama` bu dikdörtgeni test ızgarasına da uygular (PR #28,
+ * dikey hata ana uygulamadaki alçak tuşla aynı büyüklükte ölçülsün diye).
+ */
+export const GRID_AREA = { x: 0.02, y: 0.36, width: 0.96, height: 0.62 } as const;
 
 /** Izgaranın üst kenarı. Üstteki alan (durum, kısaltma, adaylar) bunun altına taşmaz. */
 export const GRID_TOP = GRID_AREA.y;

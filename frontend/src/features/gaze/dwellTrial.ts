@@ -9,6 +9,8 @@
  * React'ten bağımsızdır; zaman saniye cinsinden kare zamanıdır (FaceFrame.t).
  */
 
+import { GRID_AREA } from '@/features/keyboard/layout';
+
 export const DWELL_S = 0.7;
 export const PAUSE_S = 0.8;
 /**
@@ -38,7 +40,7 @@ export interface TrialUpdate {
 }
 
 /** Karşılaştırılan ızgara düzenleri (analiz raporundaki GRIDS ile aynı). */
-export const GRID_OPTIONS = ['4x3', '3x3', '3x2', '2x2'] as const;
+export const GRID_OPTIONS = ['4x3', '3x3', '3x2', '2x2', '6x2'] as const;
 
 /** `?bakis&izgara=3x2` → [3, 2]. Tanınmayan değer 4x3'e düşer. */
 export function parseGrid(search: string): [number, number] {
@@ -46,6 +48,46 @@ export function parseGrid(search: string): [number, number] {
   const option = (GRID_OPTIONS as readonly string[]).includes(value) ? value : '4x3';
   const [columns, rows] = option.split('x').map(Number);
   return [columns ?? 4, rows ?? 3];
+}
+
+export interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** Test ızgarasının tüm ekranı kapladığı varsayılan alan. */
+export const FULL_SCREEN_AREA: Area = { x: 0, y: 0, width: 1, height: 1 };
+
+/**
+ * `?bakis&alan=uygulama` → ana uygulamadaki `GRID_AREA` dikdörtgeni (tuşlar
+ * ana uygulamadakiyle aynı büyüklükte olur, PR #28). Yoksa tam ekran.
+ */
+export function parseArea(search: string): Area {
+  const value = new URLSearchParams(search).get('alan');
+  return value === 'uygulama' ? GRID_AREA : FULL_SCREEN_AREA;
+}
+
+/**
+ * Bakışın (0–1 ekran koordinatı) düştüğü hücre; `area` dışındaysa `null`
+ * (hiçbir hücreye düşmez, PR #28 — alan dışı bakış dwell'e girmesin).
+ */
+export function gazeToTile(
+  x: number,
+  y: number,
+  columns: number,
+  rows: number,
+  area: Area,
+): number | null {
+  if (x < area.x || x >= area.x + area.width || y < area.y || y >= area.y + area.height) {
+    return null;
+  }
+  const relX = (x - area.x) / area.width;
+  const relY = (y - area.y) / area.height;
+  const column = Math.min(columns - 1, Math.floor(relX * columns));
+  const row = Math.min(rows - 1, Math.floor(relY * rows));
+  return row * columns + column;
 }
 
 /**
@@ -100,7 +142,11 @@ export class DwellTrial {
     return this.results.filter((r) => r.correct).length;
   }
 
-  /** Bakışın şu an bulunduğu hücreyle her karede çağrılır. */
+  /**
+   * Bakışın şu an bulunduğu hücreyle her karede çağrılır. `tile < 0`
+   * ızgaranın dışına bakıldığı anlamına gelir (PR #28, daraltılmış `alan`):
+   * dwell'e girmez, sayaç sıfırlanır.
+   */
   update(tile: number, t: number): TrialUpdate {
     const idle = (newTarget = false): TrialUpdate => ({
       progress: 0,
@@ -118,6 +164,11 @@ export class DwellTrial {
     if (this.shownAt === null) {
       this.shownAt = t;
       newTarget = this.results.length > 0;
+    }
+
+    if (tile < 0) {
+      this.dwellTile = -1;
+      return idle(newTarget);
     }
 
     if (tile !== this.dwellTile) {

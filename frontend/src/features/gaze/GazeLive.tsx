@@ -3,9 +3,12 @@
  *
  * Geliştirici aracıdır. 9 noktayla kalibre eder, sonra baş pozu değişimini
  * kameradan okuyup (yeterince dönünce otomatik ilerleyen bir çubukla) dört
- * yönde ek örnek toplar, sonra baktığın yeri tam ekranda imleçle ve ızgarada
- * (varsayılan 4x3, `&izgara=3x2` gibi) vurgulanan hücreyle gösterir. Sunucu
- * gerekmez; görüntü ve landmark hiçbir yere kaydedilmez.
+ * yönde ek örnek toplar, sonra baktığın yeri imleçle ve ızgarada (varsayılan
+ * 4x3, `&izgara=3x2` gibi) vurgulanan hücreyle gösterir. Test ızgarası
+ * varsayılan olarak tam ekrandır; `&alan=uygulama` eklenirse ana uygulamanın
+ * tuş alanına (`layout.ts` `GRID_AREA`) daraltılır, tuşlar oradakiyle aynı
+ * büyüklükte olur (PR #28). Sunucu gerekmez; görüntü ve landmark hiçbir yere
+ * kaydedilmez.
  *
  * D tuşu 10 denemelik dwell oturumu başlatır (dwellTrial.ts): işaretli hücreye
  * 700 ms bakılınca seçim olur, sonunda doğru sayısı gösterilir ve indirilebilir.
@@ -15,7 +18,7 @@
  * ve `?deney` de aynı motoru kullanır. Kalibrasyonla ilgili bir düzeltme orada
  * yapılır, burada test edilir ve üç sayfaya birden geçer. Kalibrasyon ekranı da
  * ortaktır (CalibrationScreen). Bu dosyada yalnızca bu sayfaya özgü olanlar
- * durur: ızgara, imleç, D denemesi, teşhis satırı.
+ * durur: ızgara, imleç, D denemesi.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -25,7 +28,10 @@ import { CalibrationScreen, GazeHoldBanner } from '@/components/CalibrationScree
 import {
   DWELL_S,
   DwellTrial,
+  FULL_SCREEN_AREA,
   TRIAL_COUNT,
+  gazeToTile,
+  parseArea,
   parseGrid,
   pickTargets,
   type TrialResult,
@@ -35,6 +41,9 @@ import { useWebcamGaze, type RawGazeSample } from './useWebcamGaze';
 
 // `?bakis&izgara=3x2` gibi; tuş boyutu kararı için (docs/oneri-canli-bakis-mesaji.md).
 const [COLUMNS, ROWS] = parseGrid(window.location.search);
+// `?bakis&alan=uygulama`: test ızgarası ana uygulamanın tuş alanına daralır (PR #28).
+const AREA = parseArea(window.location.search);
+const AREA_LABEL = AREA === FULL_SCREEN_AREA ? 'tam ekran' : 'uygulama alanı';
 
 interface TrialSummary {
   results: TrialResult[];
@@ -81,10 +90,6 @@ function download(name: string, data: unknown): void {
 export function GazeLive() {
   const [trialSummary, setTrialSummary] = useState<TrialSummary | null>(null);
 
-  // TEŞHİS AMAÇLI: dikey tahminin gerçekte ne kadar genişlediğini görmek için.
-  // Teşhis bitince kaldırılacak.
-  const debugRef = useRef<HTMLParagraphElement>(null);
-  const rawRangeRef = useRef({ minY: Infinity, maxY: -Infinity });
   // Sunucu olmadığı için One Euro burada (ana uygulamada sunucuda yapılır).
   const filterRef = useRef({ x: new OneEuro(), y: new OneEuro() });
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -108,11 +113,15 @@ export function GazeLive() {
   const showDwell = (tile: number, progress: number) => {
     const bar = dwellBarRef.current;
     if (!bar) return;
+    if (tile < 0) {
+      bar.style.width = '0';
+      return;
+    }
     const column = tile % COLUMNS;
     const row = Math.floor(tile / COLUMNS);
-    bar.style.left = `${(column / COLUMNS) * 100}%`;
-    bar.style.top = `${((row + 1) / ROWS) * 100}%`;
-    bar.style.width = `${(progress / COLUMNS) * 100}%`;
+    bar.style.left = `${(AREA.x + (column / COLUMNS) * AREA.width) * 100}%`;
+    bar.style.top = `${(AREA.y + ((row + 1) / ROWS) * AREA.height) * 100}%`;
+    bar.style.width = `${((progress / COLUMNS) * AREA.width) * 100}%`;
   };
 
   const startTrial = () => {
@@ -137,6 +146,7 @@ export function GazeLive() {
       user_agent: navigator.userAgent,
       screen: { width: window.innerWidth, height: window.innerHeight },
       grid: { columns: COLUMNS, rows: ROWS },
+      area: AREA_LABEL,
       dwell_ms: DWELL_S * 1000,
       correct: summary.correct,
       trials: summary.results,
@@ -147,15 +157,6 @@ export function GazeLive() {
   // React durumu değil, doğrudan DOM güncellenir: 30 Hz render imleci
   // gecikmeli gösterirdi.
   const onSample = useCallback((sample: RawGazeSample) => {
-    const rawRange = rawRangeRef.current;
-    if (sample.rawY < rawRange.minY) rawRange.minY = sample.rawY;
-    if (sample.rawY > rawRange.maxY) rawRange.maxY = sample.rawY;
-    if (debugRef.current) {
-      debugRef.current.textContent =
-        `ham y: ${sample.rawY.toFixed(2)} (görülen aralık ${rawRange.minY.toFixed(2)}–${rawRange.maxY.toFixed(2)}) · ` +
-        `ham x: ${sample.rawX.toFixed(2)}`;
-    }
-
     const x = filterRef.current.x.apply(sample.x, sample.t);
     const y = filterRef.current.y.apply(sample.y, sample.t);
 
@@ -165,9 +166,7 @@ export function GazeLive() {
       cursor.style.transform = `translate(${x * window.innerWidth}px, ${y * window.innerHeight}px)`;
     }
 
-    const column = Math.min(COLUMNS - 1, Math.floor(x * COLUMNS));
-    const row = Math.min(ROWS - 1, Math.floor(y * ROWS));
-    const tile = row * COLUMNS + column;
+    const tile = gazeToTile(x, y, COLUMNS, ROWS, AREA) ?? -1;
     if (tile !== activeTileRef.current) {
       const previous = tilesRef.current[activeTileRef.current];
       if (previous) previous.style.background = 'transparent';
@@ -214,7 +213,6 @@ export function GazeLive() {
     if (phase !== 'live') return;
     filterRef.current.x.reset();
     filterRef.current.y.reset();
-    rawRangeRef.current = { minY: Infinity, maxY: -Infinity };
     activeTileRef.current = -1;
     // Süren denemenin hedefi ve yazısı yeniden çizilir.
     const trial = trialRef.current;
@@ -294,8 +292,8 @@ export function GazeLive() {
           <p>
             Yaklaşık 75 saniye sürer. Önce başın sabitken dokuz noktaya, sonra ekrandaki yazının
             istediği gibi başını hafifçe çevirip beşer noktaya bakacaksın. Sonra imleç baktığın
-            yeri gösterecek. Izgara: {COLUMNS}×{ROWS} (değiştirmek için adrese{' '}
-            <code>&amp;izgara=3x2</code> ekle).
+            yeri gösterecek. Düzen: {COLUMNS}×{ROWS} · Alan: {AREA_LABEL} (değiştirmek için
+            adrese <code>&amp;izgara=3x2</code> ve/ya <code>&amp;alan=uygulama</code> ekle).
           </p>
           <p>
             Durum:{' '}
@@ -320,7 +318,10 @@ export function GazeLive() {
           <div
             style={{
               position: 'absolute',
-              inset: 0,
+              left: `${AREA.x * 100}%`,
+              top: `${AREA.y * 100}%`,
+              width: `${AREA.width * 100}%`,
+              height: `${AREA.height * 100}%`,
               display: 'grid',
               gridTemplateColumns: `repeat(${COLUMNS}, 1fr)`,
               gridTemplateRows: `repeat(${ROWS}, 1fr)`,
@@ -399,6 +400,9 @@ export function GazeLive() {
               <p style={{ fontSize: 40, margin: '0 0 8px' }}>
                 {trialSummary.correct}/{trialSummary.results.length} doğru
               </p>
+              <p style={{ margin: '0 0 4px', color: 'var(--text-dim)' }}>
+                {COLUMNS}×{ROWS} · {AREA_LABEL}
+              </p>
               <p style={{ margin: '0 0 16px', color: 'var(--text-dim)' }}>
                 Ölçüt: en az 8 · medyan seçim süresi{' '}
                 {(trialSummary.medianMs / 1000).toFixed(1).replace('.', ',')} sn
@@ -442,19 +446,6 @@ export function GazeLive() {
             </div>
           )}
           <GazeHoldBanner gaze={gaze} />
-          {/* TEŞHİS AMAÇLI: dikey tahmin sorununu incelemek için eklendi, sonra kaldırılacak. */}
-          <p
-            ref={debugRef}
-            style={{
-              position: 'absolute',
-              bottom: 40,
-              right: 16,
-              margin: 0,
-              fontSize: 14,
-              fontFamily: 'monospace',
-              color: 'var(--text-dim)',
-            }}
-          />
           <p
             style={{
               position: 'absolute',
