@@ -7,9 +7,10 @@
  *
  * - `mouse`: fare imleci bakış gibi davranır (geliştirme, kamera olmadan).
  * - `webcam`: kamera + tarayıcı içi kalibrasyon modeli (features/gaze/useWebcamGaze).
- *   Bu kestirme yoldur (K1-a, docs/oneri-canli-bakis-mesaji.md): model
- *   tarayıcıda, protokol değişmez. Kalıcı yolda (K1-b) tarayıcı `gaze_features`
- *   gönderecek, eşleme sunucudaki GazeMapper'a geçecek.
+ *   Bu yol (K1-a, docs/oneri-canli-bakis-mesaji.md) projenin kalıcı yoludur:
+ *   model tarayıcıda, sunucuya yalnızca ekran noktası gider, protokol değişmez.
+ *   `gaze_features` ile eşlemeyi sunucuya taşımak (K1-b) yapılmadı, gelecek
+ *   çalışma (6 Aralık kararı).
  *
  * Hangi kaynağın kullanılacağına sunucu karar verir (`ready.gaze_source`,
  * backend/.env içindeki GAZE_SOURCE; K5).
