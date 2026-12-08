@@ -167,6 +167,14 @@ daha, otomatik uygulanır (üç sayfaya birden geçer). Ana uygulamada son baş
 pozu turu "aşağı" ve hemen ardından doğrulama geliyor; bu adım onu telafi
 eder, ama dikey hatanın kendisini (ızgara/tuş boyutu kararı) çözmez — bkz.
 PR #28 (`docs/gaze-protokol`).
+Yusuf'un PR #28 cevabına göre (4 Aralık): uyuşmazlık ölçekte değil, tuş
+boyutunda (`browserGaze.ts`/`useWebcamGaze.ts` dokunulmaz); bunun yerine
+`?bakis`'in TEST ızgarası `&alan=uygulama` ile ana uygulamanın tuş alanına
+(`GRID_AREA`) daraltılabilir (`dwellTrial.ts` `parseArea`/`gazeToTile`; alan
+dışı bakış hiçbir hücreye düşmez) ve `&izgara=6x2` denenebilir (θ ≈ 2,6° vs
+4×3'ün ≈ 1,9°). Karar henüz verilmedi: `?bakis&alan=uygulama` (4×3) kişi
+başı 10 denemede ≥ 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir (bkz.
+PR #28'deki tam gerekçe).
 Kalıcı yol (K1-b) `gaze_features` mesajı ve sunucudaki `GazeMapper`
 (`calibration_sample` / `calibration_fit` hazır) ile olacak; karar
 `docs/oneri-canli-bakis-mesaji.md` içinde bekliyor. `?bakis` sayfası
