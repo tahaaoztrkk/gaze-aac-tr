@@ -217,6 +217,13 @@ sayılar odur (onaylandı, Taha, 20 Kasım).
 - **Atlanan cümleler:** Atlanan cümleler ana tabloda ortalamaya girmez. Atlamalar daha çok yavaş koşulda (büyük olasılıkla A)
   olacağı için bu, o koşulun hızını olduğundan iyi gösterir. Bu yüzden `wpm` bir kez de atlanan her cümleye **180 sn** (atlama
   sınırı) verilmiş hâliyle hesaplanır; iki tablo birlikte verilir ve koşul başına atlama sayısı yazılır.
+- **Bakış boşluğu (K3, 7 Aralık):** Kamera modunda tarayıcı, kırpışta ya da baş kalibrasyon aralığının dışındayken bakış örneği
+  göndermez. Bu bekleme deneme süresine (dolayısıyla `wpm`'e) girer ama kayıtta etiketi yoktur. Kayıttaki ~30 Hz'lik `gaze`
+  olaylarında **200 ms'den uzun** aralıklar, `wpm`'in süre penceresi içinde (ilk seçimden cümlenin bitişine) toplanır ve koşul
+  başına deneme süresinin **yüzdesi** olarak katılımcı tablosuna yazılır (`bosluk_yuzde_A/B`). Bu değer bir üst sınırdır: boşluğun
+  sebebi (kırpış, baş, yüz bulunamadı, kare kaybı) ayrılamaz. `wpm` bu süreden **düzeltilmez**, çünkü kırpış ve baş hareketi
+  sistemin gerçek kullanımının parçasıdır; yalnızca raporlanır ve sınırlılıklarda yorumlanır. Denemede hiç bakış örneği yoksa
+  (fare modu, tıklama) değer boş kalır.
 - `study.py`'nin ürettiği p değerleri ve etki büyüklükleri rapora konmaz.
 
 ### 3.4 Güç
@@ -337,3 +344,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-11-25 | 2.4 | Kilit öncesi düzeltme: SUS-TR kaynağı yazıldı (10 Kasım'da doğrulanmıştı); WPM tanımının kaynağı (Wobbrock, 2007) eklendi ve künyesi doğrulandı (s. 47–74); k'nin deney ekranındaki ana uygulama tuşundan ölçüleceği ve ekran boyutuna göre θ notu eklendi; kalibrasyon maddesindeki eskimiş tarih yerine "ayrım yazılmadan K oturumu başlamaz" | Kilitli belgede eskimiş bilgi kalmaması | Evet (katılımcı verisi yok); kural değişmedi |
 | 2026-12-01 | 4 | B koşulunda derlem önerileri kapalı (`EXPANDER_PHRASEBOOK_SLOTS=0`); dilbilgisi süzgeci ve olasılık sıralaması açık, ayarlar oturumlar arasında sabit | #47–#48 aday listesinin ilk 2 yerini derlem cümlelerine ayırdı; deney cümleleri derlemde olmadığı için bu yerler deneyde hep yanlış olur | Evet (katılımcı verisi yok) |
 | 2026-12-05 | 5 | Ekran ve θ kararının nasıl verileceği yazıldı: 4 kişilik kalibrasyon provası ve önceden yazılmış karar kuralı (yönerge 8.1) | #51 ölçümünde 3 denemenin 2'si θ = 1,9°'yi aştı | Evet (katılımcı verisi yok; kalibrasyon ölçümü sonuç ölçütü değil) |
+| 2026-12-07 | 3.3 | Bakış boşluğu payı betimsel olarak eklendi (200 ms'den uzun `gaze` aralıkları, deneme süresinin yüzdesi); `wpm` düzeltilmez | K3 kararı (6 Aralık, PR #28): kırpış ve baş aralık dışı istemcide çözüldü, bekleme süresi deneme süresine giriyor ama kayıtta etiketsiz | Evet (katılımcı verisi yok) |
