@@ -309,7 +309,8 @@ uygulamada ızgara ekranın alt %62'sini kapladığı için (`layout.ts`, `GRID_
 1,9 cm örneği 15,6" ekrandaki ana uygulamayla uyumlu. Eşik ekip ölçümlerinin alt ucunda kaldığı için ön kayıt, ekran / ızgara
 alanı ya da kural ekiple konuşulmadan kilitlenmez.
 **Nasıl karar verilecek (5 Aralık):** Ekran ve eşik, ölçümden önce yazılmış bir kuralla seçilir: dört ekip üyesinin `P` kodlu
-kalibrasyon provası ve karar kuralı `docs/oturum-yonergesi.md` Bölüm 8.1'de. Yusuf'un 2 Aralık ölçümünde (dizüstü, θ = 1,9°)
+kalibrasyon provası ve karar kuralı `docs/oturum-yonergesi.md` Bölüm 8.1'de. 9 Aralık: aynı gün önce ızgara (PR #28'in
+4×3 / 6×2 kuralı), sonra seçilen ızgarayla θ sınanır; ızgara k'yı, k da θ'yı belirlediği için sıra budur. Yusuf'un 2 Aralık ölçümünde (dizüstü, θ = 1,9°)
 3 denemenin 2'si eşiği aştı; hatanın çoğu dikeydi (PR #51).
 `study.py` dışlamayı şu an uygulamıyor; analizden önce eklenecek ya da elle uygulanıp gerekçesiyle raporlanacak.
 
@@ -345,3 +346,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-01 | 4 | B koşulunda derlem önerileri kapalı (`EXPANDER_PHRASEBOOK_SLOTS=0`); dilbilgisi süzgeci ve olasılık sıralaması açık, ayarlar oturumlar arasında sabit | #47–#48 aday listesinin ilk 2 yerini derlem cümlelerine ayırdı; deney cümleleri derlemde olmadığı için bu yerler deneyde hep yanlış olur | Evet (katılımcı verisi yok) |
 | 2026-12-05 | 5 | Ekran ve θ kararının nasıl verileceği yazıldı: 4 kişilik kalibrasyon provası ve önceden yazılmış karar kuralı (yönerge 8.1) | #51 ölçümünde 3 denemenin 2'si θ = 1,9°'yi aştı | Evet (katılımcı verisi yok; kalibrasyon ölçümü sonuç ölçütü değil) |
 | 2026-12-07 | 3.3 | Bakış boşluğu payı betimsel olarak eklendi (200 ms'den uzun `gaze` aralıkları, deneme süresinin yüzdesi); `wpm` düzeltilmez | K3 kararı (6 Aralık, PR #28): kırpış ve baş aralık dışı istemcide çözüldü, bekleme süresi deneme süresine giriyor ama kayıtta etiketsiz | Evet (katılımcı verisi yok) |
+| 2026-12-09 | 5 | Ölçüm günü: önce ızgara (#28 kuralı), sonra θ (yönerge 8.1) aynı gün; kalibrasyon sonucu 11 Aralık'a kadar kayda yazılmazsa not formu tek kaynak, iki kişi ayrı girer | İki karar kuralı ayrı yazılmıştı ve biri diğerinin girdisi; K4a'nın sahibi yok | Evet (katılımcı verisi yok) |

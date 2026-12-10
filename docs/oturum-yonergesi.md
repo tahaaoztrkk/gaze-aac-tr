@@ -126,7 +126,8 @@ engellemez; karar deneyi yürütenindir ve aşağıdaki kurala göre verilir.
 » "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Başınızı çene desteğinde sabit tutun."
 
 - [ ] Her denemenin sonucu (ortalama, yatay, dikey hata, derece) not formuna yazıldı. Sonuç kayda da otomatik girer
-      (**[BEKLENİYOR — Yusuf]**, #51'e eklenecek); not formu yedektir, analizde ikisi karşılaştırılır.
+      (**[BEKLENİYOR — Yusuf]**, #51'e eklenecek); not formu yedektir, analizde ikisi karşılaştırılır. **11 Aralık'a kadar
+      kayda yazılmıyorsa not formu tek kaynaktır**: değerler, anketler gibi iki kişi tarafından ayrı ayrı girilip karşılaştırılır.
 - [ ] Hata eşiği aşarsa yeniden kalibrasyon; **en fazla 2 tekrar.** Üçüncü denemede de aşarsa:
       » "Sistem bugün sizin gözünüzü yeterince doğru izleyemedi; bu sizinle değil, sistemle ilgili. Katkınız için teşekkür ederiz."
       Katılımcı **her iki koşuldan** dışlanır, nedeni not formuna yazılır. Yerine kimse alınmaz;
@@ -245,8 +246,9 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 
 - **[EKİPLE — Taha]** Sağlayıcı `llamacpp` olarak kararlaştırıldı (20 Kasım). Hangi ince ayar sürümünün (GGUF) kullanılacağı ince ayar
   koşusundan sonra netleşecek; o sürüm bütün oturumlarda sabit kalır.
-- **[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı ve derece cinsinden hata #51'de geldi; sonucun kayda yazılması bekleniyor
-  (deneme başına bir satır özet yeterli). Bu olmadan K oturumu başlamaz.
+- **[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı ve derece cinsinden hata #51'de geldi; sonucun kayda yazılması (K4a) bekleniyor
+  (deneme başına bir satır özet yeterli). **Son tarih 11 Aralık:** gelmezse not formu tek kaynak olur (4.4) ve K oturumları onu
+  beklemez.
 - 25 Kasım fare provası: Bölüm 8'e göre **prova cümle setiyle** yapılır. 4.4 atlanır (`GAZE_SOURCE=mouse`), geri kalan adımlar ve
   süreler bu yönergeyle denenir; prova `P` koduyla
   yapılır. Okunacak metinler provada **yüksek sesle** okunur; takılınan ya da katılımcının soru sorduğu her yer not edilip
@@ -279,17 +281,31 @@ git restore data/study/sentences.json
 - [ ] Bölüm 3'teki "asıl cümle dosyası yerinde" kontrolü yapıldı (`git status` boş, özet `55630ed3d54f`).
 - [ ] Provada takılınan yerler, süreler ve 4.3'teki üç arayüz sorusunun cevabı not edildi; yönerge gerekiyorsa düzeltildi.
 
-### 8.1 Kalibrasyon ölçüm provası (7 Aralık; ölçümden önce, 5 Aralık'ta yazıldı)
+### 8.1 Ölçüm günü: önce ızgara, sonra θ (kurallar ölçümden önce yazıldı: 5 ve 9 Aralık)
 
-Amaç: Deney ekranını ve eşiği (θ) ön kayıt kilitlenmeden önce gerçek ölçümle seçmek. Bu provada **cümle yazılmaz**; yalnızca
-kalibrasyon yapılır, yani deney cümleleri ve sonuç ölçütleri (WPM, düzeltme, SUS) görülmez.
+Amaç: Deneyden önce ızgarayı (tuş boyutu, PR #28) ve ekranla dışlama eşiğini (θ) gerçek ölçümle seçmek. İki karar birbirine
+bağlı: ızgara k'yı, k da θ'yı belirler. Bu yüzden ikisi **aynı gün, bu sırayla** yapılır. Bu günde **cümle yazılmaz**, deney
+cümleleri ve sonuç ölçütleri (WPM, düzeltme, SUS) görülmez. Kişi başı yaklaşık 20 dakika, dört ekip üyesi `P01`–`P04`.
 
-- Dört ekip üyesi de `P01`–`P04` koduyla kalibre edilir. Düzen asıl oturumdaki gibi: çene desteği, 60 cm, harici kamera, `?deney`,
-  `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
-- Aday düzenler: (1) demo dizüstü, (2) bulunabilirse 24" civarı harici monitör. Her düzende tuşun kısa kenarı (k) cetvelle ölçülür
-  ve θ = atan((k/2)/60 cm) hesaplanır.
-- Her kişi her düzende asıl kuraldaki gibi **en fazla 3 deneme** yapar (ilk kalibrasyon + 2 tekrar). Her denemenin ortalama, yatay
-  ve dikey hatası tabloya yazılır.
+Düzen asıl oturumdaki gibi: çene desteği, 60 cm, harici kamera, `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
+
+**Adım 1 — Izgara (#28'deki kural, Berkay + Yusuf).** `?bakis&alan=uygulama` (4×3, ana uygulamanın tuş alanı) ile kişi başı
+10 deneme. Gerekirse `?bakis&izgara=6x2&alan=uygulama` ile 10 deneme daha.
+
+| Kod | 4×3 doğru / 10 | 6×2 doğru / 10 (gerekirse) |
+|---|---|---|
+| P01 | | |
+| P02 | | |
+| P03 | | |
+| P04 | | |
+
+Kural: 4×3'te **herkes** en az 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir ve `layout.ts`'i Yusuf çevirir. Seçilen ızgarada
+tuşun kısa kenarı (k) deney ekranında cetvelle ölçülür ve θ = atan((k/2)/60 cm) hesaplanır. (`?bakis` kalibrasyon hatasını
+ölçmez, `validate: false`; hata Adım 2'de ölçülür.)
+
+**Adım 2 — θ ve ekran (bu yönergenin 5 Aralık kuralı).** Adım 1'de seçilen ızgarayla `?deney` sayfasında kalibrasyon. Asıl
+kuraldaki gibi kişi başı **en fazla 3 deneme** (ilk + 2 tekrar). Aday düzenler: (1) demo dizüstü, (2) bulunabilirse 24" civarı
+harici monitör.
 
 | Kod | Düzen | k (cm) | θ (°) | Deneme 1: ort / yatay / dikey (°) | Deneme 2 | Deneme 3 | θ'nın altına indi mi? |
 |---|---|---|---|---|---|---|---|
@@ -298,15 +314,15 @@ kalibrasyon yapılır, yani deney cümleleri ve sonuç ölçütleri (WPM, düzel
 | P03 | | | | | | | |
 | P04 | | | | | | | |
 
-**Karar kuralı (ölçümden önce yazıldı):**
+Kural:
 
 1. Dizüstünde 4 kişiden **en az 3'ü** 3 deneme içinde θ'nın altına iniyorsa: deney dizüstünde yapılır, kural değişmez.
 2. Değilse ve monitörde en az 3 kişi iniyorsa: deney monitörde yapılır, kural değişmez.
-3. İkisi de tutmazsa kural kilitten önce değişir. Yeni kural ekiple konuşulur, değişiklik günlüğüne bu tablonun sonuçlarıyla birlikte
-   yazılır ve raporun sapmalar ile sınırlılıklar kısmında açıkça söylenir: eşik, ekibin kalibrasyon hataları görüldükten sonra
-   seçilmiştir.
+3. İkisi de tutmazsa kural kilitten önce değişir. Yeni kural ekiple konuşulur, değişiklik günlüğüne bu tabloların sonuçlarıyla
+   birlikte yazılır ve raporun sapmalar ile sınırlılıklar kısmında açıkça söylenir: eşik, ekibin kalibrasyon hataları görüldükten
+   sonra seçilmiştir.
 
 Neden "en az 3": 4 kişiden 2'si dışlanırsa A→B ve B→A sıralarından birer kişi kalabilir; bu durumda karşılaştırma anlamını yitirir.
-Kalibrasyon hatası bir sonuç ölçütü değildir. Bu yüzden ekranı ve eşiği bu ölçüme göre seçmek koşulları karşılaştırmayı doğrudan
-etkilemez, ama kimin katılabileceğini belirler. Bu nedenle tablo, kararla birlikte rapora girer.
+Izgara doğruluğu ve kalibrasyon hatası sonuç ölçütü değildir. Bu yüzden ızgarayı, ekranı ve eşiği bunlara göre seçmek koşulların
+karşılaştırmasını doğrudan etkilemez, ama kimin katılabileceğini belirler. İki tablo, kararlarla birlikte rapora girer.
 
