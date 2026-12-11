@@ -2905,3 +2905,303 @@
 {"text": "Kusura bakma, seni bekletmek istemedim.", "category": "sosyal"}
 {"text": "Gecikme için özür dilerim, cihaz yavaştı.", "category": "sosyal", "context": "Cevap vermen biraz uzun sürdü."}
 {"text": "Lafın arasında söylemeyi unuttum.", "category": "sosyal", "context": "Başka bir şey var mı?", "split": "test"}
+{"text": "Çay istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Kahve istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Süt istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çorba istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Meyve istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Elma istiyorum.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Portakal istiyorum.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Ekmek istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Peynir istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Salata istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Tatlı istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Bisküvi istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Dondurma istiyorum.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Komposto istiyorum.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Soğuk su istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Sıcak çay istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çay istemiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Kahve istemiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Süt istemiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çorba istemiyorum.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Su istemiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Şimdi yemek istemiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Yemek istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Kahvaltı istiyorum.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Biraz daha ver.", "category": "temel_ihtiyac", "group": "sik_biraz_daha", "split": "train"}
+{"text": "Biraz daha su.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Bir yudum daha.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Bir lokma daha.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Yeter, doydum.", "category": "temel_ihtiyac", "group": "sik_yeter", "split": "train"}
+{"text": "Çok sıcak.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çok soğuk.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çok tuzlu.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çok tatlı olmuş.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çok acı.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Tadı güzel.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Tadı yok.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Lezzetli olmuş.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Pipet lazım.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Peçete lazım.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Su verir misin?", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çay verir misin?", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Çaya şeker koy.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Şekerli olsun.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Sade olsun.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Az olsun.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Ilık olsun.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Tuvalete gitmek istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Lazımlık lazım.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Bezimi değiştir.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Yüzümü yıka.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Ağzımı sil.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Burnumu sil.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Gözlüğümü ver.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Gözlüğümü sil.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Telefonumu ver.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Kumandayı ver.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Işığı kapat.", "category": "temel_ihtiyac", "group": "sik_perde", "split": "train"}
+{"text": "Işığı kıs.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Televizyonu aç.", "category": "temel_ihtiyac", "group": "sik_tv_ac", "split": "train"}
+{"text": "Sesi kıs.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Radyoyu aç.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Müzik aç.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Pencereyi aç.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Pencereyi kapat.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Perdeyi aç.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Perdeyi kapat.", "category": "temel_ihtiyac", "group": "sik_perde", "split": "train"}
+{"text": "Kapıyı aç.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Vantilatörü aç.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Telefonu şarja tak.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Telefonu getir.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Gazete getir.", "category": "temel_ihtiyac", "split": "test"}
+{"text": "Battaniye getir.", "category": "temel_ihtiyac", "group": "sik_ort", "split": "train"}
+{"text": "Hırkamı getir.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Terliğimi ver.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Biraz uyuyacağım.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Uyumak istemiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Dinlenmek istiyorum.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Bahçeye çıkalım.", "category": "temel_ihtiyac", "split": "val"}
+{"text": "Yürüyüşe çıkalım.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Televizyon izlemek istiyorum.", "category": "temel_ihtiyac", "group": "sik_tv_ac", "split": "train"}
+{"text": "Haberleri açar mısın?", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Dizi izleyelim.", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Maç var mı?", "category": "temel_ihtiyac", "split": "train"}
+{"text": "Ağrım var.", "category": "agri_saglik", "group": "sik_agriyor", "split": "train"}
+{"text": "Ağrım yok.", "category": "agri_saglik", "split": "train"}
+{"text": "Ağrıyor.", "category": "agri_saglik", "group": "sik_agriyor", "split": "train"}
+{"text": "Çok ağrıyor.", "category": "agri_saglik", "group": "sik_agriyor", "split": "train"}
+{"text": "Biraz ağrıyor.", "category": "agri_saglik", "group": "sik_agriyor", "split": "train"}
+{"text": "Burası ağrıyor.", "category": "agri_saglik", "group": "sik_burasi", "split": "train"}
+{"text": "Burası acıyor.", "category": "agri_saglik", "group": "sik_burasi", "split": "train"}
+{"text": "Burası kaşınıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Kaşı beni.", "category": "agri_saglik", "split": "train"}
+{"text": "Ateşim çıktı.", "category": "agri_saglik", "split": "val"}
+{"text": "Ateşimi ölç.", "category": "agri_saglik", "split": "val"}
+{"text": "Tansiyonumu ölç.", "category": "agri_saglik", "split": "train"}
+{"text": "Şekerimi ölç.", "category": "agri_saglik", "split": "train"}
+{"text": "İlacımı ver.", "category": "agri_saglik", "group": "sik_ilac_ver", "split": "train"}
+{"text": "İlacım bitti.", "category": "agri_saglik", "split": "train"}
+{"text": "İlacımı içtim.", "category": "agri_saglik", "split": "train"}
+{"text": "İlacımı içmedim.", "category": "agri_saglik", "split": "val"}
+{"text": "Hap yutamıyorum.", "category": "agri_saglik", "split": "train"}
+{"text": "Doktor gelsin.", "category": "agri_saglik", "group": "sik_doktor", "split": "train"}
+{"text": "Doktoru çağır.", "category": "agri_saglik", "group": "sik_doktor", "split": "train"}
+{"text": "Acil durum.", "category": "agri_saglik", "split": "test"}
+{"text": "Kötü hissediyorum.", "category": "agri_saglik", "group": "sik_kotuyum", "split": "test"}
+{"text": "Kötüyüm.", "category": "agri_saglik", "group": "sik_kotuyum", "split": "test"}
+{"text": "İyiyim.", "category": "agri_saglik", "group": "sik_iyiyim", "split": "train"}
+{"text": "Daha iyiyim.", "category": "agri_saglik", "group": "sik_daha_iyi", "split": "train"}
+{"text": "Biraz iyiyim.", "category": "agri_saglik", "group": "sik_daha_iyi", "split": "train"}
+{"text": "Hiç iyi değilim.", "category": "agri_saglik", "group": "sik_kotuyum", "split": "test"}
+{"text": "Nefes alamıyorum.", "category": "agri_saglik", "group": "sik_nefes", "split": "val"}
+{"text": "Oksijen lazım.", "category": "agri_saglik", "group": "sik_nefes", "split": "val"}
+{"text": "Maskemi düzelt.", "category": "agri_saglik", "split": "train"}
+{"text": "Öksürüyorum.", "category": "agri_saglik", "split": "train"}
+{"text": "Boğuluyorum.", "category": "agri_saglik", "group": "sik_nefes", "split": "val"}
+{"text": "Göğsüm ağrıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Kalbim çarpıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Başım ağırlaştı.", "category": "agri_saglik", "split": "train"}
+{"text": "Gözüm ağrıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Gözüm kaşınıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Kulağım çınlıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Midem kötü.", "category": "agri_saglik", "split": "train"}
+{"text": "İshalim var.", "category": "agri_saglik", "split": "train"}
+{"text": "Üşüyorum.", "category": "agri_saglik", "split": "train"}
+{"text": "Terliyorum.", "category": "agri_saglik", "split": "train"}
+{"text": "Titriyorum.", "category": "agri_saglik", "split": "train"}
+{"text": "Uyuşma var.", "category": "agri_saglik", "split": "val"}
+{"text": "Kramp girdi.", "category": "agri_saglik", "split": "val"}
+{"text": "Bacağıma kramp girdi.", "category": "agri_saglik", "split": "val"}
+{"text": "Yaram kaşınıyor.", "category": "agri_saglik", "split": "train"}
+{"text": "Pansuman lazım.", "category": "agri_saglik", "split": "train"}
+{"text": "Sonda rahatsız ediyor.", "category": "agri_saglik", "split": "test"}
+{"text": "Serum bitmek üzere.", "category": "agri_saglik", "split": "train"}
+{"text": "Kan aldırmam lazım.", "category": "agri_saglik", "split": "val"}
+{"text": "Beni çevir.", "category": "pozisyon_bakim", "group": "sik_cevir", "split": "test"}
+{"text": "Beni kaldır.", "category": "pozisyon_bakim", "group": "sik_oturt", "split": "train"}
+{"text": "Beni oturt.", "category": "pozisyon_bakim", "group": "sik_oturt", "split": "train"}
+{"text": "Beni yatır.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Beni yukarı çek.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Sola çevir.", "category": "pozisyon_bakim", "group": "sik_cevir", "split": "test"}
+{"text": "Sırtüstü yatır.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Biraz yukarı.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Biraz sola.", "category": "pozisyon_bakim", "split": "test"}
+{"text": "Başımı kaldır.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Başımı indir.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Yastık koy.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Bir yastık daha.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Yastığı al.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Yatağı kaldır.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Ayaklarımı kaldır.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Ayaklarımı ört.", "category": "pozisyon_bakim", "split": "val"}
+{"text": "Üstümü ört.", "category": "pozisyon_bakim", "group": "sik_ort", "split": "train"}
+{"text": "Üstümü aç.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Battaniyeyi al.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Çarşaf buruştu.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Bacağımı düzelt.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Elimi tut.", "category": "pozisyon_bakim", "split": "test"}
+{"text": "Sandalyeye oturmak istiyorum.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Tekerlekli sandalye lazım.", "category": "pozisyon_bakim", "split": "val"}
+{"text": "Koltuğa geçeyim.", "category": "pozisyon_bakim", "split": "val"}
+{"text": "Böyle iyi.", "category": "pozisyon_bakim", "group": "sik_rahatim", "split": "train"}
+{"text": "Böyle rahatım.", "category": "pozisyon_bakim", "group": "sik_rahatim", "split": "train"}
+{"text": "Rahat değilim.", "category": "pozisyon_bakim", "group": "sik_rahatsiz", "split": "train"}
+{"text": "Rahatsızım.", "category": "pozisyon_bakim", "group": "sik_rahatsiz", "split": "train"}
+{"text": "Çok yattım.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Dik oturmak istiyorum.", "category": "pozisyon_bakim", "group": "sik_oturt", "split": "train"}
+{"text": "Biraz kalkmak istiyorum.", "category": "pozisyon_bakim", "split": "test"}
+{"text": "Kıyafetimi değiştir.", "category": "pozisyon_bakim", "split": "val"}
+{"text": "Pijamamı giydir.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Hırkamı giydir.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Çorabımı çıkar.", "category": "pozisyon_bakim", "split": "test"}
+{"text": "Saçımı topla.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "Tırnaklarımı kes.", "category": "pozisyon_bakim", "split": "test"}
+{"text": "Krem sür.", "category": "pozisyon_bakim", "split": "train"}
+{"text": "İyi hissediyorum.", "category": "duygu", "group": "sik_iyiyim", "split": "train"}
+{"text": "Mutsuzum.", "category": "duygu", "group": "sik_mutsuz", "split": "train"}
+{"text": "Sıkıldım.", "category": "duygu", "split": "train"}
+{"text": "Yoruldum.", "category": "duygu", "group": "sik_yoruldum", "split": "train"}
+{"text": "Biraz yoruldum.", "category": "duygu", "group": "sik_yoruldum", "split": "train"}
+{"text": "Çok sıkıldım.", "category": "duygu", "split": "train"}
+{"text": "Yalnızım.", "category": "duygu", "split": "train"}
+{"text": "Yalnız kalmak istiyorum.", "category": "duygu", "split": "train"}
+{"text": "Yanımda kal.", "category": "duygu", "group": "sik_gitme", "split": "train"}
+{"text": "Gitme.", "category": "duygu", "group": "sik_gitme", "split": "train"}
+{"text": "Gitme lütfen.", "category": "duygu", "group": "sik_gitme", "split": "train"}
+{"text": "Endişelenme.", "category": "duygu", "group": "sik_merak_etme", "split": "val"}
+{"text": "Merak etme.", "category": "duygu", "group": "sik_merak_etme", "split": "val"}
+{"text": "Üzülme.", "category": "duygu", "split": "test"}
+{"text": "Ağlama.", "category": "duygu", "split": "train"}
+{"text": "Sinirliyim.", "category": "duygu", "split": "train"}
+{"text": "Moralim iyi.", "category": "duygu", "group": "sik_moral", "split": "train"}
+{"text": "Keyfim yerinde.", "category": "duygu", "group": "sik_moral", "split": "train"}
+{"text": "Keyifsizim.", "category": "duygu", "group": "sik_mutsuz", "split": "train"}
+{"text": "Neşeliyim.", "category": "duygu", "split": "train"}
+{"text": "Gurur duydum.", "category": "duygu", "split": "train"}
+{"text": "Sana güveniyorum.", "category": "duygu", "split": "train"}
+{"text": "Seni merak ettim.", "category": "duygu", "split": "train"}
+{"text": "Özledim.", "category": "duygu", "split": "train"}
+{"text": "Çok özledim.", "category": "duygu", "split": "train"}
+{"text": "Canım sıkıldı.", "category": "duygu", "split": "train"}
+{"text": "Bunaldım.", "category": "duygu", "split": "train"}
+{"text": "Rahatım.", "category": "duygu", "group": "sik_rahatim", "split": "train"}
+{"text": "Huzurluyum.", "category": "duygu", "split": "train"}
+{"text": "Sakinim.", "category": "duygu", "split": "train"}
+{"text": "Heyecanlandım.", "category": "duygu", "split": "train"}
+{"text": "Şaşırmadım.", "category": "duygu", "split": "train"}
+{"text": "Hayal kırıklığına uğradım.", "category": "duygu", "split": "train"}
+{"text": "Gülmek istiyorum.", "category": "duygu", "split": "train"}
+{"text": "Güldürme beni.", "category": "duygu", "split": "train"}
+{"text": "Ne var?", "category": "soru", "split": "val"}
+{"text": "Ne yapıyorsun?", "category": "soru", "split": "train"}
+{"text": "Ne yaptın?", "category": "soru", "split": "train"}
+{"text": "Ne yedin?", "category": "soru", "split": "train"}
+{"text": "Ne yiyoruz?", "category": "soru", "group": "sik_ne_yiyoruz", "split": "val"}
+{"text": "Ne zaman gideceğiz?", "category": "soru", "split": "train"}
+{"text": "Kim geldi?", "category": "soru", "split": "train"}
+{"text": "Kim var?", "category": "soru", "split": "train"}
+{"text": "Nereye gittin?", "category": "soru", "split": "test"}
+{"text": "Nereden geldin?", "category": "soru", "split": "train"}
+{"text": "Neden gelmedin?", "category": "soru", "split": "test"}
+{"text": "Nasıl geçti?", "category": "soru", "split": "train"}
+{"text": "Nasıl oldu?", "category": "soru", "split": "train"}
+{"text": "Hava soğuk mu?", "category": "soru", "split": "train"}
+{"text": "Hava güzel mi?", "category": "soru", "split": "train"}
+{"text": "Yemek hazır mı?", "category": "soru", "split": "test"}
+{"text": "Yemek ne?", "category": "soru", "group": "sik_ne_yiyoruz", "split": "val"}
+{"text": "Doktor geldi mi?", "category": "soru", "split": "train"}
+{"text": "İlaç saati geldi mi?", "category": "soru", "group": "sik_ilac_ver", "split": "train"}
+{"text": "Annem geldi mi?", "category": "soru", "split": "train"}
+{"text": "Telefon çaldı mı?", "category": "soru", "split": "train"}
+{"text": "Beni anlıyor musun?", "category": "soru", "split": "test"}
+{"text": "Aç mısın?", "category": "soru", "split": "train"}
+{"text": "İyi misin?", "category": "soru", "split": "test"}
+{"text": "Kaçta geleceksin?", "category": "soru", "split": "train"}
+{"text": "Kaçta yatacağız?", "category": "soru", "split": "train"}
+{"text": "Daha var mı?", "category": "soru", "split": "val"}
+{"text": "Bitti mi artık?", "category": "soru", "split": "train"}
+{"text": "Ne dersin?", "category": "soru", "split": "train"}
+{"text": "Sence?", "category": "soru", "split": "train"}
+{"text": "Gerçekten?", "category": "soru", "split": "train"}
+{"text": "Yardım eder misin?", "category": "soru", "split": "train"}
+{"text": "Bakar mısın?", "category": "soru", "split": "train"}
+{"text": "Gelir misin?", "category": "soru", "split": "train"}
+{"text": "Okur musun?", "category": "soru", "split": "train"}
+{"text": "Tekrar eder misin?", "category": "soru", "group": "sik_tekrar", "split": "train"}
+{"text": "Yavaş söyler misin?", "category": "soru", "split": "train"}
+{"text": "Yüksek sesle söyler misin?", "category": "soru", "split": "train"}
+{"text": "Teşekkürler.", "category": "sosyal", "split": "train"}
+{"text": "Çok teşekkürler.", "category": "sosyal", "split": "train"}
+{"text": "Sağ ol.", "category": "sosyal", "split": "train"}
+{"text": "Sağ olun.", "category": "sosyal", "split": "train"}
+{"text": "Sen de sağ ol.", "category": "sosyal", "split": "train"}
+{"text": "Evet, istiyorum.", "category": "sosyal", "split": "train"}
+{"text": "Hayır, istemem.", "category": "sosyal", "split": "train"}
+{"text": "Hayır, yeter.", "category": "sosyal", "group": "sik_yeter", "split": "train"}
+{"text": "Evet, biraz.", "category": "sosyal", "split": "train"}
+{"text": "Biraz.", "category": "sosyal", "split": "train"}
+{"text": "Az.", "category": "sosyal", "split": "train"}
+{"text": "Çok.", "category": "sosyal", "split": "train"}
+{"text": "Yeter.", "category": "sosyal", "group": "sik_yeter", "split": "train"}
+{"text": "Daha.", "category": "sosyal", "group": "sik_biraz_daha", "split": "train"}
+{"text": "Bitti.", "category": "sosyal", "split": "train"}
+{"text": "Tamam, olur.", "category": "sosyal", "group": "sik_tamam_olur", "split": "train"}
+{"text": "Olur, tamam.", "category": "sosyal", "group": "sik_tamam_olur", "split": "train"}
+{"text": "Belki sonra.", "category": "sosyal", "group": "sik_sonra", "split": "train"}
+{"text": "Şimdi.", "category": "sosyal", "split": "train"}
+{"text": "Hemen.", "category": "sosyal", "split": "train"}
+{"text": "Şimdi değil.", "category": "sosyal", "group": "sik_sonra", "split": "train"}
+{"text": "Bekle.", "category": "sosyal", "group": "sik_dur", "split": "train"}
+{"text": "Dur.", "category": "sosyal", "group": "sik_dur", "split": "train"}
+{"text": "Dur lütfen.", "category": "sosyal", "group": "sik_dur", "split": "train"}
+{"text": "Devam.", "category": "sosyal", "split": "train"}
+{"text": "Tekrar.", "category": "sosyal", "group": "sik_tekrar", "split": "train"}
+{"text": "Bir daha.", "category": "sosyal", "group": "sik_tekrar", "split": "train"}
+{"text": "Yanlış.", "category": "sosyal", "split": "test"}
+{"text": "Doğru.", "category": "sosyal", "split": "train"}
+{"text": "Aynen.", "category": "sosyal", "split": "train"}
+{"text": "Hiç yok.", "category": "sosyal", "group": "sik_yok", "split": "train"}
+{"text": "Var.", "category": "sosyal", "split": "test"}
+{"text": "Yok.", "category": "sosyal", "group": "sik_yok", "split": "train"}
+{"text": "Hatırladım.", "category": "sosyal", "split": "train"}
+{"text": "Bilemedim.", "category": "sosyal", "split": "train"}
+{"text": "Söyleyeceklerim var.", "category": "sosyal", "split": "train"}
+{"text": "Yanıma gel.", "category": "sosyal", "group": "sik_yanima_gel", "split": "train"}
+{"text": "Buraya gel.", "category": "sosyal", "group": "sik_yanima_gel", "split": "train"}
+{"text": "Yakına gel.", "category": "sosyal", "group": "sik_yanima_gel", "split": "train"}
+{"text": "Gidebilirsin.", "category": "sosyal", "split": "test"}
+{"text": "Sonra gel.", "category": "sosyal", "split": "test"}
+{"text": "Yine bekliyorum.", "category": "sosyal", "split": "train"}
+{"text": "İyi uykular.", "category": "sosyal", "split": "test"}
+{"text": "Çok yaşa.", "category": "sosyal", "split": "train"}
+{"text": "Sen de gör.", "category": "sosyal", "split": "train"}
+{"text": "Selam söyle.", "category": "sosyal", "group": "sik_selam", "split": "train"}
+{"text": "Herkese selam.", "category": "sosyal", "group": "sik_selam", "split": "train"}
+{"text": "Afiyet olsun, yiyin.", "category": "sosyal", "split": "train"}
+{"text": "Ben de seni.", "category": "sosyal", "group": "sik_seni_seviyorum", "split": "train"}
+{"text": "Ben de.", "category": "sosyal", "split": "val"}
+{"text": "Ben iyiyim.", "category": "sosyal", "group": "sik_iyiyim", "split": "train"}
+{"text": "Sen nasılsın?", "category": "sosyal", "split": "train"}
+{"text": "Sizi seviyorum.", "category": "sosyal", "group": "sik_seni_seviyorum", "split": "train"}
