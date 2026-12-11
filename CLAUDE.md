@@ -64,7 +64,7 @@ frontend/src/
                      browserGaze.ts + useWebcamGaze.ts (TEK bakış motoru: ?bakis, ana sayfa, ?deney)
   types/             messages.generated.ts (ÜRETİLİR, elle düzenlenmez), messages.ts
 
-data/corpus/aac_sentences.jsonl   Elle derlenen ~2.900 cümle, 6 kategori (repoda)
+data/corpus/aac_sentences.jsonl   Elle derlenen ~3.200 cümle, 6 kategori (repoda)
 data/study/                       Kullanıcı testi cümleleri (sentences.json) ve anket şablonları
 data/processed/, data/sessions/, models/, results/*   Repoya girmez (.gitignore)
 docs/                             architecture, setup, ws-protocol (+ ws-schema.json), hipotezler, yönergeler
