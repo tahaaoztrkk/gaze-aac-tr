@@ -13,6 +13,15 @@
  * D tuşu 10 denemelik dwell oturumu başlatır (dwellTrial.ts): işaretli hücreye
  * 700 ms bakılınca seçim olur, sonunda doğru sayısı gösterilir ve indirilebilir.
  *
+ * 8 Aralık: kalibrasyon sonunda doğrulama da açık (`validate: true`) — ana
+ * uygulamadaki aynı 6 noktalı, derece cinsinden ölçüm (`CheckResult`), D
+ * denemesindeki isabet/ıska yüzdesinin yanına nesnel bir sayı koyar. Sunucu
+ * olmadığı için ekran genişliği her zaman kullanıcıdan sorulur (ScreenSizeDialog);
+ * mesafe sabit 45 cm (backend SCREEN_DISTANCE_CM varsayılanıyla aynı, 18 Aralık
+ * kararıyla 60 cm'den düşürüldü — bkz. docs/hipotezler.md değişiklik günlüğü,
+ * deney bilgisayarında yönergeyle sabitlenir). Tuş boyutu, ızgaranın kendi hücresi
+ * (`AREA`/`COLUMNS`/`ROWS`'tan).
+ *
  * MOTOR ORTAK: kalibrasyon akışı, model, kırpış/baş denetimi, köşe düzeltmesi
  * ve Boşluk ile ortalama `useWebcamGaze.ts` + `browserGaze.ts`'tedir; ana sayfa
  * ve `?deney` de aynı motoru kullanır. Kalibrasyonla ilgili bir düzeltme orada
@@ -21,9 +30,10 @@
  * durur: ızgara, imleç, D denemesi.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { CalibrationScreen, GazeHoldBanner } from '@/components/CalibrationScreen';
+import { ScreenSizeDialog } from '@/components/ScreenSizeDialog';
 
 import {
   DWELL_S,
@@ -37,13 +47,18 @@ import {
   type TrialResult,
 } from './dwellTrial';
 import { OneEuro } from './gazeLinear';
-import { useWebcamGaze, type RawGazeSample } from './useWebcamGaze';
+import { loadInches, saveInches, widthCmFromInches } from './screenSize';
+import { useWebcamGaze, type RawGazeSample, type ScreenSize } from './useWebcamGaze';
 
 // `?bakis&izgara=3x2` gibi; tuş boyutu kararı için (docs/oneri-canli-bakis-mesaji.md).
 const [COLUMNS, ROWS] = parseGrid(window.location.search);
 // `?bakis&alan=uygulama`: test ızgarası ana uygulamanın tuş alanına daralır (PR #28).
 const AREA = parseArea(window.location.search);
 const AREA_LABEL = AREA === FULL_SCREEN_AREA ? 'tam ekran' : 'uygulama alanı';
+// `?bakis` sunucusuz: backend/.env SCREEN_DISTANCE_CM'in varsayılanıyla aynı sabit
+// (18 Aralık kararıyla 45 cm, bkz. docs/hipotezler.md değişiklik günlüğü).
+const DISTANCE_CM = 45;
+const KEY_SIZE = { width: AREA.width / COLUMNS, height: AREA.height / ROWS };
 
 interface TrialSummary {
   results: TrialResult[];
@@ -89,6 +104,25 @@ function download(name: string, data: unknown): void {
 
 export function GazeLive() {
   const [trialSummary, setTrialSummary] = useState<TrialSummary | null>(null);
+
+  // Ekran genişliği: sunucu yok, her zaman kullanıcıdan sorulur (screenSize.ts,
+  // ana uygulamadaki .env-yoksa yoluyla aynı). Doğrulamadaki θ bundan hesaplanır.
+  const [screenInches, setScreenInches] = useState<number | null>(() => loadInches());
+  const [editingScreen, setEditingScreen] = useState(false);
+  const screen = useMemo((): ScreenSize | null => {
+    if (screenInches === null) return null;
+    return {
+      widthCm: widthCmFromInches(screenInches, window.screen.width, window.screen.height),
+      widthSource: 'user',
+      inches: screenInches,
+      distanceCm: DISTANCE_CM,
+    };
+  }, [screenInches]);
+  const confirmScreen = useCallback((inches: number) => {
+    saveInches(inches);
+    setScreenInches(inches);
+    setEditingScreen(false);
+  }, []);
 
   // Sunucu olmadığı için One Euro burada (ana uygulamada sunucuda yapılır).
   const filterRef = useRef({ x: new OneEuro(), y: new OneEuro() });
@@ -204,8 +238,17 @@ export function GazeLive() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const gaze = useWebcamGaze({ enabled: true, sending: true, onSample, validate: false });
-  const { phase, status, stats, videoRef, view, hold, message } = gaze;
+  const gaze = useWebcamGaze({
+    enabled: true,
+    sending: true,
+    onSample,
+    validate: true,
+    screen,
+    keySize: KEY_SIZE,
+  });
+  const { phase, status, stats, videoRef, view, hold, message, distanceCm } = gaze;
+  // Kalibrasyondan önce ekran boyutu sorulur (henüz seçilmediyse ya da "Değiştir"e basıldıysa).
+  const askScreen = phase === 'needs_calibration' && (screenInches === null || editingScreen);
 
   // Canlıya her dönüşte (kalibrasyon ya da Boşluk sonrası) süzgeç ve vurgu
   // sıfırlanır; hücreler kalibrasyon sırasında DOM'dan kalkar.
@@ -286,14 +329,32 @@ export function GazeLive() {
         }
       />
 
+      {distanceCm !== null && (
+        <p
+          style={{
+            position: 'fixed',
+            top: 8,
+            right: 12,
+            margin: 0,
+            fontSize: 14,
+            color: 'var(--text-dim)',
+            zIndex: 30,
+          }}
+          title="Kaba tahmin (±%15-20): tipik webcam görüş açısı + ortalama yüz genişliği varsayımı. Mutlak doğru değil, ama denemeler arasında mesafeyi sabit tutmak için kullanılabilir."
+        >
+          Tahmini mesafe: ~{Math.round(distanceCm)} cm
+        </p>
+      )}
+
       {setup && (
         <>
           <h1>Nereye bakıyorum?</h1>
           <p>
-            Yaklaşık 75 saniye sürer. Önce başın sabitken dokuz noktaya, sonra ekrandaki yazının
-            istediği gibi başını hafifçe çevirip beşer noktaya bakacaksın. Sonra imleç baktığın
-            yeri gösterecek. Düzen: {COLUMNS}×{ROWS} · Alan: {AREA_LABEL} (değiştirmek için
-            adrese <code>&amp;izgara=3x2</code> ve/ya <code>&amp;alan=uygulama</code> ekle).
+            Yaklaşık 90 saniye sürer. Önce başın sabitken dokuz noktaya, sonra ekrandaki yazının
+            istediği gibi başını hafifçe çevirip beşer noktaya bakacaksın. Sonra modele girmeyen
+            altı noktada hata ölçülür (derece olarak). Sonra imleç baktığın yeri gösterecek.
+            Düzen: {COLUMNS}×{ROWS} · Alan: {AREA_LABEL} (değiştirmek için adrese{' '}
+            <code>&amp;izgara=3x2</code> ve/ya <code>&amp;alan=uygulama</code> ekle).
           </p>
           <p>
             Durum:{' '}
@@ -310,8 +371,21 @@ export function GazeLive() {
         </>
       )}
 
-      {/* Kalibrasyon ve Boşluk ile ortalama: ana uygulamayla aynı ekran. */}
-      {!setup && phase !== 'live' && <CalibrationScreen gaze={gaze} />}
+      {/* Kalibrasyon, doğrulama ve Boşluk ile ortalama: ana uygulamayla aynı ekran. */}
+      {!setup && phase !== 'live' && (
+        <CalibrationScreen
+          gaze={gaze}
+          screen={screen}
+          onChangeScreen={() => setEditingScreen(true)}
+        />
+      )}
+      {askScreen && (
+        <ScreenSizeDialog
+          initial={screenInches}
+          onConfirm={confirmScreen}
+          onCancel={screenInches !== null ? () => setEditingScreen(false) : undefined}
+        />
+      )}
 
       {phase === 'live' && (
         <div style={{ position: 'fixed', inset: 0, background: 'var(--bg)', overflow: 'hidden' }}>

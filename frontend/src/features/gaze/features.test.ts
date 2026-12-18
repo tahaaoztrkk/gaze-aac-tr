@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 
 import fixture from './__fixtures__/features.json';
-import { FEATURE_DIM, FEATURE_NAMES, extractFeatures, type Point } from './features';
+import { FEATURE_DIM, FEATURE_NAMES, extractFeatures, irisStableY, type Point } from './features';
 import { irisFeatures } from './gazeLinear';
 
 const TOLERANCE = 1e-12;
@@ -61,15 +61,30 @@ describe('extractFeatures', () => {
 });
 
 describe('irisFeatures (?bakis)', () => {
-  it('12 özniteliğin ilk 8\'ini aynen verip göz başına x*y çarpım terimi ekliyor', () => {
+  it("12 özniteliğin ilk 8'ini verir ama ly/ry'yi irisStableY ile değiştirip göz başına x*y çarpım terimi ekliyor", () => {
     for (const c of cases) {
       const points = landmarks(c.points) as Parameters<typeof irisFeatures>[0];
       const full = extractFeatures(points);
       const iris = irisFeatures(points);
       const base = full.values.slice(0, 8);
-      const [lx, ly, rx, ry] = base;
-      expect(iris.values).toEqual([...base, (lx ?? 0) * (ly ?? 0), (rx ?? 0) * (ry ?? 0)]);
+      const [lx, , rx] = base;
+      const [leftY, rightY] = irisStableY(points);
+      const adjusted = [...base];
+      adjusted[1] = leftY;
+      adjusted[3] = rightY;
+      expect(iris.values).toEqual([...adjusted, (lx ?? 0) * leftY, (rx ?? 0) * rightY]);
       expect(iris.confidence).toBe(full.confidence);
+    }
+  });
+
+  it('irisStableY -1..1 aralığında kalıyor', () => {
+    for (const c of cases) {
+      const points = landmarks(c.points) as Parameters<typeof irisFeatures>[0];
+      const [left, right] = irisStableY(points);
+      expect(left).toBeGreaterThanOrEqual(-1);
+      expect(left).toBeLessThanOrEqual(1);
+      expect(right).toBeGreaterThanOrEqual(-1);
+      expect(right).toBeLessThanOrEqual(1);
     }
   });
 });
