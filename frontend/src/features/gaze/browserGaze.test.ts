@@ -8,6 +8,7 @@ import {
   RECENTER_POINTS,
   VALIDATION_POINTS,
   fitAxis,
+  resolveRequireSign,
   sameWindow,
   thresholdDeg,
   validationError,
@@ -63,13 +64,36 @@ function fitted(seed = 1): BrowserGazeModel {
 
 describe('fitAxis', () => {
   it('iki noktadan kazanç ve kaymayı çözüyor', () => {
-    const { gain, offset } = fitAxis(0.2, 0.1, 0.6, 0.9);
+    const { gain, offset } = fitAxis([
+      { raw: 0.2, trueVal: 0.1 },
+      { raw: 0.6, trueVal: 0.9 },
+    ]);
     expect(gain).toBeCloseTo(2);
     expect(offset).toBeCloseTo(-0.3);
   });
 
-  it('noktalar çakışırsa kazancı 1 sayıyor', () => {
-    expect(fitAxis(0.5, 0.4, 0.5, 0.9)).toEqual({ gain: 1, offset: expect.closeTo(-0.1) });
+  it('raw hiç değişmiyorsa kazancı 1 sayar, kayma noktaların ortalamasından gelir', () => {
+    expect(
+      fitAxis([
+        { raw: 0.5, trueVal: 0.4 },
+        { raw: 0.5, trueVal: 0.9 },
+      ]),
+    ).toEqual({ gain: 1, offset: expect.closeTo(0.15) });
+  });
+
+  it('simetrik 3 noktada kazanç yalnızca uçlara bağlı kalır, kayma üçünü de kullanır', () => {
+    // Uçlar (0,1 / 0,9) birebir, orta nokta (0,5) hafif sapmış (0,52).
+    // Kazanç yalnızca uçlardan (regresyon matematiğinin doğal sonucu:
+    // simetrik hedeflerde ortanın kazanca etkisi sıfırdır), ama kayma
+    // ortadaki sapmayı da hesaba katar — iki uçla tek başına 0 çıkardı.
+    const { gain, offset } = fitAxis([
+      { raw: 0.1, trueVal: 0.1 },
+      { raw: 0.52, trueVal: 0.5 },
+      { raw: 0.9, trueVal: 0.9 },
+    ]);
+    expect(gain).toBeCloseTo(1);
+    expect(offset).toBeCloseTo(-0.00667, 4);
+    expect(offset).not.toBeCloseTo(0, 2);
   });
 });
 
@@ -172,6 +196,23 @@ describe('BrowserGazeModel', () => {
     const groups = RECENTER_POINTS.map((target) => ({ target, samples: [] }));
     expect(model.recenter(groups)).toBe(false);
   });
+
+  it('kazanç eskisinden çok sapmışsa (iki nokta ayırt edilemediyse) düzeltmeyi değiştirmeden false döner', () => {
+    const model = fitted(15);
+    const rand = noise(16);
+    // Her iki RECENTER_POINTS hedefi de (0,15/0,15 ve 0,85/0,85 gibi uzak)
+    // AYNI (0,5, 0,5) özniteliğini üretiyor: baş/izleme bozulmuş gibi, ham
+    // değer neredeyse ayırt edilemez, kazanç eskiye göre patlar.
+    const groups = RECENTER_POINTS.map((target) => ({
+      target,
+      samples: Array.from({ length: 10 }, () => ({
+        features: features([0.5, 0.5], rand),
+        x: target[0],
+        y: target[1],
+      })),
+    }));
+    expect(model.recenter(groups)).toBe(false);
+  });
 });
 
 describe('validationError', () => {
@@ -214,6 +255,15 @@ describe('validationError', () => {
     expect(result).not.toBeNull();
     expect(result!.verticalDeg).toBeGreaterThan(1);
     expect(result!.verticalDeg).toBeGreaterThan(3 * result!.horizontalDeg);
+  });
+
+  it('nokta başına kırılımda her nokta kendi hedefini taşır ve dikey kayma aynı yönde çıkar', () => {
+    const result = validationError(fitted(22), groupsFor(noise(23), { shiftY: 0.02 }), GEO)!;
+    expect(result.perPoint).toHaveLength(VALIDATION_POINTS.length);
+    result.perPoint.forEach((p, i) => {
+      expect(p.target).toEqual(VALIDATION_POINTS[i]);
+      expect(p.dyDeg).toBeGreaterThan(0); // iris daha aşağı okundu: tahmin hedefin altında
+    });
   });
 
   it('kırpış karelerini atlıyor; bir noktada hiç kare kalmazsa ölçmüyor', () => {
@@ -304,5 +354,36 @@ describe('PoseWatcher', () => {
     expect(update.wrongWay).toBe(true);
     expect(update.progress).toBe(0);
     expect(watcher.update(at(-0.02)).progress).toBeCloseTo(0.5);
+  });
+
+  it('lider pozda (requireSign=null) ters yöne dönülse de wrongWay hiç tetiklenmiyor', () => {
+    // Bilinen davranış: "yukarı" denip "aşağı" bakılsa da bu adım onu
+    // yakalayamaz (CalibrationScreen.tsx directionChecked ile kullanıcıya
+    // bildiriliyor). Model doğruluğunu bozmaz (yön modele özellik olarak
+    // girmez) ama deneyi yürütenin bu adımı gözle takip etmesi gerekir.
+    const watcher = new PoseWatcher('pitch', 0, null);
+    for (let i = 0; i < 17; i += 1) {
+      const update = watcher.update(at(0, -0.04));
+      expect(update.wrongWay).toBe(false);
+    }
+    expect(watcher.update(at(0, -0.04)).ready).toBe(true);
+  });
+});
+
+describe('resolveRequireSign', () => {
+  it('lider pozda (sağa/yukarı) yön istemiyor', () => {
+    expect(resolveRequireSign(true, null)).toBeNull();
+    expect(resolveRequireSign(true, 1)).toBeNull();
+  });
+
+  it('takip eden pozda (sola/aşağı) kaydedilen yönün tersini istiyor', () => {
+    expect(resolveRequireSign(false, 1)).toBe(-1);
+    expect(resolveRequireSign(false, -1)).toBe(1);
+  });
+
+  it('lider hiç yön kaydetmediyse (örn. zaman aşımı) takip eden poz da denetimsiz kalır', () => {
+    // Bu durumda çağıran taraf (useWebcamGaze.ts) kalibrasyonu lider pozun
+    // zaman aşımında zaten durdurur; buraya normal akışta gelinmez.
+    expect(resolveRequireSign(false, null)).toBeNull();
   });
 });

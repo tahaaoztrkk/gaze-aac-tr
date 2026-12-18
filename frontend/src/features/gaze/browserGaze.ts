@@ -113,17 +113,64 @@ function rangeOf(values: readonly number[]): [number, number] {
   return [low - margin, high + margin];
 }
 
-/** İki (ham, gerçek) çiftinden kazanç + kayma; noktalar çakışırsa kazanç 1 sayılır. */
-export function fitAxis(
-  rawA: number,
-  trueA: number,
-  rawB: number,
-  trueB: number,
-): { gain: number; offset: number } {
-  const span = rawB - rawA;
-  if (Math.abs(span) < 1e-6) return { gain: 1, offset: trueA - rawA };
-  const gain = (trueB - trueA) / span;
-  return { gain, offset: trueA - gain * rawA };
+export interface AxisFitPoint {
+  raw: number;
+  trueVal: number;
+}
+
+/**
+ * Bir ya da daha fazla (ham, gerçek) çiftinden kazanç + kayma. `raw` gürültülü
+ * ölçüm, `trueVal` bilinen/sabit hedeftir (ör. 0,1/0,5/0,9); regresyon bu
+ * yönde yapılır (raw ≈ eğim·trueVal + kayma, sonra ters çevrilir) — tersi
+ * yönde yapılsaydı gürültüyü hafife alırdı. 2 noktayla eski birebir-geçen
+ * doğruyla matematiksel olarak aynı sonucu verir (noktalar çakışırsa ya da
+ * raw hiç değişmiyorsa kazanç 1 sayılır). 3+ simetrik noktada (0,1/0,5/0,9)
+ * kazanç yine yalnızca uçlara bağlı kalır (regresyon matematiği böyle), ama
+ * kayma üçünü de kullanır — bkz. BrowserGazeModel.fit. Asıl 2-noktalı
+ * kırılganlığa karşı gerçek önlem recenter()'daki kazanç-mantıklılık denetimi.
+ */
+export function fitAxis(points: readonly AxisFitPoint[]): { gain: number; offset: number } {
+  const n = points.length;
+  if (n === 0) return { gain: 1, offset: 0 };
+  const meanRaw = points.reduce((sum, p) => sum + p.raw, 0) / n;
+  const meanTrue = points.reduce((sum, p) => sum + p.trueVal, 0) / n;
+  let num = 0;
+  let denTrue = 0;
+  for (const { raw, trueVal } of points) {
+    num += (trueVal - meanTrue) * (raw - meanRaw);
+    denTrue += (trueVal - meanTrue) ** 2;
+  }
+  const slope = denTrue < 1e-9 ? 0 : num / denTrue;
+  if (Math.abs(slope) < 1e-6) return { gain: 1, offset: meanTrue - meanRaw };
+  const gain = 1 / slope;
+  return { gain, offset: meanTrue - gain * meanRaw };
+}
+
+/** recenter() yeni kazancın eskisinden bu kattan fazla sapmasına izin vermez. */
+const RECENTER_GAIN_TOLERANCE = 2;
+
+/** Yeni kazanç eskisinden çok sapmışsa (ör. 2 nokta ayırt edilemediyse) güvenilmez sayılır. */
+function plausibleGain(next: number, previous: number): boolean {
+  if (previous === 0) return true;
+  const ratio = next / previous;
+  return ratio > 1 / RECENTER_GAIN_TOLERANCE && ratio < RECENTER_GAIN_TOLERANCE;
+}
+
+/**
+ * recenter() yeni kaymanın eskisinden bu kadar (normalize ekran birimi,
+ * 0-1) uzaklaşmasına izin vermez. `plausibleGain` yalnızca kazanç ORANINI
+ * denetlediği için, kazanç oranı toleransta kalırken kayma yine de büyük
+ * sapabiliyordu (16 Aralık, mesafe değişimi testiyle doğrulandı — bkz.
+ * proje notları): orta büyüklükte bir mesafe kayması kazancı pek etkilemeyip
+ * kaymayı tek başına kaydırabiliyor, bu da gözden kaçıyordu. Eşik, meşru bir
+ * baş-hareketi düzeltmesinin (≈0,20 ekran birimi, testte ölçülen) geçmesine
+ * izin verecek kadar gevşek tutuldu.
+ */
+const RECENTER_OFFSET_TOLERANCE = 0.25;
+
+/** Yeni kayma eskisinden mutlak olarak çok sapmışsa güvenilmez sayılır. */
+function plausibleOffset(next: number, previous: number): boolean {
+  return Math.abs(next - previous) < RECENTER_OFFSET_TOLERANCE;
 }
 
 /** Pencere boyutu kalibrasyondakinden bu oranda farklıysa tahmin durur (K4d). */
@@ -188,14 +235,18 @@ export class BrowserGazeModel {
 
     // Model uç noktalarda (0,1 / 0,9) tam orada çıkmayabiliyor; kendi
     // kalibrasyon verisiyle eksen başına kazanç + kayma ile oraya çekilir.
+    // Üç grubun (0,1 / 0,5 / 0,9) en küçük kareler fiti kullanılır, sadece
+    // uçlardan geçen 2 noktalı fit değil: tek bir ucun medyanı gürültülü
+    // çıkarsa (ör. 60cm'de düşük iris çözünürlüğü) hatayı tek başına taşımaz.
     const groupMedian = (target: number, axis: 0 | 1) =>
       median(
         samples
           .filter((sample) => (axis === 0 ? sample.x : sample.y) === target)
           .map((sample) => predictLinear(model, sample.features)[axis]),
       );
-    const fx = fitAxis(groupMedian(0.1, 0), 0.1, groupMedian(0.9, 0), 0.9);
-    const fy = fitAxis(groupMedian(0.1, 1), 0.1, groupMedian(0.9, 1), 0.9);
+    const AXIS_GROUPS = [0.1, 0.5, 0.9] as const;
+    const fx = fitAxis(AXIS_GROUPS.map((t) => ({ raw: groupMedian(t, 0), trueVal: t })));
+    const fy = fitAxis(AXIS_GROUPS.map((t) => ({ raw: groupMedian(t, 1), trueVal: t })));
 
     return new BrowserGazeModel(
       model,
@@ -247,29 +298,55 @@ export class BrowserGazeModel {
    * Baş oynadıysa: RECENTER_POINTS'e bakılarak toplanan örneklerle eksen
    * başına kazanç + kayma yeniden çözülür, izin verilen baş aralığı da ölçülen
    * kayma kadar taşınır (yoksa baş "çok uzakta" sayılmaya devam eder).
+   *
+   * Yalnızca 2 noktaya dayandığı için (hızlı bir kontrol, tam kalibrasyon
+   * değil) çıkan kazanç eski kalibrasyondan (`plausibleGain`) ya da kayma
+   * eskisinden (`plausibleOffset`) çok sapıyorsa — ör. recenter sırasında
+   * anlık bir baş hareketiyle iki nokta ayırt edilemez olduysa, ya da ara
+   * sırada kullanıcı fark edilmeden mesafe değiştirdiyse — uygulanmaz, eski
+   * düzeltme korunur (11 Aralık, 45cm'de kazanç denetimi olmadan tam bu
+   * yüzden bir doğrulama bozulmuştu; 16 Aralık'ta kayma denetimi de bu
+   * yüzden eklendi, bkz. proje notları).
    */
   recenter(groups: ReadonlyArray<{ target: Point; samples: readonly GazeSample[] }>): boolean {
-    const means: Array<{ target: Point; x: number; y: number }> = [];
+    // Medyan (ortalama değil) kullanılır: bu ölçüm yalnızca 2 noktaya
+    // dayandığı için tek bir anlık baş hareketi/kırpışın tüm düzeltmeyi
+    // kaydırmasına karşı fit()'teki medyanla aynı dayanıklılık sağlanır.
+    const medians: Array<{ target: Point; x: number; y: number }> = [];
     const yaws: number[] = [];
     const pitches: number[] = [];
     for (const { target, samples } of groups) {
       if (samples.length === 0) continue;
-      let sumX = 0;
-      let sumY = 0;
+      const xs: number[] = [];
+      const ys: number[] = [];
       for (const sample of samples) {
         const [x, y] = predictLinear(this.model, sample.features);
-        sumX += x;
-        sumY += y;
+        xs.push(x);
+        ys.push(y);
         yaws.push(sample.features[YAW] ?? 0);
         pitches.push(sample.features[PITCH] ?? 0);
       }
-      means.push({ target, x: sumX / samples.length, y: sumY / samples.length });
+      medians.push({ target, x: median(xs), y: median(ys) });
     }
 
-    const [a, b] = means;
+    const [a, b] = medians;
     if (!a || !b) return false;
-    const fx = fitAxis(a.x, a.target[0], b.x, b.target[0]);
-    const fy = fitAxis(a.y, a.target[1], b.y, b.target[1]);
+    const fx = fitAxis([
+      { raw: a.x, trueVal: a.target[0] },
+      { raw: b.x, trueVal: b.target[0] },
+    ]);
+    const fy = fitAxis([
+      { raw: a.y, trueVal: a.target[1] },
+      { raw: b.y, trueVal: b.target[1] },
+    ]);
+    if (
+      !plausibleGain(fx.gain, this.correction.gainX) ||
+      !plausibleGain(fy.gain, this.correction.gainY) ||
+      !plausibleOffset(fx.offset, this.correction.offsetX) ||
+      !plausibleOffset(fy.offset, this.correction.offsetY)
+    ) {
+      return false;
+    }
     this.correction = { gainX: fx.gain, offsetX: fx.offset, gainY: fy.gain, offsetY: fy.offset };
 
     const yaw = yaws.reduce((sum, v) => sum + v, 0) / yaws.length;
@@ -319,6 +396,12 @@ export interface ValidationResult {
   frames: number;
   /** Kırpış yüzünden atlanan kareler. */
   skipped: number;
+  /**
+   * Teşhis: hangi doğrulama noktasında hata ne kadar ve hangi yönde (geçici,
+   * madde 1 kapanınca kaldırılabilir). `dyDeg` işaretli: + aşağıda, - yukarıda
+   * tahmin edildiği anlamına gelir (ekran koordinatında y aşağı büyür).
+   */
+  perPoint: Array<{ target: Point; horizontalDeg: number; verticalDeg: number; dyDeg: number }>;
 }
 
 function toDeg(cm: number, distanceCm: number): number {
@@ -345,6 +428,7 @@ export function validationError(
   const horizontal: number[] = [];
   const vertical: number[] = [];
   const pointDeg: number[] = [];
+  const perPoint: ValidationResult['perPoint'] = [];
   let skipped = 0;
 
   for (const { target, samples } of groups) {
@@ -357,6 +441,8 @@ export function validationError(
 
     let sumX = 0;
     let sumY = 0;
+    const pointHorizontal: number[] = [];
+    const pointVertical: number[] = [];
     for (const sample of kept) {
       const [x, y] = model.project(sample.features);
       const dx = (x - target[0]) * widthCm;
@@ -364,12 +450,21 @@ export function validationError(
       errors.push(toDeg(Math.hypot(dx, dy), screen.distanceCm));
       horizontal.push(toDeg(Math.abs(dx), screen.distanceCm));
       vertical.push(toDeg(Math.abs(dy), screen.distanceCm));
+      pointHorizontal.push(toDeg(Math.abs(dx), screen.distanceCm));
+      pointVertical.push(toDeg(Math.abs(dy), screen.distanceCm));
       sumX += x;
       sumY += y;
     }
     const mx = (sumX / kept.length - target[0]) * widthCm;
     const my = (sumY / kept.length - target[1]) * heightCm;
     pointDeg.push(toDeg(Math.hypot(mx, my), screen.distanceCm));
+    const meanOf = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
+    perPoint.push({
+      target,
+      horizontalDeg: meanOf(pointHorizontal),
+      verticalDeg: meanOf(pointVertical),
+      dyDeg: Math.sign(my) * toDeg(Math.abs(my), screen.distanceCm),
+    });
   }
   if (errors.length === 0) return null;
 
@@ -382,6 +477,7 @@ export function validationError(
     pointDeg,
     frames: errors.length,
     skipped,
+    perPoint,
   };
 }
 
@@ -425,6 +521,17 @@ export interface PoseUpdate {
   progress: number;
   wrongWay: boolean;
   ready: boolean;
+}
+
+/**
+ * Çiftin ikinci pozunun (sola/aşağı) beklenen yönü: ilkinin (sağa/yukarı)
+ * ölçtüğü yönün tersi. İlk poz hiç onaylanamadan (zaman aşımı) buraya
+ * gelinirse `recordedSign` `null` olur ve ikinci poz da yön denetimi olmadan
+ * kabul edilir — bu yüzden çağıran taraf (useWebcamGaze.ts) ilk pozun zaman
+ * aşımına uğradığı anda kalibrasyonu durdurmalı, bu duruma hiç gelmemeli.
+ */
+export function resolveRequireSign(leader: boolean, recordedSign: number | null): number | null {
+  return leader ? null : recordedSign !== null ? -recordedSign : null;
 }
 
 /**

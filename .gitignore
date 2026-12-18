@@ -1,3 +1,6 @@
+# Claude Code yerel ajan/ayarları (bu makinede kalır, repoya girmez)
+.claude/
+
 # Python
 __pycache__/
 *.py[cod]
