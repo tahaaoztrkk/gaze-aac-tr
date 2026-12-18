@@ -276,9 +276,9 @@ betimsel raporlanır. Gerekçe: dışlamak örneklemi daraltır. Gözlük camı 
 **Kalibrasyon:** Doğrulama hatası eşiği aşarsa en fazla **2 kez** yeniden kalibrasyon yapılır. Üçüncüde de aşarsa katılımcı **her
 iki koşuldan** dışlanır (denek içi tasarımda tek koşulda tutulamaz).
 
-**Eşik (karar, 21 Kasım; 8 Kasım'daki sabit 2,5°'nin yerine):** Eşik, kullanılan ızgaradaki bir tuşun boyutundan türetilir:
+**Eşik (karar, 21 Kasım; 8 Kasım'daki sabit 2,5°'nin yerine; mesafe 18 Aralık'ta 45 cm'e güncellendi, aşağıdaki değişiklik günlüğüne bakın):** Eşik, kullanılan ızgaradaki bir tuşun boyutundan türetilir:
 
-> **θ = atan( (k / 2) / 60 cm )**, k = tuşun kısa kenarı (cm), deney ekranında cetvelle ölçülür.
+> **θ = atan( (k / 2) / 45 cm )**, k = tuşun kısa kenarı (cm), deney ekranında cetvelle ölçülür.
 
 Izgara, Berkay ve Yusuf'un karar belgesindeki ölçüm kuralıyla seçilir (`docs/oneri-canli-bakis-mesaji.md`, Bölüm 3; PR #28).
 θ 0,1°'ye yuvarlanır ve ızgara seçilince değişiklik günlüğüne "formülden hesaplandı" diye yazılır; bu bir sapma sayılmaz.
@@ -317,3 +317,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-11-20 | 1.1, 2.2, 3.2 | Tur sınırı kaldırıldı (`max_rounds = 0`); cümle başına CSV tanımlandı; test kümesinin Ocak'ta bir kez çalıştırılması onaylandı; 1.1'deki etik onay gerekçesi düzeltildi | Taha'nın kararları (PR #29) | Evet (yalnızca n-gram doğrulama sonuçları görüldü; karar o karşılaştırmaya dayanıyor. İnce ayarlı modelin ilk 20 cümlelik doğrulama koşusu karardan sonra yapıldı; test sonuçları görülmedi) |
 | 2026-11-20 | 0, 1.1, 1.2, 3.3, 3.4, 4, 5 | Çalışma B yalnızca ekibin 4 üyesiyle; hipotez testi yerine katılımcı başına betimsel raporlama; sıra 2/2, yerine alma yok; ekip içi yanlılıklar sınırlılık olarak eklendi; etik kurul ifadeleri çıkarıldı | Danışmanla kararlaştırılan örneklem; 4 kişiyle test gücü yetersiz (d_z ≈ 2,13) | Evet (katılımcı verisi yok) |
 | 2026-11-21 | 4, 5 | Kalibrasyon eşiği sabit 2,5° yerine tuş boyutundan türetiliyor (θ = atan((k/2)/60 cm)); Polat'ın K oturumu ilk ve Taha yürütür; prova ve pilot ayrı cümle setiyle (`prova_sentences.json`) | Ekip ölçümleri (1,8–4,5°) sabit eşiğin üstünde; ekip içi testte prova deney cümlelerini açığa çıkarırdı | Evet (katılımcı verisi yok; yalnızca ekibin göz takibi ölçümleri görüldü) |
+| 2026-12-18 | 4, 5 | Göz–ekran mesafesi 60 cm'den **45 cm**'e düşürüldü (θ formülü ve `docs/oturum-yonergesi.md`, `docs/olcum-yonergesi-goz.md` buna göre güncellendi; kod: `backend/.env`, `SCREEN_DISTANCE_CM` varsayılanı, `?bakis` sabiti) | Ekibin 45 cm sabit kalibrasyon denemelerinde (F, H) dikey hata eşiğin altına iniyor; 60 cm'deki denemelerde (1,2,3,A,C) dikey hata sistematik olarak baskın çıkıyordu (bkz. proje içi dikey-hata notları) | Evet (katılımcı verisi yok; yalnızca ekibin kendi göz takibi ölçümleri görüldü) |

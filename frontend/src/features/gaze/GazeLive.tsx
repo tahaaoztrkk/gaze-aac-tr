@@ -17,8 +17,9 @@
  * uygulamadaki aynı 6 noktalı, derece cinsinden ölçüm (`CheckResult`), D
  * denemesindeki isabet/ıska yüzdesinin yanına nesnel bir sayı koyar. Sunucu
  * olmadığı için ekran genişliği her zaman kullanıcıdan sorulur (ScreenSizeDialog);
- * mesafe sabit 60 cm (backend SCREEN_DISTANCE_CM varsayılanıyla aynı, deney
- * bilgisayarında yönergeyle sabitlenir). Tuş boyutu, ızgaranın kendi hücresi
+ * mesafe sabit 45 cm (backend SCREEN_DISTANCE_CM varsayılanıyla aynı, 18 Aralık
+ * kararıyla 60 cm'den düşürüldü — bkz. docs/hipotezler.md değişiklik günlüğü,
+ * deney bilgisayarında yönergeyle sabitlenir). Tuş boyutu, ızgaranın kendi hücresi
  * (`AREA`/`COLUMNS`/`ROWS`'tan).
  *
  * MOTOR ORTAK: kalibrasyon akışı, model, kırpış/baş denetimi, köşe düzeltmesi
@@ -54,8 +55,9 @@ const [COLUMNS, ROWS] = parseGrid(window.location.search);
 // `?bakis&alan=uygulama`: test ızgarası ana uygulamanın tuş alanına daralır (PR #28).
 const AREA = parseArea(window.location.search);
 const AREA_LABEL = AREA === FULL_SCREEN_AREA ? 'tam ekran' : 'uygulama alanı';
-// `?bakis` sunucusuz: backend/.env SCREEN_DISTANCE_CM'in varsayılanıyla aynı sabit.
-const DISTANCE_CM = 60;
+// `?bakis` sunucusuz: backend/.env SCREEN_DISTANCE_CM'in varsayılanıyla aynı sabit
+// (18 Aralık kararıyla 45 cm, bkz. docs/hipotezler.md değişiklik günlüğü).
+const DISTANCE_CM = 45;
 const KEY_SIZE = { width: AREA.width / COLUMNS, height: AREA.height / ROWS };
 
 interface TrialSummary {

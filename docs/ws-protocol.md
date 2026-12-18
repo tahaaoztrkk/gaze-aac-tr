@@ -97,7 +97,7 @@ ekranın fiziksel boyutunu bilemez ve sayfa işletim sisteminde komut
 (deney bilgisayarında cetvelle ölçülen genişlik) yazılıysa o değerdir; yoksa
 `null` gelir ve arayüz kalibrasyondan önce ekranın köşegenini (inç) kullanıcıya
 sorar, genişliği ekranın en-boy oranından hesaplar ve tarayıcıda saklar
-(`features/gaze/screenSize.ts`). Mesafe (`SCREEN_DISTANCE_CM`, 60 cm)
+(`features/gaze/screenSize.ts`). Mesafe (`SCREEN_DISTANCE_CM`, 45 cm, 18 Aralık kararıyla 60 cm'den düşürüldü)
 bulunamaz; oturum yönergesiyle sabit tutulur.
 
 Deney hataları `code` ile ayrılır: `invalid_participant` (kod K07 biçiminde
@@ -141,7 +141,7 @@ ister; bu yüzden bazı `candidates` yanıtları normalden geç gelebilir.
 → {"type":"hello","screen_width":1920,"screen_height":1080}
 ← {"type":"ready","session_id":"a3f9c2","gaze_source":"mouse",
    "expander_provider":"mock","dwell_ms":700,
-   "screen_width_cm":null,"screen_distance_cm":60.0}
+   "screen_width_cm":null,"screen_distance_cm":45.0}
 
 → {"type":"targets","targets":[
      {"id":"group:0","x":0.03,"y":0.37,"width":0.22,"height":0.19,
