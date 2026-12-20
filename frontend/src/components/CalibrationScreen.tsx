@@ -107,7 +107,10 @@ export function CalibrationScreen({ gaze, screen = null, onChangeScreen }: Props
               ? 'Tamam, böyle kal…'
               : view.poseWrongWay
                 ? 'Ters yöne döndün, diğer tarafa çevir.'
-                : 'Yeterince dönünce çubuk dolar ve kendiliğinden devam eder.'}
+                : view.directionChecked
+                  ? 'Yeterince dönünce çubuk dolar ve kendiliğinden devam eder.'
+                  : 'Yeterince dönünce çubuk dolar ve kendiliğinden devam eder. (Bu adımda yön ' +
+                    'otomatik denetlenmiyor; yazıdaki yöne döndüğünden emin ol.)'}
           </p>
           <div className="calibration__meter" aria-hidden="true">
             <div style={{ width: `${(view.poseProgress ?? 0) * 100}%` }} />
@@ -115,7 +118,11 @@ export function CalibrationScreen({ gaze, screen = null, onChangeScreen }: Props
         </div>
       )}
 
-      {phase === 'recentering' && !point && <h2 className="calibration__hint">Noktalara bak.</h2>}
+      {phase === 'recentering' && (
+        <h2 className="calibration__hint">
+          Kafanı/mesafeni değiştirmeden şu iki noktaya bak; baş pozun buna göre ayarlanacak.
+        </h2>
+      )}
 
       {point && (
         <div
@@ -205,6 +212,20 @@ function CheckResult({ gaze }: Props) {
               cetvelle doğrulayın.
             </>
           )}
+        </p>
+      )}
+
+      {result && (
+        <p className="calibration__details calibration__diagnostic">
+          Nokta başına (teşhis, madde 1 kapanınca kaldırılır):{' '}
+          {result.perPoint
+            .map(
+              (p) =>
+                `(${Math.round(p.target[0] * 100)}%,${Math.round(p.target[1] * 100)}%) dikey ${fmt(
+                  p.verticalDeg,
+                )}°${p.dyDeg >= 0 ? '↓' : '↑'} yatay ${fmt(p.horizontalDeg)}°`,
+            )
+            .join(' · ')}
         </p>
       )}
 

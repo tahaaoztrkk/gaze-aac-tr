@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     calibration_hold_ms: int = 1200
     calibration_discard_ms: int = 300
     screen_distance_cm: float = Field(
-        default=60.0, description="Göz–ekran mesafesi; dereceye çevirmede kullanılır"
+        default=45.0, description="Göz–ekran mesafesi; dereceye çevirmede kullanılır"
     )
     screen_width_cm: float | None = Field(
         default=None,

@@ -35,6 +35,7 @@ import {
   POSE_AXIS,
   PoseWatcher,
   RECENTER_POINTS,
+  resolveRequireSign,
   VALIDATION_POINTS,
   median,
   thresholdDeg,
@@ -44,6 +45,7 @@ import {
   type ScreenGeometry,
   type ValidationResult,
 } from './browserGaze';
+import { estimateDistanceCm } from './distance';
 import { Median5, PITCH, YAW, irisFeatures, type GazeSample } from './gazeLinear';
 import {
   useFaceTracking,
@@ -60,6 +62,13 @@ const START_DELAY_MS = 800;
 const POSE_READ_DELAY_MS = 600;
 const POSE_CONFIRM_TIMEOUT_MS = 8000;
 const POSE_SETTLE_MS = 500;
+/**
+ * Baş pozu turları bitip otomatik recenter'a geçmeden önce bekleme (8 Aralık).
+ * POSE_SETTLE_MS'ten uzun: kullanıcı son pozdan çıkıp iki noktaya bakmaya
+ * hazırlanırken örnek toplama erken başlarsa (uçtaki poza hâlâ geçişteyken)
+ * ölçülen düzeltme yanlış çıkıp tüm oturuma yayılabiliyor.
+ */
+const RECENTER_SETTLE_MS = 2000;
 /** Bu kadar kare üst üste göz kapalıysa uyarı çıkar (~0,5 sn); tek kırpış sessizce atlanır. */
 const CLOSED_WARNING_FRAMES = 15;
 
@@ -116,6 +125,8 @@ export interface CalibrationView {
   poseProgress: number;
   poseWrongWay: boolean;
   poseReady: boolean;
+  /** Bu pozda yön denetimi var mı (çiftin ilki/"lider" pozunda yoktur). */
+  directionChecked: boolean;
   /** İlerleme: kaçıncı adım / toplam. */
   step: number;
   totalSteps: number;
@@ -134,6 +145,8 @@ export interface WebcamGaze {
   sampleCount: number | null;
   /** Son doğrulama; `validated` aşamasında ekranda, sonra bilgi olarak durur. */
   check: CalibrationCheck | null;
+  /** Kameradan kaba, yaklaşık mesafe tahmini (teşhis; distance.ts, ±%15-20). */
+  distanceCm: number | null;
   calibrate: () => void;
   recenter: () => void;
   cancel: () => void;
@@ -218,6 +231,8 @@ export function useWebcamGaze({
   const [message, setMessage] = useState<string | null>(null);
   const [sampleCount, setSampleCount] = useState<number | null>(null);
   const [check, setCheck] = useState<CalibrationCheck | null>(null);
+  const [distanceCm, setDistanceCm] = useState<number | null>(null);
+  const distanceUpdateRef = useRef(0);
 
   const onSampleRef = useRef(onSample);
   onSampleRef.current = onSample;
@@ -259,6 +274,12 @@ export function useWebcamGaze({
   // nedeni, poz çubuğu) durum olur.
   const onFrame = useCallback((frame: FaceFrame) => {
     const features = frame.landmarks ? irisFeatures(frame.landmarks) : null;
+
+    // Teşhis amaçlı, ~3 Hz'de güncellenir (her karede React durumu gerekmez).
+    if (features && frame.t - distanceUpdateRef.current > 0.3) {
+      distanceUpdateRef.current = frame.t;
+      setDistanceCm(estimateDistanceCm(features.faceScale));
+    }
 
     if (features && features.confidence >= MIN_CONFIDENCE) {
       const collect = collectRef.current;
@@ -379,12 +400,14 @@ export function useWebcamGaze({
     return collect.samples;
   };
 
-  const waitForPose = async (run: number): Promise<void> => {
+  /** Zaman aşımına uğrarsa `false` döner; çağıran bunu kontrol etmeden ilerlememeli. */
+  const waitForPose = async (run: number): Promise<boolean> => {
     const started = performance.now();
     while (!poseRef.current?.ready && performance.now() - started < POSE_CONFIRM_TIMEOUT_MS) {
       await sleep(50);
       guard(run);
     }
+    return poseRef.current?.ready ?? false;
   };
 
   const goLive = () => {
@@ -439,7 +462,7 @@ export function useWebcamGaze({
         const axis = POSE_AXIS[pose];
         const leader = pose === 'sağa' || pose === 'yukarı';
         const recorded = signs[axis];
-        const requireSign = leader ? null : recorded !== null ? -recorded : null;
+        const requireSign = resolveRequireSign(leader, recorded);
         setView((prev) => ({
           ...(prev ?? emptyView()),
           point: null,
@@ -448,16 +471,27 @@ export function useWebcamGaze({
           poseProgress: 0,
           poseWrongWay: false,
           poseReady: false,
+          directionChecked: requireSign !== null,
           step,
         }));
         await sleep(POSE_READ_DELAY_MS);
         guard(run);
         const watcher = new PoseWatcher(axis, baseline[axis], requireSign);
         poseRef.current = watcher;
-        await waitForPose(run);
+        const confirmed = await waitForPose(run);
+        poseRef.current = null;
+        if (!confirmed) {
+          // Sessizce ilerlemek, onaylanmamış bir pozu onaylanmış gibi modele
+          // sokar (eski davranış). Deneme burada durur; kullanıcı yeniden
+          // başlar (model===null ile aynı desen).
+          busyRef.current = false;
+          setView(null);
+          setMessage(`Baş pozu onaylanamadı (${pose}): kameraya yakın durup yeniden deneyin.`);
+          setPhase('needs_calibration');
+          return;
+        }
         if (leader) signs[axis] = watcher.sign || null;
         await sleep(POSE_SETTLE_MS);
-        poseRef.current = null;
         guard(run);
         for (const target of shuffled(HEAD_POSE_POINTS)) {
           step += 1;
@@ -478,13 +512,31 @@ export function useWebcamGaze({
 
       // Son baş pozu turundan sonra baş düz pozisyona tam dönmemiş olabilir
       // (PR #44); recenter() ile aynı iki noktalı ölçüm+düzeltme burada bir
-      // kez daha, otomatik uygulanır — kullanıcının o anki gerçek pozuna göre.
+      // kez daha, otomatik uygulanır — kullanıcının o anki gerçek pozuna göre
+      // (başı hassas bir "sıfır"a döndürmesi şart değil, bkz. recenter() tanımı).
+      // 8 Aralık: bu adım `phase` 'calibrating' kalınca ekranda "Kalibrasyon"
+      // yazmaya devam ediyordu, kullanıcı bunun ayrı bir ölçüm olduğunu fark
+      // etmiyordu (eski GazeLive.tsx'teki açıklayıcı `setPrompt` burada
+      // kayboldu). Artık CalibrationScreen Boşluk'taki gibi "Ortalama" yazar.
+      // Son poz turu "aşağı" (HEAD_POSES sırası) olduğu için baş o turdan
+      // çıkar çıkmaz hâlâ aşağı eğikken recenter başlıyordu; recenter
+      // noktalarının biri (0.15, 0.15) üst-sol köşeye yakın, yani göz hem
+      // yukarı dönüyor hem baş aşağı eğik kalıyor — göz kapağı açıklığının en
+      // zorlandığı kombinasyon (dikey titreme notuyla aynı kusur). Baş
+      // aralığa girsin diye POSE_SETTLE_MS kadar bekleyip başını rahatlatması
+      // için ayrı bir uyarı gösteriyoruz.
+      setPhase('recentering');
+      setView((prev) => ({ ...(prev ?? emptyView()), point: null, pose: null }));
+      await sleep(RECENTER_SETTLE_MS);
+      guard(run);
       const recenterGroups: Array<{ target: Point; samples: GazeSample[] }> = [];
       for (const target of RECENTER_POINTS) {
         step += 1;
         recenterGroups.push({ target, samples: await collectAt(run, target, step) });
       }
-      model.recenter(recenterGroups);
+      if (!model.recenter(recenterGroups)) {
+        setMessage('Ortalama için yeterli örnek yok; önceki düzeltme korunuyor.');
+      }
 
       // ?bakis: doğrulama yok, doğrudan canlıya (ölçüt orada D denemesi).
       if (!validateRef.current) {
@@ -599,6 +651,7 @@ export function useWebcamGaze({
     message,
     sampleCount,
     check,
+    distanceCm,
     calibrate,
     recenter,
     cancel,
@@ -614,6 +667,7 @@ function emptyViewFor(validate: boolean): CalibrationView {
     poseProgress: 0,
     poseWrongWay: false,
     poseReady: false,
+    directionChecked: true,
     step: 0,
     totalSteps: totalSteps(validate),
   };

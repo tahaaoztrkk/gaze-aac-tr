@@ -10,12 +10,20 @@
  * Yalnızca denemelik: asıl eşleme sunucudaki GazeMapper'da kalır.
  */
 
-import { FEATURE_INDEX, extractFeatures, type Landmarks } from './features';
+import { FEATURE_INDEX, extractFeatures, irisStableY, type Landmarks } from './features';
+
+const FACE_SCALE = FEATURE_INDEX.face_scale;
 
 export interface IrisFeatures {
-  /** FEATURE_NAMES'in ilk sekizi: dört iris konumu, iki göz açıklığı, yaw, pitch. */
+  /**
+   * FEATURE_NAMES'in ilk sekizi, ama dikey iris oranları (`ly`/`ry`)
+   * `irisStableY` ile DEĞİŞTİRİLMİŞ (8 Aralık, bkz. `irisFeatures`), artı
+   * göz başına x*(yeni ly/ry) çarpım terimi — bu sırayla.
+   */
   values: number[];
   confidence: number;
+  /** `FEATURE_NAMES` `face_scale`; modele girmez, yalnızca mesafe teşhisi (distance.ts) için. */
+  faceScale: number;
 }
 
 export const YAW = FEATURE_INDEX.head_yaw;
@@ -35,13 +43,26 @@ export function openness(features: readonly number[]): number {
  * sıkışıyor (göz kapağı/kirpik geometrisi köşeye göre asimetrik). Çarpım
  * terimi bu etkileşimi doğrusal regresyonun yakalayabileceği bir biçime
  * sokuyor.
+ *
+ * 8 Aralık: `ly`/`ry` (relativeIris'in dikey oranı) `irisStableY` ile
+ * DEĞİŞTİRİLDİ — ek değil, yerine. Önce ek özniteliik olarak denendi ama 8
+ * Aralık ölçümünde dikey hata değişmedi (5,1°): StandardScaler + Ridge
+ * (fitLinear), kalibrasyon noktalarında eski gürültülü sinyale de ortalama
+ * olarak bilgi verdiği için ağırlık vermeye devam ediyordu, yeni sinyal onu
+ * bastırmıyordu. Yerine koymak modelin dikey tahmini için zorunlu olarak
+ * göz kapağı açıklığına değil göz genişliğine bölünmüş, daha kararlı payı
+ * kullanmasını sağlıyor. Çarpım terimleri de yeni `ly`/`ry`'den hesaplanır.
  */
 export function irisFeatures(points: Landmarks): IrisFeatures {
   const { values, confidence } = extractFeatures(points);
   const base = values.slice(0, IRIS_FEATURE_COUNT);
-  const [lx, ly, rx, ry] = base;
-  const interactions = [(lx ?? 0) * (ly ?? 0), (rx ?? 0) * (ry ?? 0)];
-  return { values: [...base, ...interactions], confidence };
+  const [lx, , rx] = base;
+  const [leftY, rightY] = irisStableY(points);
+  const adjusted = [...base];
+  adjusted[1] = leftY;
+  adjusted[3] = rightY;
+  const interactions = [(lx ?? 0) * leftY, (rx ?? 0) * rightY];
+  return { values: [...adjusted, ...interactions], confidence, faceScale: values[FACE_SCALE] ?? 0 };
 }
 
 export interface GazeSample {

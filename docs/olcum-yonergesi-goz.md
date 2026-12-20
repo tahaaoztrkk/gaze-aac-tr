@@ -7,7 +7,7 @@
 Kişi başına yaklaşık 6 dakika: `?olcum` (~1,5 dk) + `?bakis` kalibrasyonu
 (~75 sn) + 10 dwell denemesi (~1 dk).
 
-Sabit koşullar: **en az 3 kişi, en az biri gözlüklü · göz–ekran 60 cm ·
+Sabit koşullar: **en az 3 kişi, en az biri gözlüklü · göz–ekran 45 cm ·
 tam ekran**. Çıkacak sayılar:
 
 - `?olcum`: kişi başına derece cinsinden hata, **baş sabit** ve **baş oynamış**
@@ -32,7 +32,7 @@ Ekiple yalnızca özet sayılar paylaşılır (aşağıdaki tablo ve analiz rapo
 Katılımcıya kaydın yalnızca yüz noktaları olduğunu, görüntü kaydedilmediğini
 söyle ve onayını al. Dosyalarda isim kullanma: `kisi1`, `kisi2`, `kisi3`.
 
-1. **Mesafe.** Katılımcının gözü ekrandan **60 cm** uzakta olsun; cetvelle
+1. **Mesafe.** Katılımcının gözü ekrandan **45 cm** uzakta olsun; cetvelle
    ayarla. Ölçüm boyunca sandalyeyi oynatmasın.
 2. **`?olcum`** (`http://127.0.0.1:5173/?olcum`)
    - Gözlük seçimini ve çözünürlüğü (1280) ayarla, başlat. Sayfa tam ekrana

@@ -48,7 +48,7 @@ sistemin koda göre belirlediği koşul sırası olmalı.
 
 **Ortam**
 - [ ] Oda: perde kapalı ya da ışık sabit; ekranın arkasında pencere yok, yüzde güçlü gölge yok.
-- [ ] Çene desteği takılı; göz–ekran mesafesi **60 cm**, şerit metreyle ölçüldü.
+- [ ] Çene desteği takılı; göz–ekran mesafesi **45 cm** (18 Aralık kararı, ön kayıt: docs/hipotezler.md), şerit metreyle ölçüldü.
 - [ ] Harici 1080p kamera ekranın üst ortasında, sabit.
 - [ ] Bilgisayar prize takılı; bildirimler, güncellemeler ve diğer uygulamalar kapalı (GPU belleği sınırlı).
 
@@ -124,7 +124,7 @@ geçilir. Hız önemli ama acele etmeyin; yanlış yazarsanız Sil ile düzelteb
       » "Sistem bugün sizin gözünüzü yeterince doğru izleyemedi; bu sizinle değil, sistemle ilgili. Katkınız için teşekkür ederiz."
       Katılımcı **her iki koşuldan** dışlanır, nedeni not formuna yazılır. Yerine kimse alınmaz;
       A→B / B→A dengesi bozulursa raporda belirtilir.
-      *Eşik: θ = atan((k/2) / 60 cm), k = seçilen ızgarada tuşun kısa kenarı (ön kayıt Bölüm 5). Değeri: ___° (ızgara seçilince
+      *Eşik: θ = atan((k/2) / 45 cm), k = seçilen ızgarada tuşun kısa kenarı (ön kayıt Bölüm 5). Değeri: ___° (ızgara seçilince
       yazılır; yazılmadan K oturumu başlamaz).*
 
 ### 4.4b Serbest deneme (2 dk)

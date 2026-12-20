@@ -105,6 +105,36 @@ function relativeIris(points: Landmarks, iris: readonly number[], eye: Eye): [nu
   return [clip(relX, -1, 2), clip(relY, -1, 2)];
 }
 
+/**
+ * `relativeIris`'in dikey oranı (relY) göz kapağı açıklığına (top-bottom)
+ * bölünüyor; bu payda aşağı bakışta ve kırpışta küçülür, böylece relY'nin
+ * gürültüsü büyür (8 Aralık, dikey titreme notu). Burada aynı pay — iris
+ * merkezinin göz düşey ortasından sapması — baş pozundan çok daha az
+ * etkilenen göz GENİŞLİĞİNE (inner-outer) bölünür: `irisFeatures`'a
+ * (gazeLinear.ts) ek, daha kararlı bir dikey sinyal. FEATURE_NAMES /
+ * extractFeatures sözleşmesine dahil değildir, sunucu modelini (GazeMapper)
+ * etkilemez — yalnızca `?bakis`'in canlı tarayıcı modeli kullanır.
+ */
+function stableVerticalIris(points: Landmarks, iris: readonly number[], eye: Eye): number {
+  const [, cy] = centroid(points, iris);
+  const inner = at(points, eye.inner);
+  const outer = at(points, eye.outer);
+  const top = at(points, eye.top);
+  const bottom = at(points, eye.bottom);
+  const width = distance(inner, outer);
+  if (width < 1e-6) return 0;
+  const centerY = (top.y + bottom.y) / 2;
+  return clip((cy - centerY) / width, -1, 1);
+}
+
+/** İki göz için de `stableVerticalIris`; sol, sağ sırayla. */
+export function irisStableY(points: Landmarks): [number, number] {
+  return [
+    stableVerticalIris(points, LEFT_IRIS, LEFT_EYE),
+    stableVerticalIris(points, RIGHT_IRIS, RIGHT_EYE),
+  ];
+}
+
 /** features.py, ``_eye_openness``. */
 function eyeOpenness(points: Landmarks, eye: Eye): number {
   const height = distance(at(points, eye.top), at(points, eye.bottom));

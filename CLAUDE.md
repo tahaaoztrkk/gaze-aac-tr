@@ -137,7 +137,7 @@ köşegeni inç yazar) ya da menü yolu (macOS: Bu Mac Hakkında) gösterir;
 sekmeler yalnızca Windows / macOS / Linux. Kurulum ve sonuç ekranında "Ekran: 16″ (siz seçtiniz)"
 yazar. Windows'tan sunucu tarafında otomatik okuma (eski `gaze/display.py`)
 kaldırıldı: sunucu başka bilgisayardaysa yanlış ekranı ölçüyordu. Mesafe
-`ready.screen_distance_cm` (60 cm, yönergeyle sabit).
+`ready.screen_distance_cm` (45 cm, 18 Aralık kararıyla; yönergeyle sabit).
 
 Eksikler: doğrulama sonucu yalnızca ekranda; deney kaydına girmesi K4a
 (`calibration_sample.purpose: "validate"`) ile olacak. Kalibrasyon tarayıcı
