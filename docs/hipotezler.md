@@ -208,7 +208,8 @@ sayılar odur (onaylandı, Taha, 20 Kasım).
 **Derlem genişlemesi (11 Aralık, PR #64):** 300 sık kullanılan kısa cümle (1–4 kelime) eklendi ve kümeleri sabitlendi: 240 eğitim,
 30 doğrulama, 30 test. Eski 2.907 cümlenin hiçbiri küme değiştirmedi. Bu cümleler ön kayıt yazıldıktan **sonra** ve doğrulama
 sonuçlarının bir kısmı görüldükten sonra seçildiği için (sık söylenen, kısa cümleler; amaç anlamca garip önerileri azaltmak) birincil
-H-A1 testi ön kayıttaki **ilk 295 test cümlesinde** yapılır. 325 cümlenin tamamı ve yalnızca yeni 30 cümle ek olarak raporlanır.
+H-A1 testi ön kayıttaki **ilk 295 test cümlesinde** yapılır. Tanım: #64'ten önceki derlemde (`data/corpus/aac_sentences.jsonl`, commit `4795668`)
+de bulunan test cümleleri; yeni 300 cümle dosyanın sonuna eklendi (satır 2.908–3.207). 325 cümlenin tamamı ve yalnızca yeni 30 cümle ek olarak raporlanır.
 Doğrulama karşılaştırmaları (v2 / v3) eski 291 doğrulama cümlesinde yapılır.
 
 ### 3.3 Çalışma B
