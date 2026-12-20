@@ -26,7 +26,7 @@ Kod ile bu dosya ayrışırsa, veri toplanmadan önce biri düzeltilir.
 | Soru | Türkçede hangi kısaltma şeması en iyi tuş tasarrufu–doğruluk dengesini verir? | Kısaltma sistemi, harf harf göz klavyesine göre yazma hızını artırır mı? |
 | Gözlem birimi | Cümle | Katılımcı |
 | Tasarım | 4 şema × 3 model × bağlamlı/bağlamsız = 24 koşul, aynı cümlelerle eşleştirilmiş | Denek içi, 2 koşul (A harf harf, B kısaltma), karşıt dengelemeli |
-| Örneklem | Ayrılmış test kümesi: 295 cümle (doğrulama 291, eğitim 2.321; 11 Kasım derlemi) | Proje ekibinin 4 üyesi (K01–K04); hipotez testi yok, betimsel |
+| Örneklem | Ayrılmış test kümesi: 295 cümle (doğrulama 291, eğitim 2.321; 11 Kasım derlemi). 11 Aralık'ta 300 kısa cümle eklendi (test 325, doğrulama 321, eğitim 2.561; PR #64); birincil sonuç yine ilk 295 cümleden, bkz. 3.2 | Proje ekibinin 4 üyesi (K01–K04); hipotez testi yok, betimsel |
 | Kod | `python -m gaze_aac.evaluation.simulate` | `python -m gaze_aac.evaluation.study` |
 
 ---
@@ -205,6 +205,11 @@ yanına yazdığı **cümle başına** dosyayı (`<out>_cumleler.csv`; `cumle_no
 **Hangi küme:** Simülasyon şu an doğrulama kümesinde (291 cümle) ölçüyor. 15 Aralık sonuçları doğrulama kümesinden gelir. Kod ve model
 dondurulduktan sonra (commit hash kaydedilir) ayrılmış test kümesi (295 cümle) Ocak'ta **bir kez** çalıştırılır; rapordaki asıl
 sayılar odur (onaylandı, Taha, 20 Kasım).
+**Derlem genişlemesi (11 Aralık, PR #64):** 300 sık kullanılan kısa cümle (1–4 kelime) eklendi ve kümeleri sabitlendi: 240 eğitim,
+30 doğrulama, 30 test. Eski 2.907 cümlenin hiçbiri küme değiştirmedi. Bu cümleler ön kayıt yazıldıktan **sonra** ve doğrulama
+sonuçlarının bir kısmı görüldükten sonra seçildiği için (sık söylenen, kısa cümleler; amaç anlamca garip önerileri azaltmak) birincil
+H-A1 testi ön kayıttaki **ilk 295 test cümlesinde** yapılır. 325 cümlenin tamamı ve yalnızca yeni 30 cümle ek olarak raporlanır.
+Doğrulama karşılaştırmaları (v2 / v3) eski 291 doğrulama cümlesinde yapılır.
 
 ### 3.3 Çalışma B
 
@@ -249,6 +254,10 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
   zaman doğru cümleyi veremez; açık kalsa B'yi sistematik olarak yavaşlatır ve ölçülen şey modelin değil önerilerin etkisi
   olur. Dilbilgisi süzgeci (`plausibility.py`) ve model olasılığıyla sıralama (#45–#47) sistemin parçası olarak **açıktır**;
   ayarları ve yüklü model dosyası (`LLAMACPP_MODEL`) her oturumun not formuna yazılır ve oturumlar arasında değişmez.
+- **B'nin modeli (karar, 20 Aralık):** v3 (genişletilmiş derlemle ince ayar) ölçüm gününden önce eğitilmiş ve demo bilgisayarında
+  çalışıyorsa v3, değilse v2 (`turkish-gemma-aac-v2-Q4_K_M.gguf`) kullanılır. Seçimi Taha yapar; dosya adı ve SHA-256 özetinin ilk
+  12 hanesi kilit commit'inde bu satıra yazılır. K oturumları v3'ü beklemez; oturumlar başladıktan sonra model değişmez.
+  Seçilen model: ___ (özet: ___).
 - **Katılımcılar:** Proje ekibinin 4 üyesi, `K01`–`K04`. Kodlar oturumdan önce kurayla dağıtılır.
 - **Sıra:** Katılımcı kodundan çıkar: tek numara A→B, çift numara B→A; yani 2 kişi A→B, 2 kişi B→A. Deneyi yürüten seçmez.
   Dışlanan ekip üyesinin yerine kimse alınmaz; denge bozulursa raporlanır.
@@ -352,3 +361,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-07 | 3.3 | Bakış boşluğu payı betimsel olarak eklendi (200 ms'den uzun `gaze` aralıkları, deneme süresinin yüzdesi); `wpm` düzeltilmez | K3 kararı (6 Aralık, PR #28): kırpış ve baş aralık dışı istemcide çözüldü, bekleme süresi deneme süresine giriyor ama kayıtta etiketsiz | Evet (katılımcı verisi yok) |
 | 2026-12-09 | 5 | Ölçüm günü: önce ızgara (#28 kuralı), sonra θ (yönerge 8.1) aynı gün; kalibrasyon sonucu 11 Aralık'a kadar kayda yazılmazsa not formu tek kaynak, iki kişi ayrı girer | İki karar kuralı ayrı yazılmıştı ve biri diğerinin girdisi; K4a'nın sahibi yok | Evet (katılımcı verisi yok) |
 | 2026-12-18 | 4, 5 | Göz–ekran mesafesi 60 cm'den **45 cm**'e düşürüldü (θ formülü ve `docs/oturum-yonergesi.md`, `docs/olcum-yonergesi-goz.md` buna göre güncellendi; kod: `backend/.env`, `SCREEN_DISTANCE_CM` varsayılanı, `?bakis` sabiti) | Ekibin 45 cm sabit kalibrasyon denemelerinde (F, H) dikey hata eşiğin altına iniyor; 60 cm'deki denemelerde (1,2,3,A,C) dikey hata sistematik olarak baskın çıkıyordu (bkz. proje içi dikey-hata notları) | Evet (katılımcı verisi yok; yalnızca ekibin kendi göz takibi ölçümleri görüldü) |
+| 2026-12-20 | Özet, 3.2, 3.3 | Derleme 300 kısa cümle eklendi (PR #64; test 295 → 325); birincil H-A1 ilk 295 test cümlesinde, 325 ve yeni 30 ek olarak. Çalışma B modeli: v3 ölçüm gününden önce hazırsa v3, değilse v2; kilitte yazılır | Yeni cümleler ön kayıttan sonra ve bazı doğrulama sonuçları görüldükten sonra seçildi; birincil testi önceden tanımlı kümede tutmak seçim yanlılığını önler | Evet (test kümesi açılmadı; katılımcı verisi yok) |
