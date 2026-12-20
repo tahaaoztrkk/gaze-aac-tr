@@ -1,5 +1,6 @@
-# Builds the LaTeX report on every pull request and push to main that touches report/,
-# and attaches the PDF to the run (Actions run page -> Artifacts -> rapor-pdf).
+# Converts the Word report (report/rapor.docx) to PDF on every pull request and push to main that
+# touches report/, and attaches the PDF to the run (Actions run page -> Artifacts -> rapor-pdf).
+# The PDF is a LibreOffice preview; the submitted PDF is exported from Word.
 name: Report PDF
 
 on:
@@ -24,21 +25,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compile report/main.tex
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: main.tex
-          working_directory: report
-          latexmk_use_lualatex: false
+      - name: Install LibreOffice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer libreoffice-math fonts-liberation poppler-utils
+
+      - name: Convert report/rapor.docx to PDF
+        run: soffice --headless --convert-to pdf --outdir report report/rapor.docx
 
       - name: Count TODO markers
         run: |
-          n=$(grep -rho '\\todo{' report/chapters report/main.tex | wc -l)
+          n=$(pdftotext report/rapor.pdf - | grep -o '\[TODO' | wc -l)
+          pages=$(pdfinfo report/rapor.pdf | awk '/^Pages:/ {print $2}')
+          echo "Pages: $pages" >> "$GITHUB_STEP_SUMMARY"
           echo "TODO markers left: $n" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
           name: rapor-pdf
-          path: report/main.pdf
+          path: report/rapor.pdf
           retention-days: 30

@@ -41,6 +41,7 @@ import statistics
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -101,6 +102,7 @@ class TrialResult:
     expands: int
     candidate_rank: int | None
     source: str
+    gaze_gap_s: float | None = None
 
     @property
     def counted(self) -> bool:
@@ -142,6 +144,7 @@ class TrialResult:
             "yanlis_cikti": self.wrong_outputs,
             "genisletme": self.expands,
             "aday_sirasi": None if self.candidate_rank is None else self.candidate_rank + 1,
+            "bakis_boslugu_s": _round(self.gaze_gap_s, 2),
             "dosya": self.source,
         }
 
@@ -165,6 +168,28 @@ class _OpenTrial:
     selections: list[dict[str, Any]] = field(default_factory=list)
     speaks: list[dict[str, Any]] = field(default_factory=list)
     expands: int = 0
+    gaze_times: list[float] = field(default_factory=list)
+
+
+# Ön kayıt, Bölüm 3.3 (K3, 7 Aralık): kamera modunda kırpışta ya da baş kalibrasyon
+# aralığı dışındayken tarayıcı örnek göndermez. Bu bekleme deneme süresine girer ama
+# kayıtta etiketi yoktur; ~30 Hz'lik `gaze` akışındaki bu süreden uzun aralıklar
+# toplanarak yaklaşık olarak ölçülür.
+GAZE_GAP_S = 0.2
+
+
+def gaze_gap_seconds(
+    times: Iterable[float], start: float, end: float, threshold: float = GAZE_GAP_S
+) -> float:
+    """``[start, end]`` içinde art arda iki bakış örneği arasındaki ``threshold``'dan
+    uzun aralıkların toplamı (sn). Pencerenin iki ucu da örnek gibi sayılır; böylece
+    pencerenin başında ya da sonunda örnek gelmeyen süre de boşluğa girer.
+
+    Boşluğun sebebi (kırpış, baş, yüz yok, kare kaybı) kayıtta yoktur; bu bir üst
+    sınırdır, sebeplere ayrılmaz.
+    """
+    points = [start, *sorted(t for t in times if start <= t <= end), end]
+    return sum(b - a for a, b in pairwise(points) if b - a > threshold)
 
 
 def _close_trial(
@@ -190,6 +215,12 @@ def _close_trial(
                 rank = int(value) if isinstance(value, int) else None
                 break
 
+    # Bakış boşluğu süreyle aynı pencerede ölçülür. Denemede hiç bakış örneği yoksa
+    # (fareyle tıklama, eski kayıt) ölçülemez sayılır.
+    gap = None
+    if duration is not None and trial.gaze_times:
+        gap = gaze_gap_seconds(trial.gaze_times, float(trial.selections[0]["t"]), float(end["t"]))
+
     target_ids = [str(selection.get("target_id", "")) for selection in trial.selections]
     return TrialResult(
         participant=participant,
@@ -211,6 +242,7 @@ def _close_trial(
         expands=trial.expands,
         candidate_rank=rank,
         source=source,
+        gaze_gap_s=gap,
     )
 
 
@@ -245,6 +277,8 @@ def extract_trials(
             current = _OpenTrial(start=event)
         elif current is None:
             continue
+        elif kind == "gaze":
+            current.gaze_times.append(float(event["t"]))
         elif kind == "selection":
             current.selections.append(event)
         elif kind == "speak":

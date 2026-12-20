@@ -8,6 +8,9 @@
  * Kullanıcı testi `?deney` adresiyle açılır. Deneyde koşul plandan gelir:
  * A'da yalnızca harf harf yazılır (aday listesi ve 'Tamamla' yok), B'de
  * kısaltma planın şemasıyla girilir ve şema seçicisi kilitlenir.
+ * "Deneyi başlat"tan önce aynı sayfada serbest deneme yapılabilir (klavye A
+ * gibi, kayıt yok; features/study/freePractice.ts): sayfa değişmediği için
+ * kamera kalibrasyonu korunur.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -15,17 +18,27 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CalibrationScreen, GazeHoldBanner } from '@/components/CalibrationScreen';
 import { CandidateList } from '@/components/CandidateList';
 import { GazeCursor } from '@/components/GazeCursor';
+import { ScreenSizeDialog } from '@/components/ScreenSizeDialog';
 import { StatusBar } from '@/components/StatusBar';
-import { StudyControls, StudyOverlay, StudyTarget } from '@/components/StudyPanel';
+import {
+  FreePracticeBanner,
+  StudyControls,
+  StudyOverlay,
+  StudyTarget,
+} from '@/components/StudyPanel';
 import { TargetTile } from '@/components/TargetTile';
 import {
   GRID_TOP,
+  KEY_SIZE,
   LETTER_GROUPS,
   buildTargets,
   currentWordTags,
   toggleSuffix,
   type KeyboardMode,
 } from '@/features/keyboard/layout';
+import { loadInches, saveInches, widthCmFromInches } from '@/features/gaze/screenSize';
+import type { ScreenSize } from '@/features/gaze/useWebcamGaze';
+import { canStartFreePractice } from '@/features/study/freePractice';
 import { useStudy } from '@/features/study/useStudy';
 import { useGazeSession } from '@/hooks/useGazeSession';
 import { useGazeSource } from '@/hooks/useGazeSource';
@@ -161,8 +174,12 @@ export default function App() {
   );
 
   const inStudy = study.phase !== 'idle';
+  // Serbest deneme yalnızca deney başlamadan sürer; başladığı an (ms) ya da null.
+  const [practiceStartedAt, setPracticeStartedAt] = useState<number | null>(null);
+  const practicing = studyEnabled && !inStudy && practiceStartedAt !== null;
   const condition = inStudy ? (block?.condition ?? null) : null;
-  const lettersOnly = condition === 'A';
+  // Serbest deneme A koşulu gibi: Tamamla ve aday listesi yok (yönerge 4.4b).
+  const lettersOnly = condition === 'A' || practicing;
   const activeScheme = condition === 'B' && block ? block.scheme : scheme;
   schemeRef.current = activeScheme;
   lettersOnlyRef.current = lettersOnly;
@@ -188,35 +205,75 @@ export default function App() {
 
   expandRef.current = handleExpand;
 
+  // Ekranın fiziksel genişliği: backend/.env'de cetvelle yazılan değer her zaman
+  // kazanır; yoksa kullanıcının seçtiği inçten hesaplanır (screenSize.ts).
+  const [screenInches, setScreenInches] = useState<number | null>(() => loadInches());
+  const [editingScreen, setEditingScreen] = useState(false);
+  const screen = useMemo((): ScreenSize | null => {
+    if (!state.screen) return null;
+    const { widthCm, distanceCm } = state.screen;
+    if (widthCm !== null) return { widthCm, widthSource: 'env', inches: null, distanceCm };
+    if (screenInches === null) return null;
+    return {
+      widthCm: widthCmFromInches(screenInches, window.screen.width, window.screen.height),
+      widthSource: 'user',
+      inches: screenInches,
+      distanceCm,
+    };
+  }, [state.screen, screenInches]);
+
   // Kaynağı sunucu seçer (ready.gaze_source, backend/.env GAZE_SOURCE; K5).
   // Kamera modunda kalibrasyon tarayıcıda tutulur (K1-a).
   const webcam = useGazeSource({
     kind: state.gazeSource === 'webcam' ? 'webcam' : 'mouse',
     onSample: ({ x, y, t, confidence }) => sendGaze(x, y, t, confidence),
     enabled: state.connection === 'open',
+    screen,
+    keySize: KEY_SIZE,
   });
   const webcamMode = webcam.phase !== 'off';
+  // Kamera modunda kalibrasyondan önce ekran boyutu sorulur (.env'de yoksa).
+  const askScreen =
+    webcamMode &&
+    webcam.phase === 'needs_calibration' &&
+    state.screen !== null &&
+    state.screen.widthCm === null &&
+    (screenInches === null || editingScreen);
+  const confirmScreen = useCallback((inches: number) => {
+    saveInches(inches);
+    setScreenInches(inches);
+    setEditingScreen(false);
+  }, []);
   // Kalibrasyon ekranı açıkken klavyede hiçbir şey seçilmemeli.
   const calibrating = webcamMode && webcam.phase !== 'live';
+  // Nokta toplanırken (kalibrasyon, doğrulama, ortalama) çalışan akış.
+  const collecting =
+    webcam.phase === 'calibrating' ||
+    webcam.phase === 'validating' ||
+    webcam.phase === 'recentering';
 
-  // Boşluk: ortala, K: yeniden kalibre et, Esc: kalibrasyonu bırak (?bakis ile aynı).
-  const { calibrate, recenter, cancel } = webcam;
+  // Boşluk: ortala, K: yeniden kalibre et, Esc: süren akışı bırak (?bakis ile aynı).
+  // Doğrulama sonucunda Enter: kabul et.
+  const { calibrate, recenter, cancel, accept } = webcam;
   useEffect(() => {
-    if (!webcamMode) return;
+    if (!webcamMode || askScreen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement) return;
       if (event.code === 'Space' && webcam.phase === 'live') {
         event.preventDefault();
         recenter();
-      } else if (event.key.toLowerCase() === 'k' && webcam.phase !== 'calibrating') {
+      } else if (event.key.toLowerCase() === 'k' && !collecting) {
         calibrate();
-      } else if (event.key === 'Escape' && calibrating) {
+      } else if (event.key === 'Escape' && collecting) {
         cancel();
+      } else if (event.key === 'Enter' && webcam.phase === 'validated') {
+        event.preventDefault();
+        accept();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [webcamMode, webcam.phase, calibrating, calibrate, recenter, cancel]);
+  }, [webcamMode, askScreen, webcam.phase, collecting, calibrate, recenter, cancel, accept]);
 
   // Etiketler bir dize olarak karşılaştırılır: her harfte yeni dizi
   // üretilirse hedefler gereksiz yere yeniden sunucuya gönderilir.
@@ -264,6 +321,18 @@ export default function App() {
     beginBlock();
   }, [restartTrial, beginBlock]);
 
+  const canPractice = canStartFreePractice(study.phase, webcam.phase);
+  const startPractice = useCallback(() => {
+    restartTrial();
+    setPracticeStartedAt(performance.now());
+  }, [restartTrial]);
+  // Bitince yazılanlar silinir: deneyin ilk cümlesi boş klavyeyle başlamalı.
+  const stopPractice = useCallback(() => {
+    restartTrial();
+    setSpoken([]);
+    setPracticeStartedAt(null);
+  }, [restartTrial]);
+
   const handleSkip = useCallback(() => {
     skip(abbreviationRef.current.trim());
     restartTrial();
@@ -276,7 +345,7 @@ export default function App() {
           state={state}
           scheme={activeScheme}
           onSchemeChange={setScheme}
-          schemeLocked={condition !== null}
+          schemeLocked={condition !== null || practicing}
         >
           {studyEnabled && (
             <StudyControls
@@ -286,10 +355,15 @@ export default function App() {
               error={state.lastError}
               onStart={start}
               onSkip={handleSkip}
+              practiceStartedAt={practicing ? practiceStartedAt : null}
+              canPractice={canPractice}
+              onStartPractice={startPractice}
+              onStopPractice={stopPractice}
             />
           )}
         </StatusBar>
 
+        {practicing && <FreePracticeBanner />}
         {block && trial && <StudyTarget study={study} block={block} trial={trial} />}
 
         {/* Kısaltma solda, adaylar sağda: adaylar üst alanın bütün yüksekliğini kullanır. */}
@@ -307,7 +381,7 @@ export default function App() {
                 `Grup: ${LETTER_GROUPS[activeGroup]?.join(' ')}`}
               {mode === 'suffixes' && 'Bu kelimenin ekleri hangileri? · bitince Bitti'}
             </p>
-            {!inStudy && spoken.length > 0 && (
+            {!inStudy && !practicing && spoken.length > 0 && (
               // Kısaltmanın altında durur; sağda dururken adayların üstüne biniyordu.
               // En yeni cümle en üstte, sığmayan eskiler gizlenir.
               <aside className="history" aria-label="Söylenen cümleler">
@@ -368,7 +442,20 @@ export default function App() {
             }
           />
           <GazeHoldBanner gaze={webcam} />
-          <CalibrationScreen gaze={webcam} />
+          <CalibrationScreen
+            gaze={webcam}
+            screen={screen}
+            onChangeScreen={
+              state.screen?.widthCm === null ? () => setEditingScreen(true) : undefined
+            }
+          />
+          {askScreen && (
+            <ScreenSizeDialog
+              initial={screenInches}
+              onConfirm={confirmScreen}
+              onCancel={screenInches !== null ? () => setEditingScreen(false) : undefined}
+            />
+          )}
         </>
       )}
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DwellTrial, parseGrid, pickTargets } from './dwellTrial';
+import { DwellTrial, FULL_SCREEN_AREA, gazeToTile, parseArea, parseGrid, pickTargets } from './dwellTrial';
 
 /** Bakışı ``tile``'da ``seconds`` boyunca 30 Hz tutar; son güncellemeyi döndürür. */
 function hold(trial: DwellTrial, tile: number, from: number, seconds: number) {
@@ -43,6 +43,34 @@ describe('parseGrid', () => {
   });
 });
 
+describe('parseArea', () => {
+  it('alan=uygulama yoksa tam ekran döner', () => {
+    expect(parseArea('?bakis')).toEqual(FULL_SCREEN_AREA);
+    expect(parseArea('?bakis&izgara=6x2')).toEqual(FULL_SCREEN_AREA);
+  });
+
+  it('alan=uygulama ana uygulamanın ızgara alanını döner', () => {
+    const area = parseArea('?bakis&alan=uygulama');
+    expect(area).not.toEqual(FULL_SCREEN_AREA);
+    expect(area.y).toBeGreaterThan(0);
+    expect(area.height).toBeLessThan(1);
+  });
+});
+
+describe('gazeToTile', () => {
+  it('tam ekranda hücreyi normal ızgara gibi hesaplar', () => {
+    expect(gazeToTile(0.1, 0.1, 4, 3, FULL_SCREEN_AREA)).toBe(0);
+    expect(gazeToTile(0.9, 0.9, 4, 3, FULL_SCREEN_AREA)).toBe(11);
+  });
+
+  it('daraltılmış alanda alan dışı bakış hiçbir hücreye düşmez', () => {
+    const area = { x: 0.25, y: 0.5, width: 0.5, height: 0.5 };
+    expect(gazeToTile(0.1, 0.1, 2, 2, area)).toBeNull();
+    expect(gazeToTile(0.3, 0.6, 2, 2, area)).toBe(0);
+    expect(gazeToTile(0.7, 0.9, 2, 2, area)).toBe(3);
+  });
+});
+
 describe('DwellTrial', () => {
   it('700 ms dolmadan seçmez, dolunca seçer', () => {
     const trial = new DwellTrial([3]);
@@ -72,6 +100,15 @@ describe('DwellTrial', () => {
     const { update } = hold(trial, 7, 0, 1);
     expect(update.selected).toMatchObject({ target: 3, selected: 7, correct: false });
     expect(trial.target).toBe(5);
+  });
+
+  it('ızgara dışına bakış (tile < 0) dwell\'e girmez', () => {
+    const trial = new DwellTrial([3]);
+    hold(trial, 3, 0, 0.5);
+    expect(trial.update(-1, 0.55).progress).toBe(0);
+    // dışarıdan dönünce dwell baştan başlar, biriken süre anında seçmez.
+    expect(hold(trial, 3, 0.6, 0.5).update.selected).toBeNull();
+    expect(hold(trial, 3, 1.1, 0.3).update.selected).not.toBeNull();
   });
 
   it('seçimden sonraki arada yeni seçim olmaz', () => {

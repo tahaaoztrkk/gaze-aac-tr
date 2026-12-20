@@ -16,12 +16,20 @@ import type {
   ServerStudyPlan,
 } from '@/types/messages';
 
+export interface ScreenInfo {
+  /** backend/.env SCREEN_WIDTH_CM (cetvelle); `null` ise ekran boyutu kullanıcıya sorulur. */
+  widthCm: number | null;
+  distanceCm: number;
+}
+
 export interface SessionState {
   connection: ConnectionState;
   sessionId: string | null;
   gazeSource: string | null;
   expanderProvider: string | null;
   dwellMs: number;
+  /** Ekranın fiziksel ölçüleri (backend/.env); kalibrasyon hatasını dereceye çevirmek için. */
+  screen: ScreenInfo | null;
   gaze: { x: number; y: number } | null;
   dwellTargetId: string | null;
   dwellProgress: number;
@@ -41,6 +49,7 @@ const INITIAL: SessionState = {
   gazeSource: null,
   expanderProvider: null,
   dwellMs: 700,
+  screen: null,
   gaze: null,
   dwellTargetId: null,
   dwellProgress: 0,
@@ -93,6 +102,10 @@ export function useGazeSession(
               gazeSource: message.gaze_source,
               expanderProvider: message.expander_provider,
               dwellMs: message.dwell_ms,
+              screen: {
+                widthCm: message.screen_width_cm ?? null,
+                distanceCm: message.screen_distance_cm,
+              },
             }));
             break;
 

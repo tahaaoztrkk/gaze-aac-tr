@@ -7,8 +7,9 @@
  * yazmaya başlamasın.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
+import { FREE_PRACTICE_MS, formatClock } from '@/features/study/freePractice';
 import type { StudyState } from '@/features/study/useStudy';
 import type { StudyBlock, StudyTrial } from '@/types/messages';
 
@@ -25,11 +26,41 @@ interface ControlsProps {
   error: string | null;
   onStart: (participantId: string) => void;
   onSkip: () => void;
+  /** Serbest deneme sürüyorsa başladığı an (`performance.now()`), yoksa null. */
+  practiceStartedAt: number | null;
+  /** Serbest deneme açılabilir mi (kamera modunda kalibrasyon kabul edilmiş olmalı). */
+  canPractice: boolean;
+  onStartPractice: () => void;
+  onStopPractice: () => void;
 }
 
 /** Durum çubuğundaki denetimler. */
-export function StudyControls({ study, block, connected, error, onStart, onSkip }: ControlsProps) {
+export function StudyControls({
+  study,
+  block,
+  connected,
+  error,
+  onStart,
+  onSkip,
+  practiceStartedAt,
+  canPractice,
+  onStartPractice,
+  onStopPractice,
+}: ControlsProps) {
   const [code, setCode] = useState('');
+
+  if (practiceStartedAt !== null) {
+    return (
+      <div className="study-controls">
+        <span>
+          Serbest deneme · <PracticeClock startedAt={practiceStartedAt} />
+        </span>
+        <button type="button" onClick={onStopPractice}>
+          Denemeyi bitir
+        </button>
+      </div>
+    );
+  }
 
   if (study.phase === 'idle' || (study.phase === 'starting' && error)) {
     return (
@@ -50,6 +81,16 @@ export function StudyControls({ study, block, connected, error, onStart, onSkip 
         <button type="submit" disabled={!connected}>
           Deneyi başlat
         </button>
+        {study.phase === 'idle' && (
+          <button
+            type="button"
+            onClick={onStartPractice}
+            disabled={!canPractice}
+            title={canPractice ? undefined : 'Önce kalibrasyonu tamamlayın'}
+          >
+            Serbest deneme
+          </button>
+        )}
       </form>
     );
   }
@@ -65,6 +106,35 @@ export function StudyControls({ study, block, connected, error, onStart, onSkip 
           Atla
         </button>
       )}
+    </div>
+  );
+}
+
+/**
+ * Geçen süre / 2:00. Süre dolunca deneme bitmez, yalnızca yazı değişir;
+ * bitirme kararı yürütenindir. Saniyede bir yalnızca bu bileşen yenilenir.
+ */
+function PracticeClock({ startedAt }: { startedAt: number }) {
+  const [now, setNow] = useState(() => performance.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(performance.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const elapsed = now - startedAt;
+  return (
+    <>
+      {formatClock(elapsed)} / {formatClock(FREE_PRACTICE_MS)}
+      {elapsed >= FREE_PRACTICE_MS && ' · süre doldu'}
+    </>
+  );
+}
+
+/** Serbest denemede ekranın tepesindeki açık etiket (yalnızca renkle değil, metinle). */
+export function FreePracticeBanner() {
+  return (
+    <div className="study-target study-target--practice">
+      <span className="study-target__meta">Serbest deneme</span>
+      <span className="study-target__text">Ölçülmüyor, alışmak için</span>
     </div>
   );
 }

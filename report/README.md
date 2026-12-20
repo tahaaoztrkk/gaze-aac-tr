@@ -1,29 +1,52 @@
-# Bitirme raporu (LaTeX)
+# Bitirme raporu (Word)
 
-Rapor İngilizce yazılır. **Tek kaynak bu klasördür** (Overleaf kullanılmıyor; 23 Kasım kararı).
+Rapor İngilizce yazılır ve bölümün resmî şablonundan kurulmuş **`rapor.docx`** dosyasıdır. Tek kaynak bu
+dosyadır (1 Aralık kararı; LaTeX taslağı bu dosyaya taşındı, eski hâli git geçmişinde).
+
+Şablon ve yazım kılavuzu: [Bilgisayar Mühendisliği, Bitirme Projesi sayfası](https://muhendislik.sivas.edu.tr/bilgisayar-muhendisligi-bolumu-bitirme-projesi)
+("Computer-Engineering-Graduation-Project-Writing-Guide" ve "-Report"). Kılavuzda yazmayan konularda APA 7 geçerlidir.
 
 ## Nasıl çalışıyoruz
 
-- Her bölüm ya da büyük değişiklik ayrı bir dalda yazılır ve PR'la `main`'e girer. Yorumlar PR'da satır satır yapılır.
-- Bölüm sahipleri: Yöntem, deney ve analiz → Polat; Sistem → ilgili kısmın sahibi (Berkay, Yusuf, Taha); Model, derlem ve Çalışma A → Taha.
-- `report/` altında bir dosyaya dokunan her PR'da GitHub Actions raporu derler (`.github/workflows/report.yml`). Derleme hatası
-  PR'ın "Checks" kısmında görünür.
+- `.docx` birleştirilemez: **aynı anda yalnızca bir kişi düzenler.** Düzenlemeye başlamadan ekip kanalına yaz, `main`'den
+  dal aç (`docs/rapor-...`), işin bitince PR aç ve birleşmesini bekle. Sonraki kişi güncel `main`'den başlar.
+- Gözden geçirme PR'da yapılır: CI'ın ürettiği PDF'e bakılır, yorumlar PR'a yazılır. Word'ün "Değişiklikleri İzle" özelliği
+  gerekirse kullanılabilir, ama PR'dan önce kabul edilip kapatılmalı.
+- Bölüm sahipleri: Yöntem, deney ve analiz → Polat; Sistem (3.1) → ilgili kısmın sahibi (Berkay, Yusuf, Taha);
+  Model, derlem ve Çalışma A → Taha. Polat bütün raporun editörüdür.
+
+## Bölüm yapısı (kılavuz 5.2)
+
+1. INTRODUCTION (alt başlık yok, düz metin) · 2. LITERATURE REVIEW · 3. MATERIALS AND METHODS (3.1 System, 3.2 Study A,
+3.3 Study B) · 4. FINDINGS AND DISCUSSION · 5. CONCLUSION AND RECOMMENDATIONS · REFERENCES · Ekler.
+
+## Biçim kuralları (kılavuzdan, Word'de stiller hazır)
+
+- Başlıklar yalnızca şablon stilleriyle: **Heading 1** (bölüm, BÜYÜK HARF), **Heading 2** (Her Kelimenin İlk Harfi Büyük),
+  **Heading 3** (yalnızca ilk harf büyük). Numaralar stilden gelir, elle yazılmaz.
+- Metin: Normal stil (Times New Roman 12, 1,5 satır). Üçüncü şahıs; "we", "I" kullanılmaz.
+- Tablo başlığı tablonun **üstüne** "Table" stiliyle, şekil başlığı şeklin **altına** "Figure" stiliyle; numara bölüme göre
+  (Table 3.1, Figure 4.2), sonda nokta yok. Listeler (LIST OF TABLES / FIGURES) bu stillerden kurulur.
+- Denklem numarası sağda parantezle, metinde "Eq. 3.2".
+- Kaynak gösterme yazar-yıl: (Wobbrock, 2007), (Demirkol and Şeneler, 2018), Cai et al. (2022). Kaynakça soyada göre
+  alfabetik, örnekler kılavuzun 6.3 bölümünde; dergi ve kitap adı italik, kısaltılmaz.
+- İçindekiler ve listeler alandır: kaydetmeden önce **Ctrl+A, F9** (ya da sağ tık → Alanı Güncelleştir).
+- Bölümler tek numaralı sayfada başlar (bölüm sonları hazır). Ön sayfalar romen, Giriş'ten itibaren 1, 2, 3.
+- Bitmemiş yerler **sarı vurgulu, kalın `[TODO: ...]`** ile işaretlenir. Teslimden önce PDF'te "TODO" araması sıfır olmalı.
+
+## Kaynaklar
+
+Bir kaynak, ekipten biri açıp kontrol ettikten sonra rapora girer; kim, ne zaman ve neye baktığı aşağıya yazılır.
+
+| Kaynak | Kontrol eden, tarih | Neye bakıldı |
+| --- | --- | --- |
+| Demirkol and Şeneler (2018), SUS-TR | Polat, 10 Kasım | Maddeler PDF'teki Tablo A2 ile karşılaştırıldı; cilt 11, sayı 3 DergiPark'taki gibi (PDF başlığı "Yıl: XI, Sayı: Eylül-2018"); DOI 10.29217/uujss.495 |
+| Wobbrock (2007), Measures of Text Entry Performance | Polat, 25 Kasım | Bölüm PDF'i (faculty.washington.edu/wobbrock/pubs/text-07.pdf): Denklem 3.1; kitap adı ve editörler (PDF s. 2), Morgan Kaufmann 2007 (s. 3); basılı sayfa 48 (PDF s. 5) – 74 (PDF s. 31), açılış sayfası numarasız, bölüm s. 47'de başlar |
+| Cai et al. (2022), Context-Aware Abbreviation Expansion | Polat, 25 Kasım | ACL Anthology PDF (2022.naacl-main.91): başlık ve altı yazar s. 1; özet: 64B parametre, 10 karaktere kadar >%70 tam genişletme, KSR ~%77; sayfa 1261–1275; DOI 10.18653/v1/2022.naacl-main.91 |
 
 ## PDF'i görmek
 
-PR sayfası → **Checks** → "Report PDF" → çalıştırma sayfasının altındaki **Artifacts** → `rapor-pdf` (zip içinde `main.pdf`;
-30 gün saklanır). Aynı sayfadaki özette kalan `\todo` sayısı yazar. `main`'deki son hâlin PDF'i için: Actions → Report PDF →
-en son `main` çalıştırması.
-
-## Kurallar
-
-- `references.bib`'e bir kaynak, ekipten biri kaynağı açıp kontrol ettikten sonra girer. Girişin üstüne kimin ve ne zaman
-  kontrol ettiği yazılır.
-- Yöntem ve hipotez metinleri `docs/hipotezler.md` (ön kayıt) ile aynı olmalı; fark varsa "Deviations" bölümünde açıklanır.
-- Bitmemiş yerler `\todo{...}` ile işaretlenir; teslimden önce PDF'te "TODO" araması sıfır sonuç vermeli.
-
-## Yerelde derleme
-
-```bash
-cd report && latexmk -pdf main.tex
-```
+PR sayfası → **Checks** → "Report PDF" → çalıştırma sayfasının altındaki **Artifacts** → `rapor-pdf` (30 gün saklanır).
+Özette kalan TODO sayısı yazar. Bu PDF LibreOffice ile üretilen bir **önizlemedir**: yazı tipi Times yerine eşdeğeri
+Liberation Serif'tir ve sayfa kırılımları Word'den biraz farklı olabilir. Teslim edilecek PDF Word'den "Farklı Kaydet → PDF"
+ile alınır.

@@ -60,16 +60,17 @@ frontend/src/
   features/keyboard/ layout.ts: 12 hücrelik ızgara, iki adımlı harf seçimi (grup → harf), S4 etiket satırı
   features/study/    useStudy (plan akışı), normalize.ts (sunucudaki normalize_sentence'ın eşi)
   features/gaze/     Tarayıcıda MediaPipe: camera, landmarker, useFaceTracking, features.ts
-                     (features.py'nin birebir eşi), gazeLinear.ts + dwellTrial.ts (?bakis denemesi),
-                     browserGaze.ts + useWebcamGaze.ts (ana uygulamanın tarayıcı içi bakış modeli)
+                     (features.py'nin birebir eşi), gazeLinear.ts, dwellTrial.ts (?bakis D denemesi),
+                     browserGaze.ts + useWebcamGaze.ts (TEK bakış motoru: ?bakis, ana sayfa, ?deney)
   types/             messages.generated.ts (ÜRETİLİR, elle düzenlenmez), messages.ts
 
-data/corpus/aac_sentences.jsonl   Elle derlenen ~2.900 cümle, 6 kategori (repoda)
+data/corpus/aac_sentences.jsonl   Elle derlenen ~3.200 cümle, 6 kategori (repoda)
 data/study/                       Kullanıcı testi cümleleri (sentences.json) ve anket şablonları
 data/processed/, data/sessions/, models/, results/*   Repoya girmez (.gitignore)
 docs/                             architecture, setup, ws-protocol (+ ws-schema.json), hipotezler, yönergeler
 notebooks/qlora_colab.ipynb       Colab'da ince ayar ve GGUF dışa aktarma
-report/                           LaTeX rapor (İngilizce; tek kaynak burası, PR'la yazılır; PDF CI'da derlenir)
+report/                           rapor.docx: bölüm şablonundan Word rapor (İngilizce; tek kaynak, aynı anda tek kişi
+                                  düzenler, PR'la girer; CI LibreOffice ile önizleme PDF'i üretir; kurallar report/README.md)
 ```
 
 ## Veri akışı
@@ -85,39 +86,123 @@ hesaplayıp girilenle karşılaştırır (geri kontrol), `top_k`'dan az geçerli
 aday kalırsa `EXPANDER_MAX_REFILLS` kadar yeniden ister ve `candidates` döner.
 Seslendirme tarayıcıda yapılır; `speak` mesajı yalnızca kayıt içindir.
 
-**Ana uygulama, kamera modu (`GAZE_SOURCE=webcam`; K1-a, kestirme yol).**
+**Ana uygulama, kamera modu (`GAZE_SOURCE=webcam`; K1-a, projenin kalıcı yolu).**
 App kaynağı `ready.gaze_source`'tan seçer (K5); sunucu bu ayarı yalnızca
 bildirir. MediaPipe FaceLandmarker tarayıcıda koşar (`features/gaze/`),
 `irisFeatures` (12 özniteliğin ilk 8'i + göz başına x·y çarpımı) çıkar.
 `useWebcamGaze` tam ekran kalibrasyonu yürütür (9 nokta baş sabit + 4 baş
 pozunda 5'er nokta), `browserGaze.ts` modeli kurar (StandardScaler + Ridge,
 köşe düzeltmesi, kırpış kapısı, baş aralığı, iki noktalı ortalama) ve
-tahmin edilen nokta mevcut `gaze` mesajıyla gider. Protokol değişmedi;
-yumuşatma yalnızca sunucuda yapılır (tarayıcıda ikinci kez yapılmaz).
+tahmin edilen nokta 5 karelik medyandan geçip mevcut `gaze` mesajıyla gider.
+Protokol değişmedi. Yumuşatma `?bakis`'teki sırayla yapılır: medyan tarayıcıda
+(`useWebcamGaze`), One Euro sunucuda (`GazeSmoother`; sunucuda medyan yok,
+One Euro tarayıcıda ikinci kez yapılmaz).
 Kırpışta, yüz yokken, baş aralık dışındayken ya da pencere boyutu
 kalibrasyondakinden farklıyken örnek gönderilmez ve neden ekrana yazılır.
-Kısayollar: Boşluk ortala, K yeniden kalibre et, Esc kalibrasyonu bırak.
-`browserGaze.ts`'deki sayılar ve kurallar `?bakis` (`GazeLive.tsx`) ile aynı
-tutulur; biri değişirse diğeri gözden geçirilir.
+Kısayollar: Boşluk ortala, K yeniden kalibre et, Esc süren akışı bırak,
+sonuç ekranında Enter kabul et.
 
-Eksikler: doğrulama noktaları ve derece cinsinden hata yok; kalibrasyon
-tarayıcı belleğinde olduğu için `?deney`'e geçiş (sayfa yenilenir) onu siler.
+**Tek bakış motoru (3 Aralık).** `?bakis` (`GazeLive.tsx`), ana sayfa ve
+`?deney` AYNI motoru kullanır: `useWebcamGaze.ts` (kalibrasyon akışı,
+zamanlamalar, baş pozu turları, Boşluk ile ortalama, kırpış/baş/pencere
+denetimi, medyan) + `browserGaze.ts` (model, köşe düzeltmesi, doğrulama, θ).
+Kalibrasyon ekranı da ortaktır (`CalibrationScreen`, `GazeHoldBanner`).
+Kalibrasyonla ilgili her düzeltme yalnızca bu dosyalarda yapılır; `?bakis`'te
+test edilir ve ana sayfaya ve `?deney`'e kendiliğinden geçer. Kopya yazılmaz.
+Sayfalara özgü olanlar kendi dosyalarında: `?bakis` tam ekran ızgara, imleç,
+One Euro (sunucusuz olduğu için), D dwell denemesi; doğrulama
+kapalı (`validate: false`). Ana uygulama: klavye, sunucuya `gaze`, doğrulama
+açık. (Önceden `GazeLive.tsx` kendi kopya kalibrasyonunu taşıyordu; ana
+uygulama onun ayrı bir yeniden yazımını kullanıyordu ve `?bakis`'teki
+düzeltmeler ana uygulamaya geçmiyordu.)
+
+**Kalibrasyon doğrulaması.** Model kurulunca modele girmeyen 6 doğrulama
+noktası (`VALIDATION_POINTS`, kalibrasyon noktalarına denk gelmez) gösterilir;
+`validationError` kare başına açısal hatanın ortalamasını (ön kayıt ölçütü),
+yatay/dikey ayrımını ve nokta başına hatayı `gaze_accuracy.py` ile aynı
+yöntemle hesaplar (cm/px = `SCREEN_WIDTH_CM` / `window.screen.width`). Sonuç
+ekranı hatayı θ ile karşılaştırır: θ = atan((k/2)/mesafe), k = tuşun kısa
+kenarı (`layout.ts` `KEY_SIZE`'dan hesaplanır; ön kayıt k'nın deney ekranında
+cetvelle doğrulanmasını ister). Deneme sayacı son kabulden beri sayar (en
+fazla 3: ilk + 2 yeniden); karar deneyi yürütenindir, arayüz zorlamaz.
+Ekran genişliği: tarayıcı fiziksel boyutu bilemez, sayfa komut da
+çalıştıramaz. `backend/.env`'de `SCREEN_WIDTH_CM` (cetvelle) yazılıysa
+`ready.screen_width_cm` ile gelir ve soru çıkmaz. Yoksa `null` gelir;
+kalibrasyondan önce `ScreenSizeDialog` köşegeni (inç) açılır listeden sorar,
+genişlik en-boy oranından hesaplanır ve `localStorage`'da saklanır
+(`features/gaze/screenSize.ts`). "Bilmiyorum" yardımı tarayıcıdan tespit
+edilen işletim sistemine göre kopyalanabilir komut (Windows PowerShell WMI,
+Linux EDID `/sys/class/drm/*/edid` + od/awk, kurulum gerekmez; ikisi de
+köşegeni inç yazar) ya da menü yolu (macOS: Bu Mac Hakkında) gösterir;
+sekmeler yalnızca Windows / macOS / Linux. Kurulum ve sonuç ekranında "Ekran: 16″ (siz seçtiniz)"
+yazar. Windows'tan sunucu tarafında otomatik okuma (eski `gaze/display.py`)
+kaldırıldı: sunucu başka bilgisayardaysa yanlış ekranı ölçüyordu. Mesafe
+`ready.screen_distance_cm` (45 cm, 18 Aralık kararıyla; yönergeyle sabit).
+
+Eksikler: doğrulama sonucu yalnızca ekranda; deney kaydına girmesi K4a
+(`calibration_sample.purpose: "validate"`) ile olacak. Kalibrasyon tarayıcı
+belleğinde olduğu için adres değişince (sayfa yenilenir) silinir; bu yüzden
+oturum baştan `?deney` adresiyle açılır ve serbest deneme de orada yapılır
+(aşağıda, Kullanıcı testi).
 İlk gerçek kamera denemesinde (26 Kasım, Yusuf) zincir uçtan uca çalıştı ama
 imleç dikeyde kayıyor (ör. "j k l m" yerine hemen altındaki "Boşluk"). Bu,
 10–13 Kasım ölçümlerindeki dikey hatayla uyumlu; ayrıca ana uygulamada ızgara
 ekranın yalnızca alt %62'sini kapladığı için (`layout.ts` `GRID_AREA`) tuşlar
 tam ekran `?bakis` ızgarasından ~%40 alçak. Izgara kararı ve θ bunu hesaba
-katmalı.
-Kalıcı yol (K1-b) `gaze_features` mesajı ve sunucudaki `GazeMapper`
-(`calibration_sample` / `calibration_fit` hazır) ile olacak; karar
-`docs/oneri-canli-bakis-mesaji.md` içinde bekliyor. `?bakis` sayfası
-sunucusuz, kendi doğrusal modeliyle çalışan bir deneme aracı olarak durur.
+katmalı. 27 Kasım'da aynı titreme `?bakis`'te de görüldü (alt sırada, ham y
+aralığı -0,10–1,52'ye kadar büyüyor). Muhtemel sebep `relativeIris`'teki
+`relY`'nin göz kapağı açıklığına bölünmesi: payda birkaç piksel ve aşağı
+bakınca küçülüyor. Berkay'a bırakıldı (öneri: göz genişliğine bölen ek
+öznitelik, `irisFeatures` içinde).
+2 Aralık'ta doğrulama ekranıyla ilk ölçüm (Yusuf, art arda 3 kalibrasyon,
+θ = 1,9°): ortalama 1,9 / 2,8 / 2,6°, yatay 1,3 / 1,1 / 1,5°, dikey
+1,2 / 2,5 / 1,8°. Sınırın altına yalnızca ilk deneme indi (kıl payı); hata
+farkını dikey belirliyor ve yeniden kalibrasyon iyileştirmedi (yorgunluk ya da
+baş pozu kayması olabilir). Berkay'ın #44'ü (kalibrasyon sonunda baş pozunu
+son ölçümle düzeltme) eski `GazeLive.tsx` kopyasına yazılmıştı; tek motora
+geçildikten sonra çakıştığı için kapatıldı ve `useWebcamGaze.ts`'in `calibrate`
+akışına taşındı: baş pozu turlarından sonra, model kurulur kurulmaz
+`RECENTER_POINTS`'e bakılarak `recenter()` ile aynı ölçüm+düzeltme bir kez
+daha, otomatik uygulanır (üç sayfaya birden geçer). Ana uygulamada son baş
+pozu turu "aşağı" ve hemen ardından doğrulama geliyor; bu adım onu telafi
+eder, ama dikey hatanın kendisini (ızgara/tuş boyutu kararı) çözmez — bkz.
+PR #28 (`docs/gaze-protokol`).
+Yusuf'un PR #28 cevabına göre (4 Aralık): uyuşmazlık ölçekte değil, tuş
+boyutunda (`browserGaze.ts`/`useWebcamGaze.ts` dokunulmaz); bunun yerine
+`?bakis`'in TEST ızgarası `&alan=uygulama` ile ana uygulamanın tuş alanına
+(`GRID_AREA`) daraltılabilir (`dwellTrial.ts` `parseArea`/`gazeToTile`; alan
+dışı bakış hiçbir hücreye düşmez) ve `&izgara=6x2` denenebilir (θ ≈ 2,6° vs
+4×3'ün ≈ 1,9°). Karar henüz verilmedi: `?bakis&alan=uygulama` (4×3) kişi
+başı 10 denemede ≥ 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir (bkz.
+PR #28'deki tam gerekçe).
+6 Aralık kararı (Berkay + Yusuf, `docs/oneri-canli-bakis-mesaji.md` K1–K5):
+K1-a bu projenin kalıcı yoludur. K1-b (`gaze_features` mesajı, eşlemenin
+sunucudaki `GazeMapper`'a geçmesi) yapılmadı, raporda gelecek çalışma olarak
+geçer. Sunucudaki `calibration_sample` / `calibration_fit` ve `GazeMapper`
+hiçbir sayfadan çağrılmıyor (ölü kod); testleri geçtiği için deneyden sonra
+temizlenecek. Öznitelik vektörü deney kaydına yazılmaz (K2g). Baş aralık
+dışı ve kırpış istemcide çözüldü (K3): o karelerde örnek gönderilmez, bu
+bekleme deneme süresine girer ama kayıtta ayrıca görünmez (raporda sınırlama
+olarak yazılacak). Doğrulama sonucunun kayda girmesi (K4a) Polat'ın cevabına
+bağlı. `?bakis` sayfası sunucusuz, ortak motorla çalışan bir deneme aracı
+olarak durur.
 
 **Kullanıcı testi (`?deney`).** `study_start` → sunucu katılımcı kodundan
 (K01, K02…; tek AB, çift BA) planı kurar ve `study_plan` döner →
 arayüz her cümle için `trial_start` / `trial_end` yollar. Her olay
 `data/sessions/<kod>/<tarih-saat>_<oturum>.jsonl` dosyasına satır tamponlu
-yazılır. Kullanıcı testi 4 kişilik ekiple yapıldığı için rapordaki analiz
+yazılır.
+Serbest deneme (yönerge 4.4b): `?deney`'de deney başlamadan "Serbest deneme"
+düğmesi (`StudyControls`; kamera modunda yalnızca kalibrasyon kabul
+edildikten sonra, fare modunda her zaman; `features/study/freePractice.ts`).
+Durum `App.tsx`'te (`practiceStartedAt`), `useStudy`'ye dokunmaz. Klavye A
+koşulundaki gibidir (`lettersOnly`: Tamamla, aday listesi yok, şema kilitli;
+harf, Boşluk, Sil, Seslendir var). Sunucuya `study_start` gitmez, kayıt
+dosyası açılmaz (`speak` gelse de `session.recorder` yok). Ekranda
+"Serbest deneme · Ölçülmüyor" etiketi ve geçen süre / 2:00; süre dolunca
+kendiliğinden bitmez, yürüten "Denemeyi bitir"e basar (klavye ve söylenenler
+temizlenir). Sayfa değişmediği için kalibrasyon korunur.
+Kullanıcı testi 4 kişilik ekiple yapıldığı için rapordaki analiz
 betimseldir: `python -m gaze_aac.evaluation.study_descriptive --survey <anket.csv>`
 (ön kayıt Bölüm 3.3). `gaze_aac.evaluation.study` cümle ayrıntısını ve p
 değerlerini üretir; o p değerleri rapora konmaz.
@@ -139,7 +224,7 @@ Backend (`backend/` içinden, sanal ortam etkin):
 pip install -e ".[dev]"            # [gaze] MediaPipe/OpenCV, [llm] torch/transformers/peft
 cp .env.example .env               # Windows: copy
 uvicorn gaze_aac.main:app --reload --port 8010
-pytest                             # ~311 test
+pytest                             # ~348 test
 ruff check src tests && ruff format src tests
 mypy src                           # strict
 python -m gaze_aac.data.build_corpus

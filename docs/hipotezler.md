@@ -292,21 +292,25 @@ betimsel raporlanır. Gerekçe: dışlamak örneklemi daraltır. Gözlük camı 
 **Kalibrasyon:** Doğrulama hatası eşiği aşarsa en fazla **2 kez** yeniden kalibrasyon yapılır. Üçüncüde de aşarsa katılımcı **her
 iki koşuldan** dışlanır (denek içi tasarımda tek koşulda tutulamaz).
 
-**Eşik (karar, 21 Kasım; 8 Kasım'daki sabit 2,5°'nin yerine):** Eşik, kullanılan ızgaradaki bir tuşun boyutundan türetilir:
+**Eşik (karar, 21 Kasım; 8 Kasım'daki sabit 2,5°'nin yerine; mesafe 18 Aralık'ta 45 cm'e güncellendi, aşağıdaki değişiklik günlüğüne bakın):** Eşik, kullanılan ızgaradaki bir tuşun boyutundan türetilir:
 
-> **θ = atan( (k / 2) / 60 cm )**, k = tuşun kısa kenarı (cm), deney ekranında cetvelle ölçülür.
+> **θ = atan( (k / 2) / 45 cm )**, k = tuşun kısa kenarı (cm), deney ekranında cetvelle ölçülür.
 
 Izgara, Berkay ve Yusuf'un karar belgesindeki ölçüm kuralıyla seçilir (`docs/oneri-canli-bakis-mesaji.md`, Bölüm 3; PR #28).
 θ 0,1°'ye yuvarlanır ve ızgara seçilince değişiklik günlüğüne "formülden hesaplandı" diye yazılır; bu bir sapma sayılmaz.
 Izgara seçilip θ yazılmadan hiçbir K oturumu başlamaz.
 Gerekçe: Katılımcı, sistemi kullanamadığı için dışlanmalı; kullanılabilirliği de tuşun boyutu belirler. Bakış hatası tuşun yarı
 boyunu aşınca bakış ortalamada tuşun dışına düşer ve ölçülen WPM sistemi değil kalibrasyonu yansıtır. Sabit 2,5° bu ilişkiyi yok
-sayıyordu: 4×3 ızgarada (tuşun yarı yüksekliği ≈ 1,9 cm) formül ≈ 1,8° verir, ekip ölçümleri ise 1,8–4,5° (Taha, 13 Kasım;
-tek kişi). Daha büyük tuşlar seçilirse eşik kendiliğinden gevşer.
+sayıyordu: 4×3 ızgarada (tuşun yarı yüksekliği ≈ 1,9 cm) formül 60 cm'de ≈ 1,8°, 45 cm'de ≈ 2,4° verir; ekip ölçümleri 60 cm'de
+1,8–4,5° idi (Taha, 13 Kasım; tek kişi). Daha büyük tuşlar seçilirse eşik kendiliğinden gevşer.
+**Mesafe eşiği ekranda gevşetmez (20 Aralık):** Hata da θ da aynı mesafeyle dereceye çevrilir; küçük açılarda kural, ekrandaki
+bakış hatasının tuşun yarı boyundan (k/2) küçük olmasına denktir ve mesafeden bağımsızdır. 45 cm'de θ'nın derece olarak büyümesi
+tek başına kimseyi içeri almaz; 45 cm'deki iyileşme ancak takibin kendisi iyileştiyse (yüz kamerada daha büyük) gerçektir. Bu
+yüzden kalibrasyon hatası raporda derecenin yanında ekrandaki santimetre olarak da verilir.
 **Not (28 Kasım, açık soru):** k, deneyin yapılacağı ekranda **ana uygulamadaki** tuştan ölçülür, `?bakis`'ten değil: ana
 uygulamada ızgara ekranın alt %62'sini kapladığı için (`layout.ts`, `GRID_AREA`; PR #42) tuş yüksekliği ekran yüksekliğinin
-≈ 0,199'u, `?bakis`'te 1/3'ü. 16:9 ekranda hesapla (ölçülmedi): 14" → θ ≈ 1,7°, 15,6" → ≈ 1,8°, 24" → ≈ 2,8°. Yukarıdaki
-1,9 cm örneği 15,6" ekrandaki ana uygulamayla uyumlu. Eşik ekip ölçümlerinin alt ucunda kaldığı için ön kayıt, ekran / ızgara
+≈ 0,199'u, `?bakis`'te 1/3'ü. 16:9 ekranda hesapla (ölçülmedi), 60 cm → 45 cm: 14" → θ ≈ 1,7° → 2,2°, 15,6" → ≈ 1,8° → 2,5°,
+24" → ≈ 2,8° → 3,8°. Yukarıdaki 1,9 cm örneği 15,6" ekrandaki ana uygulamayla uyumlu. Eşik ekip ölçümlerinin alt ucunda kaldığı için ön kayıt, ekran / ızgara
 alanı ya da kural ekiple konuşulmadan kilitlenmez.
 **Nasıl karar verilecek (5 Aralık):** Ekran ve eşik, ölçümden önce yazılmış bir kuralla seçilir: dört ekip üyesinin `P` kodlu
 kalibrasyon provası ve karar kuralı `docs/oturum-yonergesi.md` Bölüm 8.1'de. 9 Aralık: aynı gün önce ızgara (PR #28'in
@@ -347,3 +351,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-05 | 5 | Ekran ve θ kararının nasıl verileceği yazıldı: 4 kişilik kalibrasyon provası ve önceden yazılmış karar kuralı (yönerge 8.1) | #51 ölçümünde 3 denemenin 2'si θ = 1,9°'yi aştı | Evet (katılımcı verisi yok; kalibrasyon ölçümü sonuç ölçütü değil) |
 | 2026-12-07 | 3.3 | Bakış boşluğu payı betimsel olarak eklendi (200 ms'den uzun `gaze` aralıkları, deneme süresinin yüzdesi); `wpm` düzeltilmez | K3 kararı (6 Aralık, PR #28): kırpış ve baş aralık dışı istemcide çözüldü, bekleme süresi deneme süresine giriyor ama kayıtta etiketsiz | Evet (katılımcı verisi yok) |
 | 2026-12-09 | 5 | Ölçüm günü: önce ızgara (#28 kuralı), sonra θ (yönerge 8.1) aynı gün; kalibrasyon sonucu 11 Aralık'a kadar kayda yazılmazsa not formu tek kaynak, iki kişi ayrı girer | İki karar kuralı ayrı yazılmıştı ve biri diğerinin girdisi; K4a'nın sahibi yok | Evet (katılımcı verisi yok) |
+| 2026-12-18 | 4, 5 | Göz–ekran mesafesi 60 cm'den **45 cm**'e düşürüldü (θ formülü ve `docs/oturum-yonergesi.md`, `docs/olcum-yonergesi-goz.md` buna göre güncellendi; kod: `backend/.env`, `SCREEN_DISTANCE_CM` varsayılanı, `?bakis` sabiti) | Ekibin 45 cm sabit kalibrasyon denemelerinde (F, H) dikey hata eşiğin altına iniyor; 60 cm'deki denemelerde (1,2,3,A,C) dikey hata sistematik olarak baskın çıkıyordu (bkz. proje içi dikey-hata notları) | Evet (katılımcı verisi yok; yalnızca ekibin kendi göz takibi ölçümleri görüldü) |

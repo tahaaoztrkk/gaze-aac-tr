@@ -12,7 +12,7 @@ ezber değil gerçek hata çıkar.
 
 Kullanım (backend klasöründen)::
 
-    python -m gaze_aac.evaluation.gaze_accuracy olcum-*.json --screen-cm 34.5 --distance-cm 60
+    python -m gaze_aac.evaluation.gaze_accuracy olcum-*.json --screen-cm 34.5 --distance-cm 45
 
 Ekran genişliği ve mesafe dereceye çevirmek için gerekir; kayıtta yoktur.
 Mesafeyi ölçüm sırasında cetvelle ölçüp not edin.
@@ -336,7 +336,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("files", nargs="+", type=Path, help="?olcum'dan indirilen JSON dosyaları")
     parser.add_argument("--screen-cm", type=float, default=34.5, help="ekranın fiziksel genişliği")
-    parser.add_argument("--distance-cm", type=float, default=60.0, help="göz–ekran mesafesi")
+    parser.add_argument("--distance-cm", type=float, default=45.0, help="göz–ekran mesafesi")
     parser.add_argument("--out", type=Path, help="raporu Markdown dosyasına da yaz")
     args = parser.parse_args(argv)
 

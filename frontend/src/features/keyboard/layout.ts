@@ -85,12 +85,25 @@ export function toggleSuffix(abbreviation: string, tag: string): string {
 export const GRID_COLUMNS = 4;
 export const GRID_ROWS = 3;
 
-/** Izgaranın ekranda kapladığı alan (normalize). Üstteki üçte bir metin için. */
-const GRID_AREA = { x: 0.02, y: 0.36, width: 0.96, height: 0.62 } as const;
+/**
+ * Izgaranın ekranda kapladığı alan (normalize). Üstteki üçte bir metin için.
+ * `?bakis&alan=uygulama` bu dikdörtgeni test ızgarasına da uygular (PR #28,
+ * dikey hata ana uygulamadaki alçak tuşla aynı büyüklükte ölçülsün diye).
+ */
+export const GRID_AREA = { x: 0.02, y: 0.36, width: 0.96, height: 0.62 } as const;
 
 /** Izgaranın üst kenarı. Üstteki alan (durum, kısaltma, adaylar) bunun altına taşmaz. */
 export const GRID_TOP = GRID_AREA.y;
 const GAP = 0.008;
+
+/**
+ * Bir tuşun normalize boyutu (pencereye göre). Kalibrasyon eşiği θ tuşun
+ * kısa kenarından hesaplanır (docs/hipotezler.md); ızgara değişirse θ da değişir.
+ */
+export const KEY_SIZE = {
+  width: GRID_AREA.width / GRID_COLUMNS - GAP,
+  height: GRID_AREA.height / GRID_ROWS - GAP,
+} as const;
 
 export type KeyboardMode = 'groups' | 'letters' | 'suffixes';
 

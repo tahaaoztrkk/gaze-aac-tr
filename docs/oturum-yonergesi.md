@@ -48,7 +48,7 @@ sistemin koda göre belirlediği koşul sırası olmalı.
 
 **Ortam**
 - [ ] Oda: perde kapalı ya da ışık sabit; ekranın arkasında pencere yok, yüzde güçlü gölge yok.
-- [ ] Çene desteği takılı; göz–ekran mesafesi **60 cm**, şerit metreyle ölçüldü.
+- [ ] Çene desteği takılı; göz–ekran mesafesi **45 cm** (18 Aralık kararı, ön kayıt: docs/hipotezler.md), şerit metreyle ölçüldü.
 - [ ] Harici 1080p kamera ekranın üst ortasında, sabit.
 - [ ] Bilgisayar prize takılı; bildirimler, güncellemeler ve diğer uygulamalar kapalı (GPU belleği sınırlı).
 
@@ -132,7 +132,7 @@ engellemez; karar deneyi yürütenindir ve aşağıdaki kurala göre verilir.
       » "Sistem bugün sizin gözünüzü yeterince doğru izleyemedi; bu sizinle değil, sistemle ilgili. Katkınız için teşekkür ederiz."
       Katılımcı **her iki koşuldan** dışlanır, nedeni not formuna yazılır. Yerine kimse alınmaz;
       A→B / B→A dengesi bozulursa raporda belirtilir.
-      *Eşik: θ = atan((k/2) / 60 cm), k = seçilen ızgarada tuşun kısa kenarı (ön kayıt Bölüm 5). Değeri: ___° (ızgara seçilince
+      *Eşik: θ = atan((k/2) / 45 cm), k = seçilen ızgarada tuşun kısa kenarı (ön kayıt Bölüm 5). Değeri: ___° (ızgara seçilince
       yazılır; yazılmadan K oturumu başlamaz).*
 
 ### 4.4b Serbest deneme (2 dk)
@@ -287,7 +287,7 @@ Amaç: Deneyden önce ızgarayı (tuş boyutu, PR #28) ve ekranla dışlama eşi
 bağlı: ızgara k'yı, k da θ'yı belirler. Bu yüzden ikisi **aynı gün, bu sırayla** yapılır. Bu günde **cümle yazılmaz**, deney
 cümleleri ve sonuç ölçütleri (WPM, düzeltme, SUS) görülmez. Kişi başı yaklaşık 20 dakika, dört ekip üyesi `P01`–`P04`.
 
-Düzen asıl oturumdaki gibi: çene desteği, 60 cm, harici kamera, `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
+Düzen asıl oturumdaki gibi: çene desteği, **45 cm** (18 Aralık kararı), harici kamera, `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
 
 **Adım 1 — Izgara (#28'deki kural, Berkay + Yusuf).** `?bakis&alan=uygulama` (4×3, ana uygulamanın tuş alanı) ile kişi başı
 10 deneme. Gerekirse `?bakis&izgara=6x2&alan=uygulama` ile 10 deneme daha.
@@ -300,7 +300,7 @@ Düzen asıl oturumdaki gibi: çene desteği, 60 cm, harici kamera, `GAZE_SOURCE
 | P04 | | |
 
 Kural: 4×3'te **herkes** en az 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir ve `layout.ts`'i Yusuf çevirir. Seçilen ızgarada
-tuşun kısa kenarı (k) deney ekranında cetvelle ölçülür ve θ = atan((k/2)/60 cm) hesaplanır. (`?bakis` kalibrasyon hatasını
+tuşun kısa kenarı (k) deney ekranında cetvelle ölçülür ve θ = atan((k/2)/45 cm) hesaplanır. (`?bakis` kalibrasyon hatasını
 ölçmez, `validate: false`; hata Adım 2'de ölçülür.)
 
 **Adım 2 — θ ve ekran (bu yönergenin 5 Aralık kuralı).** Adım 1'de seçilen ızgarayla `?deney` sayfasında kalibrasyon. Asıl

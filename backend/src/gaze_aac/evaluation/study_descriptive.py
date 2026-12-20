@@ -9,7 +9,10 @@ p değeri raporlanmaz. Bu modül ön kayıttaki betimsel tabloları üretir:
   verilerek hesaplanır, çünkü atlanan cümleleri ortalamadan çıkarmak yavaş
   koşulu olduğundan hızlı gösterir;
 - koşul başına ortalama, en küçük ve en büyük değer; kaç katılımcının
-  B'de daha hızlı olduğu.
+  B'de daha hızlı olduğu;
+- bakış boşluğu payı: deneme süresinin ne kadarında tarayıcıdan bakış örneği
+  gelmedi (kırpış, baş aralık dışı; ``study.GAZE_GAP_S``). WPM bundan
+  düzeltilmez, yalnızca raporlanır.
 
     python -m gaze_aac.evaluation.study_descriptive --survey data/sessions/anket.csv
 
@@ -56,6 +59,7 @@ class ConditionResult:
     corrections: float | None
     counted: int
     skipped: int
+    gaze_gap_share: float | None = None
 
 
 def condition_result(
@@ -68,12 +72,18 @@ def condition_result(
 
     wpm = [value for value in (trial.wpm for trial in counted) if value is not None]
     penalized = wpm + [words_per_minute(trial.target, skip_penalty_s) for trial in skipped]
+
+    # Bakış boşluğu payı = boşlukların toplamı / sürelerin toplamı (sayılan cümleler).
+    with_gap = [t for t in counted if t.gaze_gap_s is not None and t.duration_s]
+    total = sum(t.duration_s or 0.0 for t in with_gap)
+    gap_share = sum(t.gaze_gap_s or 0.0 for t in with_gap) / total if total else None
     return ConditionResult(
         wpm=_mean(wpm),
         wpm_penalized=_mean(penalized),
         corrections=_mean([float(trial.corrections) for trial in counted]),
         counted=len(counted),
         skipped=len(skipped),
+        gaze_gap_share=gap_share,
     )
 
 
@@ -122,6 +132,12 @@ def participant_table(
                 "cumle_B": b.counted,
                 "atlanan_A": a.skipped,
                 "atlanan_B": b.skipped,
+                "bosluk_yuzde_A": _round(
+                    None if a.gaze_gap_share is None else 100 * a.gaze_gap_share, 1
+                ),
+                "bosluk_yuzde_B": _round(
+                    None if b.gaze_gap_share is None else 100 * b.gaze_gap_share, 1
+                ),
                 "sus": _round(sus.get(participant), 1),
                 "kalibrasyon_deg": _round(calibration.get(participant)),
             }
@@ -134,6 +150,7 @@ SUMMARY_MEASURES = (
     ("wpm180", "WPM (atlananlara 180 sn)"),
     ("duzeltme", "Cümle başına düzeltme"),
     ("atlanan", "Atlanan cümle"),
+    ("bosluk_yuzde", "Bakış boşluğu (% süre)"),
 )
 
 

@@ -7,7 +7,14 @@ from pathlib import Path
 import pytest
 
 from gaze_aac.evaluation.metrics import words_per_minute
-from gaze_aac.evaluation.study import SessionInfo, SurveyResult, TrialResult, load_study
+from gaze_aac.evaluation.study import (
+    SessionInfo,
+    SurveyResult,
+    TrialResult,
+    extract_trials,
+    gaze_gap_seconds,
+    load_study,
+)
 from gaze_aac.evaluation.study_descriptive import (
     condition_result,
     condition_summary,
@@ -189,3 +196,52 @@ class TestEndToEnd:
     def test_no_sessions(self, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
         main(["--sessions", str(tmp_path)])
         assert "K kodlu kayıt yok" in capsys.readouterr().out
+
+
+class TestGazeGap:
+    """Ön kayıt 3.3 (K3): kırpış ya da baş yüzünden bakış örneği gelmeyen süre."""
+
+    def test_only_intervals_longer_than_threshold(self) -> None:
+        # 30 Hz akış, ortada 0,5 sn ve 0,15 sn'lik iki kesinti.
+        times = [i / 30 for i in range(31)]  # 0..1 sn
+        times += [1.5 + i / 30 for i in range(16)]  # 0,5 sn kesinti -> sayılır
+        times += [2.15 + i / 30 for i in range(10)]  # ~0,15 sn kesinti -> sayılmaz
+        gap = gaze_gap_seconds(times, 0.0, times[-1])
+        assert gap == pytest.approx(0.5)
+
+    def test_window_edges_count(self) -> None:
+        # Pencerenin başında 1 sn hiç örnek yok.
+        times = [1.0 + i / 30 for i in range(31)]
+        assert gaze_gap_seconds(times, 0.0, 2.0) == pytest.approx(1.0)
+        # Hiç örnek yoksa bütün pencere boşluktur.
+        assert gaze_gap_seconds([], 0.0, 3.0) == pytest.approx(3.0)
+
+    def test_extracted_from_session_and_shared_by_condition(self) -> None:
+        events = _trial_events(
+            0,
+            0,
+            "A",
+            TARGET,
+            start=0.0,
+            selections=["g1", "l1"],
+            seconds=10.0,
+            spoken=[(TARGET, None)],
+        )
+        first = next(float(e["t"]) for e in events if e["event"] == "selection")
+        # Ölçülen 10 sn boyunca 30 Hz bakış, ortada 2 sn kesinti.
+        gaze = [first + i / 30 for i in range(301) if not 4.0 <= i / 30 < 6.0]
+        events += [{"t": t, "event": "gaze", "x": 0.5, "y": 0.5} for t in gaze]
+        events.sort(key=lambda e: float(e["t"]))
+
+        trials, _ = extract_trials(events, "K01")
+        assert trials[0].gaze_gap_s == pytest.approx(2.0, abs=0.05)
+        share = condition_result(trials).gaze_gap_share
+        assert share == pytest.approx(0.2, abs=0.01)
+
+    def test_no_gaze_events_means_unknown(self) -> None:
+        events = _trial_events(
+            0, 0, "A", TARGET, start=0.0, selections=["g1"], seconds=5.0, spoken=[(TARGET, None)]
+        )
+        trials, _ = extract_trials(events, "K01")
+        assert trials[0].gaze_gap_s is None
+        assert condition_result(trials).gaze_gap_share is None

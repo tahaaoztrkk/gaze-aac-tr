@@ -12,7 +12,7 @@ modül iki kaba ama güvenli kural uygular:
    almış bir *isimse* cümle yarım kalmıştır ("... ilacını."). Zamirler
    ("Bağışla beni.") ve sıfat kökenliler ("ayın kaçı?") muaftır.
 
-Derlemin 2.907 cümlesinde bu kurallar hiçbir cümleyi atmıyor (derlem
+Derlemin 3.207 cümlesinde bu kurallar hiçbir cümleyi atmıyor (derlem
 kelimeleri serbest olduğu için 1. kural, muafiyetlerle 2. kural).
 
 "Salyamı içemiyorum." gibi dilbilgisi doğru ama anlamca garip adayları bu
