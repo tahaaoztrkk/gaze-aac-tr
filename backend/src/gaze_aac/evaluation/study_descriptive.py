@@ -212,6 +212,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--sessions", type=Path, default=settings.sessions_dir)
     parser.add_argument("--survey", type=Path, default=None, help="anket.csv (SUS için)")
+    parser.add_argument(
+        "--calibration",
+        type=Path,
+        default=None,
+        help="kalibrasyon not formu CSV'si (çift girişle denetlenmiş kopya)",
+    )
     parser.add_argument("--out", type=Path, default=None, help="Varsayılan: <sessions>/analiz")
     parser.add_argument("--skip-penalty", type=float, default=SKIP_PENALTY_S)
     args = parser.parse_args(argv)
@@ -228,6 +234,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     write_rows(rows, out / "katilimci_tablosu.csv")
     write_rows(summary, out / "kosul_ozeti.csv")
+    if args.calibration:
+        from .calibration_log import calibration_table, load_calibration, write_table
+
+        calibration = calibration_table(load_calibration(args.calibration))
+        write_table(calibration, out / "kalibrasyon_tablosu.csv")
+        print("Kalibrasyon\n\n" + _markdown(calibration) + "\n")
 
     faster, n = faster_with_b(rows)
     faster180, n180 = faster_with_b(rows, "wpm180")
