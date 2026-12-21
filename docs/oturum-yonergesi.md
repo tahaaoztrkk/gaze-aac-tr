@@ -210,9 +210,13 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 ## 6. Oturumdan sonra (10 dk)
 
 - [ ] `data/sessions/<kod>/` altında kayıt dosyası var ve boş değil.
-- [ ] Anket ve demografi yanıtları **iki kez** girildi: önce `anket_giris1.csv` / `katilimcilar_giris1.csv`, en az bir saat sonra
-      kâğıda yeniden bakarak `..._giris2.csv` (satır sırası aynı). İki dosya `diff` ile karşılaştırıldı; her fark kâğıttan
-      düzeltildi, ardından dosya `anket.csv` / `katilimcilar.csv` olarak kaydedildi.
+- [ ] Anket, demografi ve **kalibrasyon** (not formundaki her deneme; şablon `data/study/kalibrasyon_sablonu.csv`) değerleri
+      **iki kez** girildi: önce `..._giris1.csv`, en az bir saat sonra kâğıda yeniden bakarak `..._giris2.csv`. Mümkünse ikinci
+      girişi başka bir ekip üyesi yapar. İki dosya karşılaştırıldı, her fark kâğıttan düzeltildi, ardından `anket.csv` /
+      `katilimcilar.csv` / `kalibrasyon.csv` olarak kaydedildi:
+      `python -m gaze_aac.evaluation.double_entry anket_giris1.csv anket_giris2.csv --key katilimci`
+      `python -m gaze_aac.evaluation.double_entry kalibrasyon_giris1.csv kalibrasyon_giris2.csv --key katilimci,kalibrasyon,deneme`
+      (PR #67; "Fark yok" yazana kadar.)
 - [ ] Kâğıt formlar kodla etiketlenip kilitli bir yerde saklandı.
 - [ ] Not formundaki olağan dışı her durum (atlama, çökme, yeniden kalibrasyon, dışlama) aynı gün ekip kanalına yazıldı.
 - [ ] Dışlama kararları **ön kayıttaki kurallara göre** verildi; kural dışında hiçbir katılımcı ya da cümle çıkarılmadı.
