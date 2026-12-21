@@ -248,7 +248,7 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
 ## 4. Deney tasarımı (`study/protocol.py`)
 
 - **Koşullar:** A harf harf (aynı arayüz, aynı ızgara, dil modeli yok), B kısaltma + aday listesi (S1). Dwell süresi iki koşulda da
-  **700 ms** (`DWELL_MS`), hedef boyutu, kamera ve çene desteği aynı.
+  **700 ms** (`DWELL_MS`), hedef boyutu, kamera (dizüstünün kendi kamerası) ve baş sabitleme düzeni aynı (21 Aralık; `docs/oturum-yonergesi.md` 3).
 - **B'nin aday listesi (karar, 1 Aralık):** Adayları yalnızca ince ayarlı model üretir. Ana uygulamadaki derlem önerileri
   (`phrasebook.py`, eğitim kümesinden en fazla 2 hazır cümle listenin başına) deney ve provalarda **kapalıdır**:
   `EXPANDER_PHRASEBOOK_SLOTS=0`. Gerekçe: deney cümleleri bilerek derlemin dışında tutulduğu için bu yerler deneyde hiçbir
@@ -326,6 +326,13 @@ alanı ya da kural ekiple konuşulmadan kilitlenmez.
 kalibrasyon provası ve karar kuralı `docs/oturum-yonergesi.md` Bölüm 8.1'de. 9 Aralık: aynı gün önce ızgara (PR #28'in
 4×3 / 6×2 kuralı), sonra seçilen ızgarayla θ sınanır; ızgara k'yı, k da θ'yı belirlediği için sıra budur. Yusuf'un 2 Aralık ölçümünde (dizüstü, θ = 1,9°)
 3 denemenin 2'si eşiği aştı; hatanın çoğu dikeydi (PR #51).
+**Düzen ve yedek kural (21 Aralık, ölçümden önce):** Harici kamera, çene desteği ve harici monitör bulunamadı. Ölçüm günü ve
+K oturumları **demo dizüstünün kendi kamerasıyla** ve basit bir baş sabitleme düzeniyle yapılır (tekerleksiz sandalye, bantla
+işaretlenmiş 45 cm, kitaplardan çene dayanağı; ayrıntı `docs/oturum-yonergesi.md` 3). Monitör olmadığı için 8.1'deki
+"dizüstü tutmazsa monitör" adımı düşer. Yerine: dizüstünde 4 kişiden en az 3'ü θ'nın altına inerse yukarıdaki dışlama kuralı K
+oturumlarında aynen uygulanır. İnemezse K oturumlarında **kimse dışlanmaz**; kişi başı kabul edilen kalibrasyon hatası (derece ve
+ekranda cm) sonuçların yanında verilir ve raporun sınırlılıklarında yazılır. Gerekçe: Çalışma B dört ekip üyesiyle betimseldir;
+iki kişi dışlanırsa A→B ve B→A sıralarından birer kişi kalır ve geriye karşılaştırılacak bir şey kalmaz.
 `study.py` dışlamayı şu an uygulamıyor; analizden önce eklenecek ya da elle uygulanıp gerekçesiyle raporlanacak.
 
 **Diğer kurallar:**
@@ -363,3 +370,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-09 | 5 | Ölçüm günü: önce ızgara (#28 kuralı), sonra θ (yönerge 8.1) aynı gün; kalibrasyon sonucu 11 Aralık'a kadar kayda yazılmazsa not formu tek kaynak, iki kişi ayrı girer | İki karar kuralı ayrı yazılmıştı ve biri diğerinin girdisi; K4a'nın sahibi yok | Evet (katılımcı verisi yok) |
 | 2026-12-18 | 4, 5 | Göz–ekran mesafesi 60 cm'den **45 cm**'e düşürüldü (θ formülü ve `docs/oturum-yonergesi.md`, `docs/olcum-yonergesi-goz.md` buna göre güncellendi; kod: `backend/.env`, `SCREEN_DISTANCE_CM` varsayılanı, `?bakis` sabiti) | Ekibin 45 cm sabit kalibrasyon denemelerinde (F, H) dikey hata eşiğin altına iniyor; 60 cm'deki denemelerde (1,2,3,A,C) dikey hata sistematik olarak baskın çıkıyordu (bkz. proje içi dikey-hata notları) | Evet (katılımcı verisi yok; yalnızca ekibin kendi göz takibi ölçümleri görüldü) |
 | 2026-12-20 | Özet, 3.2, 3.3 | Derleme 300 kısa cümle eklendi (PR #64; test 295 → 325); birincil H-A1 ilk 295 test cümlesinde, 325 ve yeni 30 ek olarak. Çalışma B modeli: v3 ölçüm gününden önce hazırsa v3, değilse v2; kilitte yazılır | Yeni cümleler ön kayıttan sonra ve bazı doğrulama sonuçları görüldükten sonra seçildi; birincil testi önceden tanımlı kümede tutmak seçim yanlılığını önler | Evet (test kümesi açılmadı; katılımcı verisi yok) |
+| 2026-12-21 | 4, 5 | Harici kamera, çene desteği ve monitör yok: deney dizüstünün kendi kamerasıyla ve basit baş sabitleme düzeniyle yapılır; monitör adımı düştü, yerine "dizüstünde 3 kişi θ'nın altına inemezse kimse dışlanmaz, hata sonuçların yanında verilir" kuralı (ölçüm gününden önce yazıldı). | Ekipman eksikliği; monitör olmadan eski kuralın 2. adımı uygulanamıyor | Evet (ölçüm günü 23 Aralık) |

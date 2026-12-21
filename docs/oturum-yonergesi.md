@@ -48,8 +48,12 @@ sistemin koda göre belirlediği koşul sırası olmalı.
 
 **Ortam**
 - [ ] Oda: perde kapalı ya da ışık sabit; ekranın arkasında pencere yok, yüzde güçlü gölge yok.
-- [ ] Çene desteği takılı; göz–ekran mesafesi **45 cm** (18 Aralık kararı, ön kayıt: docs/hipotezler.md), şerit metreyle ölçüldü.
-- [ ] Harici 1080p kamera ekranın üst ortasında, sabit.
+- [ ] Dizüstü masada bantla işaretli yerinde; **kapak açısı** işaretli (kamera dizüstünün kendi kamerası, 21 Aralık; kapak oturum
+      boyunca oynatılmaz).
+- [ ] Tekerleksiz sandalye; göz–ekran mesafesi **45 cm** (18 Aralık kararı, ön kayıt: docs/hipotezler.md), mezurayla ölçüldü ve
+      masada bantla işaretli.
+- [ ] Çene dayanağı (21 Aralık; çene desteği yok): masada üst üste kitaplar + katlanmış havlu; yükseklik katılımcıya göre ayarlanır,
+      gözler ekranın üst kenarı hizasında. Dirsekler masada. Kitap sayısı not formuna yazılır, ikinci blokta aynı kalır.
 - [ ] Bilgisayar prize takılı; bildirimler, güncellemeler ve diğer uygulamalar kapalı (GPU belleği sınırlı).
 
 **Yazılım**
@@ -123,7 +127,7 @@ Ekran #51'e göre: önce kalibrasyon noktaları, sonra modele **girmeyen** 6 do�
 (ortalama, yatay ve dikey hata, θ, kalan hak). **K** yeniden kalibre eder, **Enter** devam eder. Arayüz devam etmeyi
 engellemez; karar deneyi yürütenindir ve aşağıdaki kurala göre verilir.
 
-» "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Başınızı çene desteğinde sabit tutun."
+» "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Çenenizi dayanağa koyun ve başınızı sabit tutun."
 
 - [ ] Her denemenin sonucu (ortalama, yatay, dikey hata, derece) not formuna yazıldı. Sonuç kayda da otomatik girer
       (**[BEKLENİYOR — Yusuf]**, #51'e eklenecek); not formu yedektir, analizde ikisi karşılaştırılır. **11 Aralık'a kadar
@@ -291,7 +295,11 @@ Amaç: Deneyden önce ızgarayı (tuş boyutu, PR #28) ve ekranla dışlama eşi
 bağlı: ızgara k'yı, k da θ'yı belirler. Bu yüzden ikisi **aynı gün, bu sırayla** yapılır. Bu günde **cümle yazılmaz**, deney
 cümleleri ve sonuç ölçütleri (WPM, düzeltme, SUS) görülmez. Kişi başı yaklaşık 20 dakika, dört ekip üyesi `P01`–`P04`.
 
-Düzen asıl oturumdaki gibi: çene desteği, **45 cm** (18 Aralık kararı), harici kamera, `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
+Düzen asıl oturumdaki gibi (3. bölümdeki kontrol listesi): dizüstünün kendi kamerası, bantla işaretli **45 cm** (18 Aralık kararı), kitaplardan çene dayanağı, `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
+
+**Malzeme:** demo dizüstü (şarjda), mezura, maskeleme bandı, 3–5 kitap ve bir havlu, basılı iki tablo ve kalem. Dil modeli
+gerekmez. `backend/.env`: `GAZE_SOURCE=webcam`, `SCREEN_DISTANCE_CM=45`, `SCREEN_WIDTH_CM=` (görüntü alanı, cetvelle). Ölçülen
+kişi formu dolduramaz; formu başka biri tutar. Yüz ve ekran fotoğrafı çekilmez, yalnızca form fotoğraflanır.
 
 **Adım 1 — Izgara (#28'deki kural, Berkay + Yusuf).** `?bakis&alan=uygulama` (4×3, ana uygulamanın tuş alanı) ile kişi başı
 10 deneme. Gerekirse `?bakis&izgara=6x2&alan=uygulama` ile 10 deneme daha.
@@ -308,8 +316,7 @@ tuşun kısa kenarı (k) deney ekranında cetvelle ölçülür ve θ = atan((k/2
 ölçmez, `validate: false`; hata Adım 2'de ölçülür.)
 
 **Adım 2 — θ ve ekran (bu yönergenin 5 Aralık kuralı).** Adım 1'de seçilen ızgarayla `?deney` sayfasında kalibrasyon. Asıl
-kuraldaki gibi kişi başı **en fazla 3 deneme** (ilk + 2 tekrar). Aday düzenler: (1) demo dizüstü, (2) bulunabilirse 24" civarı
-harici monitör.
+kuraldaki gibi kişi başı **en fazla 3 deneme** (ilk + 2 tekrar). Tek düzen: demo dizüstü (21 Aralık: harici monitör yok).
 
 | Kod | Düzen | k (cm) | θ (°) | Deneme 1: ort / yatay / dikey (°) | Deneme 2 | Deneme 3 | θ'nın altına indi mi? |
 |---|---|---|---|---|---|---|---|
@@ -320,11 +327,11 @@ harici monitör.
 
 Kural:
 
-1. Dizüstünde 4 kişiden **en az 3'ü** 3 deneme içinde θ'nın altına iniyorsa: deney dizüstünde yapılır, kural değişmez.
-2. Değilse ve monitörde en az 3 kişi iniyorsa: deney monitörde yapılır, kural değişmez.
-3. İkisi de tutmazsa kural kilitten önce değişir. Yeni kural ekiple konuşulur, değişiklik günlüğüne bu tabloların sonuçlarıyla
-   birlikte yazılır ve raporun sapmalar ile sınırlılıklar kısmında açıkça söylenir: eşik, ekibin kalibrasyon hataları görüldükten
-   sonra seçilmiştir.
+1. Dizüstünde 4 kişiden **en az 3'ü** 3 deneme içinde θ'nın altına iniyorsa: kalibrasyon dışlama kuralı K oturumlarında aynen
+   uygulanır.
+2. İnemiyorsa (21 Aralık, monitör adımının yerine): K oturumlarında **kimse dışlanmaz**. Kişi başı kabul edilen kalibrasyon hatası
+   (derece ve ekranda cm) sonuçların yanında verilir, raporun sınırlılıklarında yazılır ve bu tablo rapora girer.
+3. Bu iki kuraldan başkası uygulanmaz; sonuç görüldükten sonra kural değiştirilmez.
 
 Neden "en az 3": 4 kişiden 2'si dışlanırsa A→B ve B→A sıralarından birer kişi kalabilir; bu durumda karşılaştırma anlamını yitirir.
 Izgara doğruluğu ve kalibrasyon hatası sonuç ölçütü değildir. Bu yüzden ızgarayı, ekranı ve eşiği bunlara göre seçmek koşulların
