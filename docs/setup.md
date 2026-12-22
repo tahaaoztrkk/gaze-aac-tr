@@ -108,7 +108,7 @@ python -m gaze_aac.data.build_corpus
 ```
 
 Tekrarları atar, %80/%10/%10 böler, eğitim çiftlerini `data/processed/`
-altına yazar. **Test kümesini Ocak'a kadar açmayın.**
+altına yazar. **Test kümesini ön kayıt kilidinden (`onkayit-v1`) önce açmayın**; kilitten sonra bir kez çalıştırılır (`docs/hipotezler.md` 3.2).
 
 Her eğitim cümlesi dört şemanın her biri için bir çift üretir. Çiftlerin
 yaklaşık dörtte birine bir kayıt daha eklenir: ilk birkaç kelimesi açık

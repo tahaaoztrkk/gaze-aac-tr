@@ -274,7 +274,8 @@ rezerve edilir. Ayrıntılı kurulum, ince ayar ve llama.cpp adımları
 
 ## Veri ve gizlilik kuralları
 
-- **Test kümesi Ocak'a kadar açılmaz.** `test.jsonl` yalnızca sızıntı
+- **Test kümesi ön kayıt kilidine (`onkayit-v1`) kadar açılmaz**, sonra bir kez
+  çalıştırılır (en geç 29 Aralık; `docs/hipotezler.md` 3.2). `test.jsonl` o zamana kadar yalnızca sızıntı
   denetiminde okunur; simülasyon varsayılan olarak doğrulama kümesinde ölçer.
 - Deney cümleleri (`data/study/sentences.json`) derleme eklenmez ve testler
   başladıktan sonra değiştirilmez; bir test bunu denetler, her kayıt dosyanın

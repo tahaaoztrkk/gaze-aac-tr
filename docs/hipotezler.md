@@ -203,8 +203,8 @@ yanına yazdığı **cümle başına** dosyayı (`<out>_cumleler.csv`; `cumle_no
 `bulunan_tur`) kullanır (PR #29). `cumle_no` değerlendirme dosyasındaki satır sırasıdır ve bütün koşullarda aynıdır.
 
 **Hangi küme:** Simülasyon şu an doğrulama kümesinde (291 cümle) ölçüyor. 15 Aralık sonuçları doğrulama kümesinden gelir. Kod ve model
-dondurulduktan sonra (commit hash kaydedilir) ayrılmış test kümesi (295 cümle) Ocak'ta **bir kez** çalıştırılır; rapordaki asıl
-sayılar odur (onaylandı, Taha, 20 Kasım).
+dondurulduktan sonra (commit hash kaydedilir) ayrılmış test kümesi (295 cümle) **bir kez** çalıştırılır; rapordaki asıl
+sayılar odur (onaylandı, Taha, 20 Kasım). **Zaman (21 Aralık):** son savunma 31 Aralık'ta olduğu için "Ocak'ta" yerine: ön kayıt kilitlendikten (`onkayit-v1`) sonra, kilit commit'indeki kod ve modellerle, savunmadan önce (en geç 29 Aralık) bir kez, Taha çalıştırır; çalıştırma komutu ve çıktının özeti değişiklik günlüğüne yazılır. Sonrasında hiçbir ayar, istem ya da model değişmez; değişirse yeni sonuç ek analiz sayılır.
 **Derlem genişlemesi (11 Aralık, PR #64):** 300 sık kullanılan kısa cümle (1–4 kelime) eklendi ve kümeleri sabitlendi: 240 eğitim,
 30 doğrulama, 30 test. Eski 2.907 cümlenin hiçbiri küme değiştirmedi. Bu cümleler ön kayıt yazıldıktan **sonra** ve doğrulama
 sonuçlarının bir kısmı görüldükten sonra seçildiği için (sık söylenen, kısa cümleler; amaç anlamca garip önerileri azaltmak) birincil
@@ -371,3 +371,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-18 | 4, 5 | Göz–ekran mesafesi 60 cm'den **45 cm**'e düşürüldü (θ formülü ve `docs/oturum-yonergesi.md`, `docs/olcum-yonergesi-goz.md` buna göre güncellendi; kod: `backend/.env`, `SCREEN_DISTANCE_CM` varsayılanı, `?bakis` sabiti) | Ekibin 45 cm sabit kalibrasyon denemelerinde (F, H) dikey hata eşiğin altına iniyor; 60 cm'deki denemelerde (1,2,3,A,C) dikey hata sistematik olarak baskın çıkıyordu (bkz. proje içi dikey-hata notları) | Evet (katılımcı verisi yok; yalnızca ekibin kendi göz takibi ölçümleri görüldü) |
 | 2026-12-20 | Özet, 3.2, 3.3 | Derleme 300 kısa cümle eklendi (PR #64; test 295 → 325); birincil H-A1 ilk 295 test cümlesinde, 325 ve yeni 30 ek olarak. Çalışma B modeli: v3 ölçüm gününden önce hazırsa v3, değilse v2; kilitte yazılır | Yeni cümleler ön kayıttan sonra ve bazı doğrulama sonuçları görüldükten sonra seçildi; birincil testi önceden tanımlı kümede tutmak seçim yanlılığını önler | Evet (test kümesi açılmadı; katılımcı verisi yok) |
 | 2026-12-21 | 4, 5 | Harici kamera, çene desteği ve monitör yok: deney dizüstünün kendi kamerasıyla ve basit baş sabitleme düzeniyle yapılır; monitör adımı düştü, yerine "dizüstünde 3 kişi θ'nın altına inemezse kimse dışlanmaz, hata sonuçların yanında verilir" kuralı (ölçüm gününden önce yazıldı). | Ekipman eksikliği; monitör olmadan eski kuralın 2. adımı uygulanamıyor | Evet (ölçüm günü 23 Aralık) |
+| 2026-12-21 | 3.2 | Test kümesi "Ocak'ta" değil, kilitten sonra ve savunmadan önce (en geç 29 Aralık) bir kez çalıştırılır; kilitteki kod ve modellerle, Taha. | Son savunma 31 Aralık; birincil sonuç (H-A1) savunmaya yetişmeli | Evet (test kümesi açılmadı) |
