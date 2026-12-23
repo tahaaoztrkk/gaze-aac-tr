@@ -68,6 +68,30 @@ kilitten sonra bir kez koşulduktan sonra (komutlar repo kökünden, sanal ortam
 Prova: doğrulama kümesi çıktılarıyla `--deneme --out /tmp/deneme.docx`. Başlıklara ve şekle DENEME damgası basar, asıl
 rapora yazmayı reddeder.
 
+## Bulgular: Çalışma B (oturumlardan sonra)
+
+1. Anket `data/sessions/anket.csv` olarak, kalibrasyon not formu çift girişle denetlenip `data/sessions/kalibrasyon.csv`
+   olarak girilir (şablonlar `data/study/`).
+2. Betimsel tablolar:
+
+   ```bash
+   python -m gaze_aac.evaluation.study_descriptive --survey data/sessions/anket.csv \
+       --calibration data/sessions/kalibrasyon.csv
+   ```
+
+   `data/sessions/analiz/` altına `katilimci_tablosu.csv`, `kosul_ozeti.csv` ve `kalibrasyon_tablosu.csv` yazar.
+3. Rapora işleme:
+
+   ```bash
+   python report/tools/bulgular_b.py data/sessions/analiz --survey data/sessions/anket.csv --docx report/rapor.docx
+   ```
+
+   4.2'deki TODO'nun yerine giriş cümlesi, Tablo 4.4 (kalibrasyon), Tablo 4.5 (katılımcı başına), Tablo 4.6 (koşul
+   başına), Şekil 4.2 (katılımcı başına WPM) ve Tablo 4.7 (kısa maddeler) girer; yorum için TODO kalır. Ön kayda göre
+   p değeri yoktur. `data/sessions/` repoya girmez; rapordaki tablolar bu dosyalardan üretilir.
+
+Prova: yapay veriyle `--deneme --out /tmp/deneme.docx` (DENEME damgası, asıl rapora yazmaz).
+
 ## Kaynaklar
 
 Bir kaynak, ekipten biri açıp kontrol ettikten sonra rapora girer; kim, ne zaman ve neye baktığı aşağıya yazılır.
