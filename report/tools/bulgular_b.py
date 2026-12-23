@@ -98,7 +98,8 @@ def table_calibration(rows: Sequence[dict[str, str]], stamp: str) -> Table:
     for r in rows:
         mean = number(r.get("kabul_ort_derece"))
         limit = number(r.get("theta_derece"))
-        below = DASH if mean is None or limit is None else ("Yes" if mean < limit else "No")
+        # calibration_log ile aynı kural: hata θ'yı aşmadıkça (≤ θ) kalibrasyon geçer.
+        within = DASH if mean is None or limit is None else ("Yes" if mean <= limit else "No")
         body.append(
             [
                 "" if r["katilimci"] == previous else r["katilimci"],
@@ -108,7 +109,7 @@ def table_calibration(rows: Sequence[dict[str, str]], stamp: str) -> Table:
                 fmt(number(r.get("kabul_yatay_derece"))),
                 fmt(number(r.get("kabul_dikey_derece"))),
                 fmt(number(r.get("kabul_ort_cm"))),
-                below,
+                within,
             ]
         )
         previous = r["katilimci"]
@@ -122,7 +123,7 @@ def table_calibration(rows: Sequence[dict[str, str]], stamp: str) -> Table:
             "Horizontal (°)",
             "Vertical (°)",
             "Error (cm)",
-            "Below θ",
+            "Within θ",
         ],
         rows=body,
         widths_cm=[2.15, 2.15, 1.75, 1.45, 2.1, 1.75, 1.6, 1.55],
@@ -131,8 +132,8 @@ def table_calibration(rows: Sequence[dict[str, str]], stamp: str) -> Table:
         merge_first_column=True,
         note=(
             "Error is the mean angular error of the accepted attempt on the six validation "
-            "points (Section 3.3.7); error on the screen is 45 cm × tan(error). Below θ refers to "
-            "the accepted attempt."
+            "points (Section 3.3.7); error on the screen is 45 cm × tan(error). Within θ: the "
+            "error of the accepted attempt is at most θ."
         ),
     )
 
@@ -375,7 +376,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     faster, n = faster_with_b(participants, "wpm")
     faster180, n180 = faster_with_b(participants, "wpm180")
     counts = (
-        f"{faster} of {n} participants typed faster with B, and {faster180} of {n180} when each "
+        f"With B, {faster} of {n} participants typed faster, and {faster180} of {n180} when each "
         "skipped sentence was counted with 180 s."
     )
     figure_path = args.analysis / "sekil_4_2.png"
