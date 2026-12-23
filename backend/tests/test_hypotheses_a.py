@@ -14,6 +14,7 @@ from gaze_aac.evaluation.hypotheses_a import (
     main,
     mcnemar_top1,
     rank_biserial,
+    summarize,
     wilcoxon_selections,
 )
 
@@ -85,6 +86,15 @@ class TestPieces:
         assert result.effect == pytest.approx(-1.0)
         assert "sıfır fark 1 cümle" in result.note
 
+    def test_mean_time_of_one_expansion(self) -> None:
+        # Üçüncü turda (0 tabanlı 2) bulunan cümle 3 istek, hiç bulunmayan 4 kelimelik
+        # cümle 5 istek yapar; ortalama istek süresi toplam süre / toplam istek.
+        found_late = _row("a", 9, None, latency_ms=300.0, words=4, found_round=2)
+        never = _row("b", 9, None, found=False, latency_ms=500.0, words=4)
+        assert (found_late.requests, never.requests) == (3, 5)
+        (summary,) = summarize([found_late, never], {"tum": None})
+        assert summary.expansion_ms == pytest.approx(800.0 / 8)
+
 
 def _write_inputs(tmp_path: Path) -> tuple[Path, Path]:
     rows: list[dict[str, object]] = []
@@ -138,8 +148,11 @@ class TestCommandLine:
         assert tests[0]["p_holm"] == "" and all(t["p_holm"] for t in tests[1:])
         assert float(tests[0]["fark"]) < 0  # S4 daha az seçim
         with (tmp_path / "hipotez_a_betimsel.csv").open(encoding="utf-8") as handle:
-            sets = {row["kume"]: row["n"] for row in csv.DictReader(handle)}
+            summary = list(csv.DictReader(handle))
+        sets = {row["kume"]: row["n"] for row in summary}
         assert sets == {"birincil": "6", "tum": "8", "yeni": "2"}
+        # Hepsi ilk turda bulundu: istek başına süre cümle süresine eşit.
+        assert {row["istek_ort_ms"] for row in summary} == {"120.0"}
         assert (tmp_path / "hipotez_a.md").read_text(encoding="utf-8").startswith("# Çalışma A")
 
     def test_stops_when_primary_count_differs(self, tmp_path: Path) -> None:
