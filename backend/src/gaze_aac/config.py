@@ -137,7 +137,7 @@ class Settings(BaseSettings):
 
     @property
     def test_path(self) -> Path:
-        """Ocak'a kadar kapalı. Yalnızca sızıntı denetiminde okunur."""
+        """Ön kayıt kilidine (`onkayit-v1`) kadar kapalı; yalnızca sızıntı denetiminde okunur."""
         return self.data_dir / "processed" / "test.jsonl"
 
     @property
