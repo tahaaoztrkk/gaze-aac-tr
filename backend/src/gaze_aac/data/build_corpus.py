@@ -169,7 +169,7 @@ def main() -> None:
     print(f"{len(pairs)} eğitim çifti yazıldı: {settings.pairs_path}")
     print(f"  {mixed} tanesinde ilk kelimeler açık yazılmış (ör. 'su i')")
     print(f"  {sum(1 for pair in pairs if pair['context'])} tanesinin isteminde bağlam var")
-    print("\nTest kümesini Ocak'a kadar açmayın.")
+    print("\nTest kümesini ön kayıt kilidinden (onkayit-v1) önce açmayın.")
 
 
 if __name__ == "__main__":

@@ -377,7 +377,7 @@ def main() -> None:
     settings = settings.model_copy(
         update={key: value for key, value in overrides.items() if value is not None}
     )
-    # Test kümesi Ocak'a kadar kapalı: geliştirme sırasında doğrulama kümesi
+    # Test kümesi ön kayıt kilidine kadar kapalı: geliştirme sırasında doğrulama kümesi
     # ölçülür, sağlayıcılar yalnızca eğitim kümesini görür.
     corpus = args.corpus or settings.val_path
     train = args.train or settings.train_path
