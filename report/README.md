@@ -34,6 +34,40 @@ dosyadır (1 Aralık kararı; LaTeX taslağı bu dosyaya taşındı, eski hâli 
 - Bölümler tek numaralı sayfada başlar (bölüm sonları hazır). Ön sayfalar romen, Giriş'ten itibaren 1, 2, 3.
 - Bitmemiş yerler **sarı vurgulu, kalın `[TODO: ...]`** ile işaretlenir. Teslimden önce PDF'te "TODO" araması sıfır olmalı.
 
+## Bulgular: Çalışma A (test günü)
+
+Sonuç sayıları rapora elle yazılmaz; tablolar, Şekil 4.1 ve giriş cümlesi sonuç dosyalarından üretilir. Test kümesi
+kilitten sonra bir kez koşulduktan sonra (komutlar repo kökünden, sanal ortam etkin):
+
+1. Simülasyon (Taha): `python -m gaze_aac.evaluation.simulate --corpus data/processed/test.jsonl ... --out results/test.csv`
+   cümle başına `results/test_cumleler.csv` yazar. Modeller ayrı koşulduysa her koşunun `_cumleler.csv` dosyası 2. adıma
+   birlikte verilir.
+2. Ön kayıtlı testler:
+
+   ```bash
+   git show 4795668:data/corpus/aac_sentences.jsonl > results/derlem_4795668.jsonl
+   python -m gaze_aac.evaluation.hypotheses_a results/test_cumleler.csv \
+       --primary-corpus results/derlem_4795668.jsonl --expect-primary 295 --out results/hipotez_a
+   ```
+
+   İnce ayarlı model llama.cpp ile koşulduysa `--finetuned llamacpp` eklenir (model adı `saglayici` sütunundaki addır).
+3. Rapora işleme (bir kez `pip install python-docx matplotlib`):
+
+   ```bash
+   python report/tools/bulgular_a.py results/hipotez_a --docx report/rapor.docx
+   ```
+
+   4.1'deki TODO'nun yerine giriş cümlesi, Tablo 4.1 (birincil kümede bütün koşullar), Tablo 4.2 (ön kayıtlı testler),
+   Şekil 4.1 ve Tablo 4.3 (ince ayarlı, bağlamsız: 295 / 325 / 30 cümle) girer; yorum için iki TODO kalır. 2. adımda
+   `--finetuned` ya da `--zeroshot` verildiyse burada da aynısı verilir (`--bigram` varsayılanı `ngram`). Betik TODO'yu
+   bir kez değiştirir; yeniden üretmek için `rapor.docx` önceki commit'ten geri alınıp yeniden çalıştırılır.
+4. `results/*.csv` repoya girmez. Rapordaki sayıların izi sürülebilsin diye test koşusunun çıktılarının
+   (`hipotez_a.md`, `hipotez_a_testler.csv`, `hipotez_a_betimsel.csv`, cümle başına dosya) `git add -f` ile aynı PR'a
+   eklenmesi önerilir; içlerinde kişisel veri yok, cümleler zaten derlemde.
+
+Prova: doğrulama kümesi çıktılarıyla `--deneme --out /tmp/deneme.docx`. Başlıklara ve şekle DENEME damgası basar, asıl
+rapora yazmayı reddeder.
+
 ## Kaynaklar
 
 Bir kaynak, ekipten biri açıp kontrol ettikten sonra rapora girer; kim, ne zaman ve neye baktığı aşağıya yazılır.
