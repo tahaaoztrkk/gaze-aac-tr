@@ -762,20 +762,20 @@ class TestLlamaCppProvider:
         provider = build_provider("llamacpp", Settings(llamacpp_model="eski.gguf"))
         assert isinstance(provider, LlamaCppProvider)
         assert provider.expected_model == "eski.gguf"
-        assert Settings().llamacpp_model == "turkish-gemma-aac-v2-Q4_K_M.gguf"
+        assert Settings().llamacpp_model == "turkish-gemma-aac-v3-Q4_K_M.gguf"
 
     def test_check_model_accepts_the_expected_file(self) -> None:
         provider = LlamaCppProvider(
-            transport=self._props(r"models\turkish-gemma-aac-v2-Q4_K_M.gguf"),
-            expected_model="turkish-gemma-aac-v2-Q4_K_M.gguf",
+            transport=self._props(r"models\turkish-gemma-aac-v3-Q4_K_M.gguf"),
+            expected_model="turkish-gemma-aac-v3-Q4_K_M.gguf",
         )
-        assert provider.loaded_model() == "turkish-gemma-aac-v2-Q4_K_M.gguf"
+        assert provider.loaded_model() == "turkish-gemma-aac-v3-Q4_K_M.gguf"
         assert not provider.check_model().startswith("UYARI")
 
     def test_check_model_warns_on_old_version(self) -> None:
         provider = LlamaCppProvider(
             transport=self._props("/home/x/models/turkish-gemma-aac-Q4_K_M.gguf"),
-            expected_model="turkish-gemma-aac-v2-Q4_K_M.gguf",
+            expected_model="turkish-gemma-aac-v3-Q4_K_M.gguf",
         )
         message = provider.check_model()
         assert message.startswith("UYARI")

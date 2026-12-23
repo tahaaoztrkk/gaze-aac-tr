@@ -95,7 +95,7 @@ class Settings(BaseSettings):
     # llama-server'da yüklü olması beklenen GGUF dosyasının adı. Açılışta
     # sunucuya sorulur, farklıysa günlüğe uyarı düşer. Boş bırakılırsa denetlenmez.
     # Eski sürüm: turkish-gemma-aac-Q4_K_M.gguf
-    llamacpp_model: str = "turkish-gemma-aac-v2-Q4_K_M.gguf"
+    llamacpp_model: str = "turkish-gemma-aac-v3-Q4_K_M.gguf"
     llamacpp_max_tokens: int = Field(default=24, ge=4, le=128)
     llamacpp_temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     # top_k'ya ek kaç aday üretilip model olasılığıyla elenecek. 0: eleme yok.
