@@ -213,7 +213,7 @@ grup bazlı %80/%10/%10 bölme, `split` alanı dolu cümleler o kümede sabit) �
 adaptör → `hf_local` ya da GGUF'a çevrilip `llamacpp` (demo bilgisayarı,
 `llama-server --parallel 5`, `backend/scripts/llama_server.ps1`). GGUF'u
 llama-server yükler; backend yalnızca `LLAMACPP_MODEL` (varsayılan
-`turkish-gemma-aac-v2-Q4_K_M.gguf`, eski sürüm `turkish-gemma-aac-Q4_K_M.gguf`)
+`turkish-gemma-aac-v3-Q4_K_M.gguf`, eski sürümler `-v2-` ve sürümsüz)
 ile yüklü dosyayı açılışta `/props`'tan denetler ve uyuşmazlıkta uyarır.
 
 ## Çalıştırma ve test

@@ -366,9 +366,9 @@ modelle birleştirir ve Q4_K_M dosyasını (~5,5 GB) Drive'a
 `gaze-aac/turkish-gemma-aac-Q4_K_M.gguf` olarak yazar. Dosyayı demo
 bilgisayarında repo kökündeki `models/` klasörüne koyun (`models/` repoya girmez).
 
-**Model sürümleri.** Varsayılan model ikinci ince ayar koşusunun çıktısı
-`turkish-gemma-aac-v2-Q4_K_M.gguf`'tur; ilk sürüm `turkish-gemma-aac-Q4_K_M.gguf`
-adıyla durur. Hangisinin kullanılacağı `backend/.env` içindeki
+**Model sürümleri.** Varsayılan model üçüncü ince ayar koşusunun (genişletilmiş derlem)
+çıktısı `turkish-gemma-aac-v3-Q4_K_M.gguf`'tur (ön kayıtta seçilen model); önceki sürümler
+`turkish-gemma-aac-v2-Q4_K_M.gguf` ve `turkish-gemma-aac-Q4_K_M.gguf` adıyla durur. Hangisinin kullanılacağı `backend/.env` içindeki
 `LLAMACPP_MODEL` ile seçilir. Model dosyasını backend değil llama-server
 yükler; backend açılışta llama-server'a hangi dosyanın yüklü olduğunu sorar ve
 `LLAMACPP_MODEL`'den farklıysa günlüğe `UYARI` yazar. Her aday kümesi
@@ -387,7 +387,7 @@ Betik modeli `LLAMACPP_MODEL`'e göre `models\` altında bulur ve şu komutu
 çalıştırır (elle de yazılabilir):
 
 ```powershell
-llama-server -m models\turkish-gemma-aac-v2-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 5 --port 8080
+llama-server -m models\turkish-gemma-aac-v3-Q4_K_M.gguf -ngl 99 -c 2048 --parallel 5 --port 8080
 ```
 
 Eski sürümü bir kez denemek için `-Model turkish-gemma-aac-Q4_K_M.gguf`;
@@ -403,10 +403,10 @@ Eski sürümü bir kez denemek için `-Model turkish-gemma-aac-Q4_K_M.gguf`;
 ```
 EXPANDER_PROVIDER=llamacpp
 LLAMACPP_URL=http://127.0.0.1:8080
-LLAMACPP_MODEL=turkish-gemma-aac-v2-Q4_K_M.gguf
+LLAMACPP_MODEL=turkish-gemma-aac-v3-Q4_K_M.gguf
 ```
 
-Backend açılırken günlükte `llama-server modeli: turkish-gemma-aac-v2-Q4_K_M.gguf`
+Backend açılırken günlükte `llama-server modeli: turkish-gemma-aac-v3-Q4_K_M.gguf`
 satırı görünmeli.
 
 **Dilbilgisi süzgeci ve derlem önerileri (yalnızca ana uygulama).** Model

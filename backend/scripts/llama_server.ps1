@@ -27,7 +27,7 @@ if (-not $Model) {
         $line = Get-Content $EnvFile | Where-Object { $_ -match '^\s*LLAMACPP_MODEL\s*=' } | Select-Object -Last 1
         if ($line) { $Model = ($line -split '=', 2)[1].Trim() }
     }
-    if (-not $Model) { $Model = "turkish-gemma-aac-v2-Q4_K_M.gguf" }
+    if (-not $Model) { $Model = "turkish-gemma-aac-v3-Q4_K_M.gguf" }
 }
 
 # Tam yol verildiyse olduğu gibi, yalnızca ad verildiyse models\ altında ara.
