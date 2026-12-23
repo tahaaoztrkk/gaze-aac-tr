@@ -277,7 +277,7 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
 - **B'nin modeli (karar, 20 Aralık):** v3 (genişletilmiş derlemle ince ayar) ölçüm gününden önce eğitilmiş ve demo bilgisayarında
   çalışıyorsa v3, değilse v2 (`turkish-gemma-aac-v2-Q4_K_M.gguf`) kullanılır. Seçimi Taha yapar; dosya adı ve SHA-256 özetinin ilk
   12 hanesi kilit commit'inde bu satıra yazılır. K oturumları v3'ü beklemez; oturumlar başladıktan sonra model değişmez.
-  Seçilen model: ___ (özet: ___).
+  Seçilen model: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet: `9cc22f483602`).
 - **Katılımcılar:** Proje ekibinin 4 üyesi, `K01`–`K04`. Kodlar oturumdan önce kurayla dağıtılır.
 - **Sıra:** Katılımcı kodundan çıkar: tek numara A→B, çift numara B→A; yani 2 kişi A→B, 2 kişi B→A. Deneyi yürüten seçmez.
   Dışlanan ekip üyesinin yerine kimse alınmaz; denge bozulursa raporlanır.
@@ -393,3 +393,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-21 | 3.2 | Test kümesi "Ocak'ta" değil, kilitten sonra ve savunmadan önce (en geç 29 Aralık) bir kez çalıştırılır; kilitteki kod ve modellerle, Taha. | Son savunma 31 Aralık; birincil sonuç (H-A1) savunmaya yetişmeli | Evet (test kümesi açılmadı) |
 | 2026-12-23 | 1.1, 2.3 | İki ifade kodla eşitlendi: simülasyonda dilbilgisi süzgeci yok ("morfolojik filtre" yazıyordu), geri kontrol ve bir ek istek her koşulda aynı; 11 Aralık'ta eklenen 300 cümlede bağlam yok | Rapor yazılırken kodla karşılaştırıldı; yöntem değişmedi | Evet (test kümesi açılmadı) |
 | 2026-12-23 | 3.2 | H-A2–H-A4 de ilk 295 test cümlesinde; H-A2 üç McNemar (S1–S2/S3/S4, ince ayarlı, bağlamsız); Holm ailesi 5 p değeri; Wilcoxon'da sıfır farklar çıkarılır; GA'lar yüzdelik bootstrap (10.000, tohum 42); analiz kodu `hypotheses_a.py` | Ön kayıt ikincil hipotezlerin kümesini ve H-A2'nin karşılaştırmalarını tanımlamıyordu; analiz kodu henüz yoktu | Evet (test kümesi açılmadı; kod doğrulama kümesi ve yapay veriyle sınandı) |
+| 2026-12-23 | 4 | B'nin modeli yazıldı: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet `9cc22f483602`). Seçim Taha'nın, 20 Aralık kuralıyla: v3 ölçüm gününden önce (13 Aralık) eğitildi ve demo dizüstünde çalışıyor. Bilgi için v2 ile karşılaştırma (doğrulama kümesinin ilk 100 cümlesi, S1, demo dizüstü): ilk-1 bağlamlı v3 7, v2 11; bağlamsız v3 2, v2 5 (100 cümlede); KSR bağlamlı %31,7 ve %30,0, bağlamsız %27,0 ve %27,1; eşli fark anlamlı değil (bağlamlı ilk-1, kesin McNemar p = 0,39) | Kilit commit'inde yazılması gereken bilgi. Model bu karşılaştırmaya göre seçilmedi; kural 20 Aralık'ta yazılmıştı | Evet (test kümesi açılmadı; yalnızca doğrulama kümesinin ilk 100 cümlesi) |
