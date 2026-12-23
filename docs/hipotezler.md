@@ -201,6 +201,22 @@ olduğu için Shapiro-Wilk/t-testi kullanılmaz.
 | H-A1 | Cümle başına toplam seçim, S4 vs S1 | Wilcoxon işaretli sıralar | Eşleştirilmiş sıra-iki serili korelasyon; medyan fark, bootstrap %95 GA |
 | H-A2, H-A3, H-A4 | İlk denemede ilk-1 doğru/yanlış | Kesin McNemar | Oran farkı, %95 GA |
 
+**Testlerin ayrıntısı (23 Aralık, Polat; test kümesi açılmadan ve analiz kodu yazılırken):**
+- **Küme:** H-A1 gibi **H-A2–H-A4 de ilk 295 test cümlesinde** test edilir (gerekçe aşağıda, "Derlem genişlemesi"). 325 cümle
+  ve yalnızca yeni 30 cümle betimsel tabloda verilir, test edilmez.
+- **H-A2:** İnce ayarlı model, bağlamsız. S1'in ilk-1'i S2, S3 ve S4'le ayrı ayrı kesin McNemar ile karşılaştırılır (3 test).
+  H-A2, üç karşılaştırmanın üçünde de S1 daha düşük ve düzeltilmiş p < 0,05 ise desteklenir. "En yüksek nominal tasarruf"
+  kısmı koddan hesaplanır (`theoretical_savings`), test edilmez.
+- **H-A3:** S1, bağlamsız; sıfır atış ile ince ayarlı. **H-A4:** İnce ayarlı, S1; bağlamsız ile bağlamlı.
+- **Holm ailesi:** H-A2'nin 3 testi + H-A3 + H-A4 = **5 p değeri**.
+- **Wilcoxon (H-A1):** Farkı sıfır olan cümleler testten çıkarılır (`zero_method="wilcox"`, scipy varsayılanı); sayıları
+  raporlanır. Etki büyüklüğü sıfır olmayan farkların sıralarından hesaplanır.
+- **Güven aralıkları:** Medyan fark (H-A1) ve oran farkı (H-A2–H-A4) için aynı yüzdelik bootstrap: cümleler üzerinden
+  10.000 yeniden örnekleme, tohum 42.
+- **Kod:** `python -m gaze_aac.evaluation.hypotheses_a` (`backend/src/gaze_aac/evaluation/hypotheses_a.py`). Kilit
+  commit'inde bulunur; birincil küme `--primary-corpus` ile commit `4795668`'deki derlemden kurulur ve
+  `--expect-primary 295` ile denetlenir.
+
 Bootstrap: cümleler üzerinden 10.000 yeniden örnekleme, sabit tohum. Eşleştirilmiş testler `simulate.py`'nin özet CSV'nin
 yanına yazdığı **cümle başına** dosyayı (`<out>_cumleler.csv`; `cumle_no`, `secim`, `ilk_sira`, `ilk1`, `ilk5`,
 `bulunan_tur`) kullanır (PR #29). `cumle_no` değerlendirme dosyasındaki satır sırasıdır ve bütün koşullarda aynıdır.
@@ -376,3 +392,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-21 | 4, 5 | Harici kamera, çene desteği ve monitör yok: deney dizüstünün kendi kamerasıyla ve basit baş sabitleme düzeniyle yapılır; monitör adımı düştü, yerine "dizüstünde 3 kişi θ'nın altına inemezse kimse dışlanmaz, hata sonuçların yanında verilir" kuralı (ölçüm gününden önce yazıldı). | Ekipman eksikliği; monitör olmadan eski kuralın 2. adımı uygulanamıyor | Evet (ölçüm günü 23 Aralık) |
 | 2026-12-21 | 3.2 | Test kümesi "Ocak'ta" değil, kilitten sonra ve savunmadan önce (en geç 29 Aralık) bir kez çalıştırılır; kilitteki kod ve modellerle, Taha. | Son savunma 31 Aralık; birincil sonuç (H-A1) savunmaya yetişmeli | Evet (test kümesi açılmadı) |
 | 2026-12-23 | 1.1, 2.3 | İki ifade kodla eşitlendi: simülasyonda dilbilgisi süzgeci yok ("morfolojik filtre" yazıyordu), geri kontrol ve bir ek istek her koşulda aynı; 11 Aralık'ta eklenen 300 cümlede bağlam yok | Rapor yazılırken kodla karşılaştırıldı; yöntem değişmedi | Evet (test kümesi açılmadı) |
+| 2026-12-23 | 3.2 | H-A2–H-A4 de ilk 295 test cümlesinde; H-A2 üç McNemar (S1–S2/S3/S4, ince ayarlı, bağlamsız); Holm ailesi 5 p değeri; Wilcoxon'da sıfır farklar çıkarılır; GA'lar yüzdelik bootstrap (10.000, tohum 42); analiz kodu `hypotheses_a.py` | Ön kayıt ikincil hipotezlerin kümesini ve H-A2'nin karşılaştırmalarını tanımlamıyordu; analiz kodu henüz yoktu | Evet (test kümesi açılmadı; kod doğrulama kümesi ve yapay veriyle sınandı) |
