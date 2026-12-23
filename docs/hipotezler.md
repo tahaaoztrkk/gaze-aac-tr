@@ -56,7 +56,8 @@ kayıtlı birincil sonucu kalmaz. H-A1 tutmazsa bu da raporlanacak bir bulgudur.
 - **H-A2:** S1 dört şema içinde en yüksek nominal tasarrufu, ama en düşük ilk-1 doğruluğu verir.
 - **H-A3:** İnce ayarlı Turkish-Gemma, ince ayarsız (sıfır atış) Turkish-Gemma'dan daha yüksek ilk-1 doğruluk verir (S1, bağlamsız).
 - **H-A4:** Diyalog bağlamı ilk-1 doğruluğu artırır (ince ayarlı model, S1).
-  > Bağlam: Doğrulama ve test kümesindeki **her** cümlenin `context` alanı var (karşı tarafın o cümleden hemen önce
+  > Bağlam: 11 Kasım derlemindeki doğrulama ve test cümlelerinin **her** birinin `context` alanı var (11 Aralık'ta eklenen
+  > 300 cümlede bağlam yok; bağlamlı koşul o 30 test cümlesinde bağlamsız koşulla aynıdır) (karşı tarafın o cümleden hemen önce
   > söylediği cümle; PR #19). Bu yüzden bağlamlı ve bağlamsız koşullar aynı cümlelerde, eşleştirilmiş ölçülür.
   > Bağlamlar üç türden karışık: cevabı güçlü ima eden, yalnızca konuyu veren ve genel ("Bir şey ister misin?").
   > **Sınırlılık:** Bağlamlar gerçek diyaloglardan kaydedilmedi, her cümle için ayrıca yazıldı. H-A4 "doğal diyalog
@@ -154,7 +155,9 @@ commit hash, model/adaptör sürümü ve kütüphane sürümleri yazılır.
   ilk 5'te olduğu cümlelerin oranı (karar verildi, PR #20; `CaseResult.first_rank`).
 - **Bulunma oranı:** Herhangi bir denemede bulunan cümlelerin oranı (CSV'de `bulunan`). Betimseldir; sonraki denemelerin
   maliyeti KSR'ye yansır.
-- Geri kontrol (kısaltması uyuşmayan adayı atma) ve morfolojik filtre bütün koşullarda aynı uygulanır.
+- Geri kontrol (kısaltması uyuşmayan adayı atma) ve bir ek istek (`EXPANDER_MAX_REFILLS=1`) bütün koşullarda aynı uygulanır.
+  Dilbilgisi süzgeci (`plausibility.py`) ve derlem önerileri yalnızca etkileşimli sistemdedir; simülasyonda kullanılmaz
+  (`simulate.py`, 23 Aralık düzeltmesi: önceki "morfolojik filtre" ifadesi kodla uyuşmuyordu).
 
 ### 2.4 Kullanıcı testi ölçütleri (`study.py`)
 
@@ -372,3 +375,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-20 | Özet, 3.2, 3.3 | Derleme 300 kısa cümle eklendi (PR #64; test 295 → 325); birincil H-A1 ilk 295 test cümlesinde, 325 ve yeni 30 ek olarak. Çalışma B modeli: v3 ölçüm gününden önce hazırsa v3, değilse v2; kilitte yazılır | Yeni cümleler ön kayıttan sonra ve bazı doğrulama sonuçları görüldükten sonra seçildi; birincil testi önceden tanımlı kümede tutmak seçim yanlılığını önler | Evet (test kümesi açılmadı; katılımcı verisi yok) |
 | 2026-12-21 | 4, 5 | Harici kamera, çene desteği ve monitör yok: deney dizüstünün kendi kamerasıyla ve basit baş sabitleme düzeniyle yapılır; monitör adımı düştü, yerine "dizüstünde 3 kişi θ'nın altına inemezse kimse dışlanmaz, hata sonuçların yanında verilir" kuralı (ölçüm gününden önce yazıldı). | Ekipman eksikliği; monitör olmadan eski kuralın 2. adımı uygulanamıyor | Evet (ölçüm günü 23 Aralık) |
 | 2026-12-21 | 3.2 | Test kümesi "Ocak'ta" değil, kilitten sonra ve savunmadan önce (en geç 29 Aralık) bir kez çalıştırılır; kilitteki kod ve modellerle, Taha. | Son savunma 31 Aralık; birincil sonuç (H-A1) savunmaya yetişmeli | Evet (test kümesi açılmadı) |
+| 2026-12-23 | 1.1, 2.3 | İki ifade kodla eşitlendi: simülasyonda dilbilgisi süzgeci yok ("morfolojik filtre" yazıyordu), geri kontrol ve bir ek istek her koşulda aynı; 11 Aralık'ta eklenen 300 cümlede bağlam yok | Rapor yazılırken kodla karşılaştırıldı; yöntem değişmedi | Evet (test kümesi açılmadı) |
