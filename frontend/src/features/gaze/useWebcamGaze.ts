@@ -63,10 +63,9 @@ const POSE_READ_DELAY_MS = 600;
 const POSE_CONFIRM_TIMEOUT_MS = 8000;
 const POSE_SETTLE_MS = 500;
 /**
- * Baş pozu turları bitip otomatik recenter'a geçmeden önce bekleme (8 Aralık).
- * POSE_SETTLE_MS'ten uzun: kullanıcı son pozdan çıkıp iki noktaya bakmaya
- * hazırlanırken örnek toplama erken başlarsa (uçtaki poza hâlâ geçişteyken)
- * ölçülen düzeltme yanlış çıkıp tüm oturuma yayılabiliyor.
+ * Baş pozu turları bitip doğrulamaya/canlıya geçmeden önce bekleme (8 Aralık;
+ * 23 Aralık'tan beri yalnızca bir rahatlama molası — eskiden bu süreden sonra
+ * otomatik bir ölçüm başlıyordu, PR #44'ün o adımı kaldırıldı, bkz. calibrate()).
  */
 const RECENTER_SETTLE_MS = 2000;
 /** Bu kadar kare üst üste göz kapalıysa uyarı çıkar (~0,5 sn); tek kırpış sessizce atlanır. */
@@ -179,11 +178,11 @@ interface Options {
   validate?: boolean;
 }
 
+/** calibrate() akışının adım sayısı; elle recenter() kendi totalSteps'ini ayrıca verir. */
 function totalSteps(validate: boolean): number {
   return (
     CALIBRATION_GRID.length +
     HEAD_POSES.length * (HEAD_POSE_POINTS.length + 1) +
-    RECENTER_POINTS.length +
     (validate ? VALIDATION_POINTS.length : 0)
   );
 }
@@ -510,33 +509,20 @@ export function useWebcamGaze({
       modelRef.current = model;
       setSampleCount(model.sampleCount);
 
-      // Son baş pozu turundan sonra baş düz pozisyona tam dönmemiş olabilir
-      // (PR #44); recenter() ile aynı iki noktalı ölçüm+düzeltme burada bir
-      // kez daha, otomatik uygulanır — kullanıcının o anki gerçek pozuna göre
-      // (başı hassas bir "sıfır"a döndürmesi şart değil, bkz. recenter() tanımı).
-      // 8 Aralık: bu adım `phase` 'calibrating' kalınca ekranda "Kalibrasyon"
-      // yazmaya devam ediyordu, kullanıcı bunun ayrı bir ölçüm olduğunu fark
-      // etmiyordu (eski GazeLive.tsx'teki açıklayıcı `setPrompt` burada
-      // kayboldu). Artık CalibrationScreen Boşluk'taki gibi "Ortalama" yazar.
       // Son poz turu "aşağı" (HEAD_POSES sırası) olduğu için baş o turdan
-      // çıkar çıkmaz hâlâ aşağı eğikken recenter başlıyordu; recenter
-      // noktalarının biri (0.15, 0.15) üst-sol köşeye yakın, yani göz hem
-      // yukarı dönüyor hem baş aşağı eğik kalıyor — göz kapağı açıklığının en
-      // zorlandığı kombinasyon (dikey titreme notuyla aynı kusur). Baş
-      // aralığa girsin diye POSE_SETTLE_MS kadar bekleyip başını rahatlatması
-      // için ayrı bir uyarı gösteriyoruz.
-      setPhase('recentering');
+      // çıkar çıkmaz hâlâ aşağı eğik olabilir; doğrulamaya/canlıya geçmeden
+      // önce rahatlaması için kısa bir bekleme (8 Aralık).
+      // 23 Aralık: bu adımda otomatik olarak çalışan iki noktalı
+      // ölçüm+düzeltme (PR #44) KALDIRILDI — Yusuf'un 7 ölçümlük karşılaştırmasında
+      // (bkz. proje notları) uygulandığında 5'te 3'ü hatayı kötüleştirdi ya da
+      // kötüleştirecekti; reddedildiği 2 durumda da reddin kendisi doğru
+      // karardı. Üstelik ölçüm tam olarak göz kapağı açıklığının en zorlandığı
+      // anda (göz yukarı/baş hâlâ aşağı eğik) alınıyordu. Elle Boşluk ile
+      // ortalama (aynı `recenter()` fonksiyonu, kullanıcı uygun anı kendi
+      // seçer) değişmeden kalıyor.
       setView((prev) => ({ ...(prev ?? emptyView()), point: null, pose: null }));
       await sleep(RECENTER_SETTLE_MS);
       guard(run);
-      const recenterGroups: Array<{ target: Point; samples: GazeSample[] }> = [];
-      for (const target of RECENTER_POINTS) {
-        step += 1;
-        recenterGroups.push({ target, samples: await collectAt(run, target, step) });
-      }
-      if (!model.recenter(recenterGroups)) {
-        setMessage('Ortalama için yeterli örnek yok; önceki düzeltme korunuyor.');
-      }
 
       // ?bakis: doğrulama yok, doğrudan canlıya (ölçüt orada D denemesi).
       if (!validateRef.current) {
