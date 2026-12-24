@@ -129,9 +129,9 @@ engellemez; karar deneyi yürütenindir ve aşağıdaki kurala göre verilir.
 
 » "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Çenenizi dayanağa koyun ve başınızı sabit tutun."
 
-- [ ] Her denemenin sonucu (ortalama, yatay, dikey hata, derece) not formuna yazıldı. Sonuç kayda da otomatik girer
-      (**[BEKLENİYOR — Yusuf]**, #51'e eklenecek); not formu yedektir, analizde ikisi karşılaştırılır. **11 Aralık'a kadar
-      kayda yazılmıyorsa not formu tek kaynaktır**: değerler, anketler gibi iki kişi tarafından ayrı ayrı girilip karşılaştırılır.
+- [ ] Her denemenin sonucu (ortalama, yatay, dikey hata, derece) not formuna yazıldı. Sonuç kayda yazılmaz (K4a 11 Aralık'a
+      kadar gelmedi): **not formu tek kaynaktır**; değerler, anketler gibi iki kişi tarafından ayrı ayrı girilip karşılaştırılır
+      (Bölüm 6).
 - [ ] Hata eşiği aşarsa yeniden kalibrasyon; **en fazla 2 tekrar.** Üçüncü denemede de aşarsa:
       » "Sistem bugün sizin gözünüzü yeterince doğru izleyemedi; bu sizinle değil, sistemle ilgili. Katkınız için teşekkür ederiz."
       Katılımcı **her iki koşuldan** dışlanır, nedeni not formuna yazılır. Yerine kimse alınmaz;
@@ -252,11 +252,10 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 
 ## Açık noktalar
 
-- **[EKİPLE — Taha]** Sağlayıcı `llamacpp` olarak kararlaştırıldı (20 Kasım). Hangi ince ayar sürümünün (GGUF) kullanılacağı ince ayar
-  koşusundan sonra netleşecek; o sürüm bütün oturumlarda sabit kalır.
-- **[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı ve derece cinsinden hata #51'de geldi; sonucun kayda yazılması (K4a) bekleniyor
-  (deneme başına bir satır özet yeterli). **Son tarih 11 Aralık:** gelmezse not formu tek kaynak olur (4.4) ve K oturumları onu
-  beklemez.
+- Sağlayıcı `llamacpp` (20 Kasım); model v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (SHA-256'nın ilk 12 hanesi `9cc22f483602`; ön
+  kayıt, 23 Aralık). Bu dosya bütün oturumlarda sabit kalır ve not formuna yazılır.
+- Kalibrasyon ekranı ve derece cinsinden hata #51'de geldi. Sonucun kayda yazılması (K4a) 11 Aralık'a kadar gelmedi; not formu
+  tek kaynaktır (4.4, 6).
 - 25 Kasım fare provası: Bölüm 8'e göre **prova cümle setiyle** yapılır. 4.4 atlanır (`GAZE_SOURCE=mouse`), geri kalan adımlar ve
   süreler bu yönergeyle denenir; prova `P` koduyla
   yapılır. Okunacak metinler provada **yüksek sesle** okunur; takılınan ya da katılımcının soru sorduğu her yer not edilip

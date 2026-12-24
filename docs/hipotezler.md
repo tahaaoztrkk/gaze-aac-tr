@@ -299,7 +299,8 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
 - **Set dengesi (kontrol edildi):** 1. set 39 kelime / 248 karakter, 2. set 38 kelime / 249 karakter.
 - **Sızıntı:** Deney cümleleri ve yakın biçimleri derlemde yok; `build_corpus` bunu her derlemede kontrol ediyor (PR #17).
   Test kümesinde de eğitimdeki bir cümlenin yakın biçimi bulunmaz (anlam grupları birlikte sabitlenir, PR #14).
-- **Oturum:** 5 dk eğitim → kalibrasyon → blok 1 → 2 dk mola → yeniden kalibrasyon → blok 2 → anket + SUS. 35–40 dk.
+- **Oturum:** onam ve demografi → 5 dk eğitim → kalibrasyon → 2 dk serbest deneme → blok 1 → 2 dk mola (blok 1 B ise SUS-TR
+  burada) → yeniden kalibrasyon → blok 2 → blok 2 B ise SUS-TR, sonra k1–k5. 40–45 dk (`docs/oturum-yonergesi.md` 1).
 - **Kod:** `sentences.json`'un özeti (`materials`) her kayda yazılır; katılımcılar arasında değişirse `check_sessions` uyarır.
   Bu dosya `onkayit-v1`'den sonra değiştirilmez.
 
@@ -364,8 +365,9 @@ iki kişi dışlanırsa A→B ve B→A sıralarından birer kişi kalır ve geri
   kaydedilir; `study.py` yalnızca `K` kodlarını okuduğu için analize girmez. Prova yapan ekip üyesi sonra kendi `K` oturumuna da
   katılır; provadaki alıştırma etkisi sınırlılık olarak yazılır.
 
-**Veri koruma:** Kamera görüntüsü ve 478 noktalı yüz ağı yazılmaz; yalnızca öznitelik vektörü, zaman damgaları, bakış tahminleri ve
-seçim olayları kaydedilir. `data/sessions/` repoya girmez. Ad–kod eşleşmesi repoda değil, ayrı ve şifreli bir dosyada durur.
+**Veri koruma:** Kamera görüntüsü ve 478 noktalı yüz ağı yazılmaz; yalnızca zaman damgaları, bakış tahminleri (ekran konumu) ve
+seçim olayları kaydedilir. Öznitelik vektörü tarayıcıda kalır, kayda yazılmaz (K2g, 6 Aralık). `data/sessions/` repoya girmez.
+Ad–kod eşleşmesi repoda değil, ayrı ve şifreli bir dosyada durur.
 Tam yüz ağını (478 nokta) kaydeden `?olcum` sayfası yalnızca **ekip içi** göz takibi ölçümleri (17 Kasım raporu) içindir;
 katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 
@@ -394,3 +396,4 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-23 | 1.1, 2.3 | İki ifade kodla eşitlendi: simülasyonda dilbilgisi süzgeci yok ("morfolojik filtre" yazıyordu), geri kontrol ve bir ek istek her koşulda aynı; 11 Aralık'ta eklenen 300 cümlede bağlam yok | Rapor yazılırken kodla karşılaştırıldı; yöntem değişmedi | Evet (test kümesi açılmadı) |
 | 2026-12-23 | 3.2 | H-A2–H-A4 de ilk 295 test cümlesinde; H-A2 üç McNemar (S1–S2/S3/S4, ince ayarlı, bağlamsız); Holm ailesi 5 p değeri; Wilcoxon'da sıfır farklar çıkarılır; GA'lar yüzdelik bootstrap (10.000, tohum 42); analiz kodu `hypotheses_a.py` | Ön kayıt ikincil hipotezlerin kümesini ve H-A2'nin karşılaştırmalarını tanımlamıyordu; analiz kodu henüz yoktu | Evet (test kümesi açılmadı; kod doğrulama kümesi ve yapay veriyle sınandı) |
 | 2026-12-23 | 4 | B'nin modeli yazıldı: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet `9cc22f483602`). Seçim Taha'nın, 20 Aralık kuralıyla: v3 ölçüm gününden önce (13 Aralık) eğitildi ve demo dizüstünde çalışıyor. Bilgi için v2 ile karşılaştırma (doğrulama kümesinin ilk 100 cümlesi, S1, demo dizüstü): ilk-1 bağlamlı v3 7, v2 11; bağlamsız v3 2, v2 5 (100 cümlede); KSR bağlamlı %31,7 ve %30,0, bağlamsız %27,0 ve %27,1; eşli fark anlamlı değil (bağlamlı ilk-1, kesin McNemar p = 0,39) | Kilit commit'inde yazılması gereken bilgi. Model bu karşılaştırmaya göre seçilmedi; kural 20 Aralık'ta yazılmıştı | Evet (test kümesi açılmadı; yalnızca doğrulama kümesinin ilk 100 cümlesi) |
+| 2026-12-24 | 4, 5 | İki ifade yönerge ve kodla eşitlendi: oturum akışı (2 dk serbest deneme, SUS-TR B bloğundan hemen sonra, k1–k5 en sonda, 40–45 dk; `docs/oturum-yonergesi.md` 1) ve kayıt içeriği (öznitelik vektörü kayda yazılmaz, K2g) | Rapor yazılırken yönerge ve kodla karşılaştırıldı; yöntem değişmedi | Evet (katılımcı verisi yok; test kümesi açılmadı) |
