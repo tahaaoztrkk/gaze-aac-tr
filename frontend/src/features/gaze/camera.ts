@@ -21,14 +21,23 @@ export class CameraError extends Error {
  * görüntüyü zaten 256x256'ya küçültür. Daha yüksek çözünürlük yalnızca kare
  * kopyalama süresini artırır.
  */
-const VIDEO_CONSTRAINTS: MediaTrackConstraints = {
-  facingMode: 'user',
-  width: { ideal: 640 },
-  height: { ideal: 480 },
-  frameRate: { ideal: 30 },
-};
+const DEFAULT_SIZE: VideoSize = { width: 640, height: 480 };
 
-export async function openCamera(video: HTMLVideoElement): Promise<MediaStream> {
+export interface VideoSize {
+  width: number;
+  height: number;
+}
+
+export async function openCamera(
+  video: HTMLVideoElement,
+  size: VideoSize = DEFAULT_SIZE,
+): Promise<MediaStream> {
+  const constraints: MediaTrackConstraints = {
+    facingMode: 'user',
+    width: { ideal: size.width },
+    height: { ideal: size.height },
+    frameRate: { ideal: 30 },
+  };
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
     throw new CameraError(
       'Kamera yalnızca güvenli bağlamda açılır: sayfayı localhost ya da https üzerinden açın.',
@@ -38,7 +47,7 @@ export async function openCamera(video: HTMLVideoElement): Promise<MediaStream> 
 
   let stream: MediaStream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: VIDEO_CONSTRAINTS, audio: false });
+    stream = await navigator.mediaDevices.getUserMedia({ video: constraints, audio: false });
   } catch (error) {
     const name = error instanceof DOMException ? error.name : '';
     if (name === 'NotAllowedError' || name === 'SecurityError') {
