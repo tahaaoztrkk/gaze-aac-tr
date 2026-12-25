@@ -126,7 +126,9 @@ Sağlayıcılar yalnızca eğitim kümesini görür, ölçüm doğrulama kümesi
 yapılır (`--corpus` ve `--train` ile değiştirilebilir). Sonuç
 `results/simulation.csv` dosyasına yazılır. Rapora giden tablo budur.
 Cümlelerde bağlam alanı yoksa "bağlam var" koşulu atlanır, çünkü aynı istemi
-ikinci kez koşmaktan farkı olmaz.
+ikinci kez koşmaktan farkı olmaz. `--contexts` ile yalnızca istenen bağlam
+koşulu koşulur (`without` bağlamsız, `with` bağlamlı); büyük modelde her koşul
+saatler sürebildiği için test koşusu koşulları ayrı ayrı çalıştırır.
 
 Açık yazılan kelimenin maliyeti, harf sayısından o kelimenin kısaltmasının
 seçim sayısı düşülerek hesaplanır (S1'de 1, S2–S3'te 2, S4'te harf +
@@ -354,6 +356,33 @@ API modelini üst sınır karşılaştırması olarak kullanmak için
 `EXPANDER_PROVIDER=openai_compatible` ve `LLM_*` değişkenlerini doldurun.
 **API anahtarını `.env` dosyasına yazın, koda gömmeyin** — `.gitignore`
 `.env` dosyasını zaten dışarıda tutuyor.
+
+### Test kümesi koşusu (Çalışma A, ön kayıtlı)
+
+Test kümesi ön kayıt kilidinden (`onkayit-v1`) sonra bir kez koşulur
+(`docs/hipotezler.md`, 3.2). Bunun için `notebooks/test_kosusu_colab.ipynb`
+kullanılır. Defterin iki aşaması var:
+
+1. **Deneme (kilitten önce):** Doğrulama kümesinden 21 cümleyle süre ve
+   tekrarlanabilirlik denemesi. Adaptörün ve taban modelin sürümünü, kütüphane
+   sürümlerini ve test koşusunun tahmini süresini yazdırır. Bunlar kilitten önce
+   ön kayda girer.
+2. **Test (kilitten sonra, bir kez):** Yalnızca `onkayit-v1` etiketindeki kodla
+   çalışır. Koşullar sırayla, her biri ayrı dosyaya koşulur: bigram'ın 8 koşulu,
+   testlerin kullandığı 6 koşul (ince ayarlı S1–S4 bağlamsız, ince ayarlı S1
+   bağlamlı, sıfır atış S1 bağlamsız), zaman kalırsa kalan 10 koşul. Sonunda
+   `hypotheses_a` çalışır.
+
+İki model de Colab'da `hf_local` ile, ışın aramasıyla (`--decoding beam`)
+koşulur. Bu üretim belirlenimcidir. Ek istek örnekler, ama tohumu sabittir.
+llama.cpp ise paralel isteklerde aynı girdiye farklı aday verebildiği için test
+koşusunda kullanılmaz. Her koşul `simulate.py`'nin tek bir çağrısıdır, örneğin:
+
+```bash
+python -m gaze_aac.evaluation.simulate --providers hf_local --adapter <v3 adaptörü> \
+  --schemes S1 --contexts without --decoding beam --beams 5 --max-new-tokens 24 \
+  --out results/ince_S1_yok.csv
+```
 
 ## Demo bilgisayarı (llama.cpp)
 

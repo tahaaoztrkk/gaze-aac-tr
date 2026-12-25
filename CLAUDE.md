@@ -69,6 +69,7 @@ data/study/                       Kullanıcı testi cümleleri (sentences.json) 
 data/processed/, data/sessions/, models/, results/*   Repoya girmez (.gitignore)
 docs/                             architecture, setup, ws-protocol (+ ws-schema.json), hipotezler, yönergeler
 notebooks/qlora_colab.ipynb       Colab'da ince ayar ve GGUF dışa aktarma
+notebooks/test_kosusu_colab.ipynb Çalışma A test koşusu: kilitten önce süre denemesi, sonra bir kez
 report/                           rapor.docx: bölüm şablonundan Word rapor (İngilizce; tek kaynak, aynı anda tek kişi
                                   düzenler, PR'la girer; CI LibreOffice ile önizleme PDF'i üretir; kurallar report/README.md)
 ```
@@ -215,6 +216,11 @@ adaptör → `hf_local` ya da GGUF'a çevrilip `llamacpp` (demo bilgisayarı,
 llama-server yükler; backend yalnızca `LLAMACPP_MODEL` (varsayılan
 `turkish-gemma-aac-v3-Q4_K_M.gguf`, eski sürümler `-v2-` ve sürümsüz)
 ile yüklü dosyayı açılışta `/props`'tan denetler ve uyuşmazlıkta uyarır.
+Test kümesi koşusu (Çalışma A, kilitten sonra bir kez) llama.cpp ile değil,
+Colab'da `hf_local` ve ışın aramasıyla yapılır, çünkü llama.cpp paralel
+isteklerde tekrarlanabilir sonuç vermiyor. Defter:
+`notebooks/test_kosusu_colab.ipynb`. Her koşul ayrı bir `simulate.py` çağrısıdır
+(`--contexts without|with`), sıra ön kayıttadır.
 
 ## Çalıştırma ve test
 
