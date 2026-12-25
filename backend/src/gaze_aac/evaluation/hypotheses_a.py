@@ -25,6 +25,11 @@ cümleler betimsel tabloda ayrıca verilir.
 
 Bootstrap: cümleler üzerinden 10.000 yeniden örnekleme, tohum 42, yüzdelik aralık.
 Oran farkının güven aralığı da aynı yöntemle hesaplanır.
+
+Betimsel tabloda gecikme iki türlüdür: ``istek_ort_ms`` bir genişletmenin (ek istek dahil)
+ortalama süresidir, raporun "latency" tanımı budur ve ``simulate.py``'nin ``istek_ms``
+sütunuyla aynı hesaptır; ``gecikme_medyan_ms`` cümle başına toplam model süresinin
+medyanıdır (bütün turlar).
 """
 
 from __future__ import annotations
@@ -67,10 +72,22 @@ class Row:
     first_rank: int | None
     found: bool
     latency_ms: float
+    words: int = 0
+    found_round: int | None = None
 
     @property
     def key(self) -> str:
         return sentence_key(self.text)
+
+    @property
+    def requests(self) -> int:
+        """Cümle için yapılan genişletme sayısı (tur sınırı yok, ``MAX_ROUNDS = 0``).
+
+        Bulunduysa bulunduğu tura kadar (0 tabanlı tur + 1), bulunmadıysa bütün
+        turlar: tam kısaltma ve her kelimenin açıldığı birer tur (kelime + 1).
+        ``gecikme_ms`` bu isteklerin toplam süresidir.
+        """
+        return self.found_round + 1 if self.found_round is not None else self.words + 1
 
     @property
     def top1(self) -> bool:
@@ -92,6 +109,7 @@ def load_rows(paths: Iterable[Path]) -> list[Row]:
         with path.open(encoding="utf-8", newline="") as handle:
             for record in csv.DictReader(handle):
                 rank = record["ilk_sira"].strip()
+                found_round = record["bulunan_tur"].strip()
                 rows.append(
                     Row(
                         scheme=record["sema"].strip().upper(),
@@ -101,8 +119,10 @@ def load_rows(paths: Iterable[Path]) -> list[Row]:
                         letters=int(record["harf"]),
                         selections=int(record["secim"]),
                         first_rank=int(rank) if rank else None,
-                        found=bool(record["bulunan_tur"].strip()),
+                        found=bool(found_round),
                         latency_ms=float(record["gecikme_ms"] or 0.0),
+                        words=int(record["kelime"]),
+                        found_round=int(found_round) if found_round else None,
                     )
                 )
     return rows
@@ -366,6 +386,7 @@ class Summary:
     mrr: float
     found: float
     latency_median_ms: float
+    expansion_ms: float
 
 
 def summarize(rows: Sequence[Row], keys_by_set: dict[str, set[str] | None]) -> list[Summary]:
@@ -404,6 +425,8 @@ def summarize(rows: Sequence[Row], keys_by_set: dict[str, set[str] | None]) -> l
                     / n,
                     found=100.0 * sum(r.found for r in picked) / n,
                     latency_median_ms=float(statistics.median(r.latency_ms for r in picked)),
+                    expansion_ms=sum(r.latency_ms for r in picked)
+                    / sum(r.requests for r in picked),
                 )
             )
     return summaries
@@ -439,6 +462,7 @@ def write_outputs(out: Path, tests: list[TestResult], summaries: list[Summary]) 
                 "mrr": f"{s.mrr:.4f}",
                 "bulunan": f"{s.found:.2f}",
                 "gecikme_medyan_ms": f"{s.latency_median_ms:.1f}",
+                "istek_ort_ms": f"{s.expansion_ms:.1f}",
             }
             for s in summaries
         ],
