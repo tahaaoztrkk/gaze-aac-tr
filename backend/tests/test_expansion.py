@@ -470,6 +470,23 @@ class TestContextOptions:
         cases = [SimulationCase(text="Evet.", context="Su ister misin?")]
         assert context_options_for(cases) == (False, True)
 
+    def test_requested_single_condition(self) -> None:
+        cases = [SimulationCase(text="Evet.", context="Su ister misin?")]
+        assert context_options_for(cases, ["without"]) == (False,)
+        assert context_options_for(cases, ["with"]) == (True,)
+
+    def test_requested_order_is_fixed_and_deduplicated(self) -> None:
+        cases = [SimulationCase(text="Evet.", context="Su ister misin?")]
+        assert context_options_for(cases, ["with", "without", "with"]) == (False, True)
+
+    def test_requested_with_context_but_corpus_has_none(self) -> None:
+        with pytest.raises(ValueError, match="bağlam yok"):
+            context_options_for([SimulationCase(text="Su istiyorum.")], ["with"])
+
+    def test_requested_unknown_choice(self) -> None:
+        with pytest.raises(ValueError, match="Bilinmeyen"):
+            context_options_for([SimulationCase(text="Su istiyorum.")], ["var"])
+
 
 class _FakeCuda:
     def __init__(self, available: bool, capability: tuple[int, int]) -> None:

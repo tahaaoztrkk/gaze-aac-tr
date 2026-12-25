@@ -25,6 +25,7 @@ from __future__ import annotations
 import asyncio
 import csv
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
@@ -221,9 +222,32 @@ def warm_up_services(services: dict[str, ExpansionService]) -> None:
         print(f"[{service.provider_name}] yüklendi ({time.perf_counter() - started:.0f} sn)")
 
 
-def context_options_for(cases: list[SimulationCase]) -> tuple[bool, ...]:
-    """Koşulacak bağlam seçenekleri: bağlamlı cümle yoksa yalnızca bağlamsız."""
-    return (False, True) if any(case.context for case in cases) else (False,)
+CONTEXT_CHOICES = {"without": False, "with": True}
+"""``--contexts`` değerleri: ``without`` bağlamsız, ``with`` bağlamlı koşul."""
+
+
+def context_options_for(
+    cases: list[SimulationCase], requested: Sequence[str] | None = None
+) -> tuple[bool, ...]:
+    """Koşulacak bağlam seçenekleri.
+
+    ``requested`` verilmezse: bağlamlı cümle varsa ikisi, yoksa yalnızca bağlamsız.
+    Verilirse yalnızca istenen koşullar, her zaman bağlamsız önce. Büyük modelde
+    her koşul saatler sürebildiği için koşullar ayrı ayrı çalıştırılabilsin diye
+    var. Belirlenimci üretimde (ışın araması, sabit tohumlu ek istek) ayrı koşulan
+    bir koşulun sonucu, koşullar birlikte koşulduğundakiyle aynıdır.
+    """
+    if requested is None:
+        return (False, True) if any(case.context for case in cases) else (False,)
+    unknown = sorted(set(requested) - CONTEXT_CHOICES.keys())
+    if unknown:
+        raise ValueError(f"Bilinmeyen bağlam seçeneği: {unknown}. Seçenekler: without, with")
+    options = tuple(sorted({CONTEXT_CHOICES[choice] for choice in requested}))
+    if True in options and not any(case.context for case in cases):
+        raise ValueError(
+            "Değerlendirme cümlelerinde bağlam yok; bağlamlı koşul (--contexts with) koşulamaz."
+        )
+    return options
 
 
 def write_csv(results: list[SimulationStats], path: Path) -> None:
@@ -357,6 +381,16 @@ def main() -> None:
     )
     parser.add_argument("--beams", type=int, default=None, help="hf_local: ışın sayısı")
     parser.add_argument(
+        "--contexts",
+        nargs="+",
+        choices=tuple(CONTEXT_CHOICES),
+        default=None,
+        help=(
+            "koşulacak bağlam koşulları: without = bağlamsız, with = bağlamlı "
+            "(varsayılan: derlemde bağlam varsa ikisi de)"
+        ),
+    )
+    parser.add_argument(
         "--adapter",
         type=Path,
         default=None,
@@ -409,8 +443,11 @@ def main() -> None:
 
     # Bağlamı olmayan cümlelerde "bağlam var" koşulu aynı istemi ikinci kez
     # koşar: tabloya bilgi katmaz, büyük modelde süreyi ikiye katlar.
-    context_options = context_options_for(cases)
-    if context_options == (False,):
+    try:
+        context_options = context_options_for(cases, args.contexts)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    if args.contexts is None and context_options == (False,):
         print("Değerlendirme cümlelerinde bağlam yok, yalnızca bağlamsız koşullar koşuluyor.")
 
     results = asyncio.run(
