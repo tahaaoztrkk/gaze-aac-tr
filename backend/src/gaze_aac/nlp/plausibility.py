@@ -3,17 +3,23 @@
 Geri kontrol yalnızca baş harflere bakar; dil modeli harflere uyan her şeyi
 üretebilir. Kullanıcı testinde "s i" için "Salyamımın ilacını." gibi adaylar
 göründü: ilk kelime Türkçede yok (çift iyelik), cümlenin yüklemi yok. Bu
-modül iki kaba ama güvenli kural uygular:
+modül üç kaba ama güvenli kural uygular:
 
 1. **Tanınmayan kelime.** Zemberek'in çözümleyemediği ve eğitim derleminde de
    geçmeyen kelime içeren aday atılır. Derlemdeki kelimeler serbesttir:
    Zemberek "buzdolabı", "blender" gibi gerçek kelimeleri de tanımıyor.
-2. **Yüklemsiz cümle.** Son kelime belirtme (-ı) ya da tamlayan (-ın) hali
+2. **Yalnızca tek harf.** Model bazen kısaltmanın kendisini geri yazar ("d a"
+   için "D a."). Geri kontrol açık yazılmış kelimeyi kabul ettiği için bu aday
+   geçer, Zemberek de tek harfi kısaltma sayar. Bütün kelimeleri tek harfli aday
+   atılır. Tek harfli kelime ("O günler…", "Hayır, o değil.") başka kelimelerle
+   birlikte geçtiği sürece serbesttir (26 Aralık, prova).
+3. **Yüklemsiz cümle.** Son kelime belirtme (-ı) ya da tamlayan (-ın) hali
    almış bir *isimse* cümle yarım kalmıştır ("... ilacını."). Zamirler
    ("Bağışla beni.") ve sıfat kökenliler ("ayın kaçı?") muaftır.
 
 Derlemin 3.207 cümlesinde bu kurallar hiçbir cümleyi atmıyor (derlem
-kelimeleri serbest olduğu için 1. kural, muafiyetlerle 2. kural).
+kelimeleri serbest olduğu için 1. kural, derlemde bütün kelimeleri tek harfli
+cümle olmadığı için 2. kural, muafiyetlerle 3. kural).
 
 "Salyamı içemiyorum." gibi dilbilgisi doğru ama anlamca garip adayları bu
 modül yakalamaz; onlar için model olasılığı eşiği
@@ -52,6 +58,8 @@ class PlausibilityFilter:
         words = tokenize(sentence)
         if not words:
             return "boş aday"
+        if all(len(word) == 1 for word in words):
+            return "yalnızca tek harf"
         analyses = self._analyzer.analyze_words(words)
         if analyses is None:
             # Zemberek kelimeleri farklı böldü; karar verilemez, aday kalır.

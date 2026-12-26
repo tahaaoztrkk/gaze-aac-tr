@@ -42,9 +42,18 @@ class TestPlausibilityFilter:
     def test_dangling_object_is_rejected(self, zemberek_filter: PlausibilityFilter) -> None:
         assert zemberek_filter.reason("Salyamın ilacını.") == "yüklemsiz cümle"
 
+    @pytest.mark.parametrize("sentence", ["D a.", "d a", "H y s.", "D."])
+    def test_echoed_abbreviation_is_rejected(
+        self, zemberek_filter: PlausibilityFilter, sentence: str
+    ) -> None:
+        """Prova, 26 Aralık: "d a" için model kısaltmanın kendisini aday yazdı."""
+        assert zemberek_filter.reason(sentence) == "yalnızca tek harf"
+
     @pytest.mark.parametrize(
         "sentence",
         [
+            "O günler çok güzeldi.",
+            "Hayır, o değil.",
             "Su istiyorum.",
             "Sesim iyileşiyor.",
             "Sıcak içecek.",
@@ -72,6 +81,24 @@ class TestPhrasebook:
 
 
 class TestServiceExtras:
+    async def test_echoed_abbreviation_passes_back_check_but_not_filter(
+        self, zemberek_filter: PlausibilityFilter
+    ) -> None:
+        """Geri kontrol "D a." adayını geçirir; yalnızca uygulamadaki süzgeç gizler.
+
+        Simülasyon ``ExpansionService``'i süzgeçsiz kurar, o yol değişmez.
+        """
+        request = ExpansionRequest(abbreviation="d a", top_k=2)
+        bare = await ExpansionService(_Scripted(["D a.", "Dişim ağrıyor."])).expand(request)
+        assert [c.valid for c in bare.candidates] == [True, True]
+        filtered = await ExpansionService(
+            _Scripted(["D a.", "Dişim ağrıyor."]), max_refills=0, plausibility=zemberek_filter
+        ).expand(request)
+        assert [(c.text, c.valid) for c in filtered.candidates] == [
+            ("Dişim ağrıyor.", True),
+            ("D a.", False),
+        ]
+
     async def test_implausible_candidates_are_hidden_and_refilled(self) -> None:
         provider = _Scripted(["Salyamımın ilacını.", "Su istiyorum."], ["Sabun istiyorum."])
         service = ExpansionService(
