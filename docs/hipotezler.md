@@ -25,8 +25,8 @@ Kod ile bu dosya ayrışırsa, veri toplanmadan önce biri düzeltilir.
 |---|---|---|
 | Soru | Türkçede hangi kısaltma şeması en iyi tuş tasarrufu–doğruluk dengesini verir? | Kısaltma sistemi, harf harf göz klavyesine göre yazma hızını artırır mı? |
 | Gözlem birimi | Cümle | Katılımcı |
-| Tasarım | 4 şema × 3 model × bağlamlı/bağlamsız = 24 koşul, aynı cümlelerle eşleştirilmiş | Denek içi, 2 koşul (A harf harf, B kısaltma), karşıt dengelemeli |
-| Örneklem | Ayrılmış test kümesi: 295 cümle (doğrulama 291, eğitim 2.321; 11 Kasım derlemi) | Proje ekibinin 4 üyesi (K01–K04); hipotez testi yok, betimsel |
+| Tasarım | 4 şema × 3 model × bağlamlı/bağlamsız = 24 koşul, aynı cümlelerle eşleştirilmiş; testler bunların 6'sını kullanır, koşu sırası 3.2'de | Denek içi, 2 koşul (A harf harf, B kısaltma), karşıt dengelemeli |
+| Örneklem | Ayrılmış test kümesi: 295 cümle (doğrulama 291, eğitim 2.321; 11 Kasım derlemi). 11 Aralık'ta 300 kısa cümle eklendi (test 325, doğrulama 321, eğitim 2.561; PR #64); birincil sonuç yine ilk 295 cümleden, bkz. 3.2 | Proje ekibinin 4 üyesi (K01–K04); hipotez testi yok, betimsel |
 | Kod | `python -m gaze_aac.evaluation.simulate` | `python -m gaze_aac.evaluation.study` |
 
 ---
@@ -56,7 +56,8 @@ kayıtlı birincil sonucu kalmaz. H-A1 tutmazsa bu da raporlanacak bir bulgudur.
 - **H-A2:** S1 dört şema içinde en yüksek nominal tasarrufu, ama en düşük ilk-1 doğruluğu verir.
 - **H-A3:** İnce ayarlı Turkish-Gemma, ince ayarsız (sıfır atış) Turkish-Gemma'dan daha yüksek ilk-1 doğruluk verir (S1, bağlamsız).
 - **H-A4:** Diyalog bağlamı ilk-1 doğruluğu artırır (ince ayarlı model, S1).
-  > Bağlam: Doğrulama ve test kümesindeki **her** cümlenin `context` alanı var (karşı tarafın o cümleden hemen önce
+  > Bağlam: 11 Kasım derlemindeki doğrulama ve test cümlelerinin **her** birinin `context` alanı var (11 Aralık'ta eklenen
+  > 300 cümlede bağlam yok; bağlamlı koşul o 30 test cümlesinde bağlamsız koşulla aynıdır) (karşı tarafın o cümleden hemen önce
   > söylediği cümle; PR #19). Bu yüzden bağlamlı ve bağlamsız koşullar aynı cümlelerde, eşleştirilmiş ölçülür.
   > Bağlamlar üç türden karışık: cevabı güçlü ima eden, yalnızca konuyu veren ve genel ("Bir şey ister misin?").
   > **Sınırlılık:** Bağlamlar gerçek diyaloglardan kaydedilmedi, her cümle için ayrıca yazıldı. H-A4 "doğal diyalog
@@ -154,13 +155,16 @@ commit hash, model/adaptör sürümü ve kütüphane sürümleri yazılır.
   ilk 5'te olduğu cümlelerin oranı (karar verildi, PR #20; `CaseResult.first_rank`).
 - **Bulunma oranı:** Herhangi bir denemede bulunan cümlelerin oranı (CSV'de `bulunan`). Betimseldir; sonraki denemelerin
   maliyeti KSR'ye yansır.
-- Geri kontrol (kısaltması uyuşmayan adayı atma) ve morfolojik filtre bütün koşullarda aynı uygulanır.
+- Geri kontrol (kısaltması uyuşmayan adayı atma) ve bir ek istek (`EXPANDER_MAX_REFILLS=1`) bütün koşullarda aynı uygulanır.
+  Dilbilgisi süzgeci (`plausibility.py`) ve derlem önerileri yalnızca etkileşimli sistemdedir; simülasyonda kullanılmaz
+  (`simulate.py`, 23 Aralık düzeltmesi: önceki "morfolojik filtre" ifadesi kodla uyuşmuyordu).
 
 ### 2.4 Kullanıcı testi ölçütleri (`study.py`)
 
 - **`wpm`** = (karakter − 1) / saniye × 60 / 5. Karakter: noktalamasız hedefin boşluk dahil uzunluğu. Süre: ilk seçimden doğru
-  seslendirmeye kadar (hedefi okuma süresi girmez). **[DOĞRULANACAK]** Kodda MacKenzie'ye atıf var; atıf yapmadan önce kaynak açılıp
-  kontrol edilecek. "5 karakter = 1 kelime" uzlaşımı Türkçede de kullanılır, aksi hâlde İngilizce çalışmalarla karşılaştırılamaz;
+  seslendirmeye kadar (hedefi okuma süresi girmez). Tanım, metin girişi literatüründeki standart WPM tanımıdır
+  (Wobbrock, 2007, "Measures of Text Entry Performance", Denklem 3.1; künye ve sayfalar 47–74, bölüm PDF'inden doğrulandı,
+  PR #38). Tek fark: noktalama sayılmaz, çünkü arayüzde noktalama tuşu yoktur. "5 karakter = 1 kelime" uzlaşımı Türkçede de kullanılır, aksi hâlde İngilizce çalışmalarla karşılaştırılamaz;
   sınırlılık olarak yazılır.
 - **Görev:** Kopyalama. Hedef cümle gösterilir; cümle ancak hedefle eşleşen seslendirmeyle biter (tam düzeltme koşulu).
   Düzeltme maliyeti böylece WPM'in içindedir.
@@ -170,10 +174,14 @@ commit hash, model/adaptör sürümü ve kütüphane sürümleri yazılır.
   ezberlemediğini ölçer, gerçek hatayı değil.
   **[EKİPLE — Berkay, Yusuf]** `fit_calibration` şu an hatayı eğitim noktalarından hesaplıyor (Berkay'ın notu,
   `docs/oneri-canli-bakis-mesaji.md`). Dışlama kuralı (Bölüm 5) ancak `calibration_sample` mesajına `purpose: "fit" | "validate"`
-  alanı eklenip `mean_error_deg` yalnızca doğrulama noktalarından hesaplandığında uygulanabilir. Kalibrasyon ekranı 14 Kasım'da
-  yazılacağı için bu karar ondan önce verilmeli.
+  alanı eklenip `mean_error_deg` yalnızca doğrulama noktalarından hesaplandığında uygulanabilir. Kalibrasyon ekranı bu ayrımla
+  yazılmadan hiçbir K oturumu başlamaz.
+  **Karşılandı (26 Aralık):** Hata, #51'den (4 Aralık) beri tarayıcıda, modele girmeyen 6 doğrulama noktasında
+  (`VALIDATION_POINTS`) hesaplanıyor. Sunucudaki `fit_calibration` hiçbir sayfadan çağrılmıyor (K1-a, 6 Aralık).
 - **SUS:** `study.sus_score` (tek maddeler yanıt − 1, çift maddeler 5 − yanıt, × 2,5). Geçerlik çalışması yapılmış Türkçe sürüm
-  kullanılır; kendi çevirimiz kullanılmaz. **[DOĞRULANACAK]** Sürüm ve kaynak 11 Kasım'da `data/study/` altına yazılacak.
+  kullanılır; kendi çevirimiz kullanılmaz: SUS-TR (Demirkol ve Şeneler, 2018, *Uşak Üniversitesi Sosyal Bilimler Dergisi*
+  11(3), 237–253). 10 maddesi 10 Kasım'da yayımlanan Tablo A2 ile karakter karakter karşılaştırıldı ve birebir aynı;
+  `data/study/anket_formu.md`.
 
 ---
 
@@ -195,13 +203,73 @@ olduğu için Shapiro-Wilk/t-testi kullanılmaz.
 | H-A1 | Cümle başına toplam seçim, S4 vs S1 | Wilcoxon işaretli sıralar | Eşleştirilmiş sıra-iki serili korelasyon; medyan fark, bootstrap %95 GA |
 | H-A2, H-A3, H-A4 | İlk denemede ilk-1 doğru/yanlış | Kesin McNemar | Oran farkı, %95 GA |
 
+**Testlerin ayrıntısı (23 Aralık, Polat; test kümesi açılmadan ve analiz kodu yazılırken):**
+- **Küme:** H-A1 gibi **H-A2–H-A4 de ilk 295 test cümlesinde** test edilir (gerekçe aşağıda, "Derlem genişlemesi"). 325 cümle
+  ve yalnızca yeni 30 cümle betimsel tabloda verilir, test edilmez.
+- **H-A2:** İnce ayarlı model, bağlamsız. S1'in ilk-1'i S2, S3 ve S4'le ayrı ayrı kesin McNemar ile karşılaştırılır (3 test).
+  H-A2, üç karşılaştırmanın üçünde de S1 daha düşük ve düzeltilmiş p < 0,05 ise desteklenir. "En yüksek nominal tasarruf"
+  kısmı koddan hesaplanır (`theoretical_savings`), test edilmez.
+- **H-A3:** S1, bağlamsız; sıfır atış ile ince ayarlı. **H-A4:** İnce ayarlı, S1; bağlamsız ile bağlamlı.
+- **Holm ailesi:** H-A2'nin 3 testi + H-A3 + H-A4 = **5 p değeri**.
+- **Wilcoxon (H-A1):** Farkı sıfır olan cümleler testten çıkarılır (`zero_method="wilcox"`, scipy varsayılanı); sayıları
+  raporlanır. Etki büyüklüğü sıfır olmayan farkların sıralarından hesaplanır.
+- **Güven aralıkları:** Medyan fark (H-A1) ve oran farkı (H-A2–H-A4) için aynı yüzdelik bootstrap: cümleler üzerinden
+  10.000 yeniden örnekleme, tohum 42.
+- **Kod:** `python -m gaze_aac.evaluation.hypotheses_a` (`backend/src/gaze_aac/evaluation/hypotheses_a.py`). Kilit
+  commit'inde bulunur; birincil küme `--primary-corpus` ile commit `4795668`'deki derlemden kurulur ve
+  `--expect-primary 295` ile denetlenir.
+
 Bootstrap: cümleler üzerinden 10.000 yeniden örnekleme, sabit tohum. Eşleştirilmiş testler `simulate.py`'nin özet CSV'nin
 yanına yazdığı **cümle başına** dosyayı (`<out>_cumleler.csv`; `cumle_no`, `secim`, `ilk_sira`, `ilk1`, `ilk5`,
 `bulunan_tur`) kullanır (PR #29). `cumle_no` değerlendirme dosyasındaki satır sırasıdır ve bütün koşullarda aynıdır.
 
 **Hangi küme:** Simülasyon şu an doğrulama kümesinde (291 cümle) ölçüyor. 15 Aralık sonuçları doğrulama kümesinden gelir. Kod ve model
-dondurulduktan sonra (commit hash kaydedilir) ayrılmış test kümesi (295 cümle) Ocak'ta **bir kez** çalıştırılır; rapordaki asıl
-sayılar odur (onaylandı, Taha, 20 Kasım).
+dondurulduktan sonra (commit hash kaydedilir) ayrılmış test kümesi (295 cümle) **bir kez** çalıştırılır; rapordaki asıl
+sayılar odur (onaylandı, Taha, 20 Kasım). **Zaman (21 Aralık):** son savunma 31 Aralık'ta olduğu için "Ocak'ta" yerine: ön kayıt kilitlendikten (`onkayit-v1`) sonra, kilit commit'indeki kod ve modellerle, savunmadan önce (en geç 29 Aralık) bir kez, Taha çalıştırır; çalıştırma komutu ve çıktının özeti değişiklik günlüğüne yazılır. Sonrasında hiçbir ayar, istem ya da model değişmez; değişirse yeni sonuç ek analiz sayılır.
+
+**Test koşusunun ortamı ve sırası (25 Aralık, Taha; test kümesi açılmadan):** Test kümesi Colab'da, T4 GPU'da,
+`notebooks/test_kosusu_colab.ipynb` defteriyle (`ASAMA = "test"`) ve kilit commit'indeki kodla koşulur. Bütün koşullar aynı
+GPU türünde ve aynı kütüphane sürümleriyle koşulur. Defter bir fark görürse durur.
+- **Modeller:**
+  - Sıfır atış: `ytu-ce-cosmos/Turkish-Gemma-9b-v0.1` (revizyon `1bbe9f19a26a`), 4 bit (`hf_local`).
+  - İnce ayarlı: aynı taban model ve v3 LoRA adaptörü (`hf_local+lora`). Eğitim commit'i `7cc4f977233e`, en iyi epoch 1
+    (`checkpoint-945`), `adapter_model.safetensors` özeti `b4f3a37a6621`.
+  - Çalışma B'deki GGUF (`9cc22f483602`), bu adaptörün taban modelle birleştirilip Q4_K_M'e nicelenmiş hâlidir.
+  - Çalışma A'da llama.cpp kullanılmaz, çünkü paralel isteklerde aynı girdiye farklı aday veriyor: aynı 30 doğrulama cümlesi
+    iki koşuda 7 ve 4 isabet verdi.
+- **Ortam (kilitten önceki deneme, 25 Aralık):** Tesla T4, CUDA 13.0, Python 3.13, torch 2.14.1, transformers 5.24.1, peft
+  0.22.0, bitsandbytes 0.51.0, accelerate 1.16.0. Test aşamasında son dört kütüphane bu sürümlere sabitlenir.
+- **Üretim:** Işın araması (`--decoding beam`, 5 ışın), aday sayısı 5, en çok 24 belirteç, `max_rounds = 0`,
+  `EXPANDER_MAX_REFILLS=1`. Ek istek örnekleme yapar, ama tohumu sabittir. Kilitten önceki denemede aynı girdi aynı sonucu
+  verdi (8/8 cümle).
+- **Koşu sırası:**
+  1. Bigram, 4 şema × 2 bağlam.
+  2. Testlerin kullandığı 6 koşul: ince ayarlı S1, S4, S2 ve S3 bağlamsız; ince ayarlı S1 bağlamlı; sıfır atış S1 bağlamsız.
+  3. Zaman kalırsa betimsel tablonun kalan 10 koşulu, bu sırayla: ince ayarlı S2, S3, S4 bağlamlı; sıfır atış S1 bağlamlı;
+     sıfır atış S2, S3, S4 bağlamsız; sıfır atış S2, S3, S4 bağlamlı.
+
+  Testlerin kullandığı 6 koşul her durumda tamamlanır. 29 Aralık'a kadar bitmeyen betimsel koşullar Tablo 4.1'de
+  "koşulamadı" diye yazılır. Hiçbir koşul sonuca bakılarak atlanmaz ya da yinelenmez.
+
+  Gerekçe: Kilitten önceki denemede T4'te bir istek ince ayarlı modelde 7,9 sn, sıfır atışta 6,6 sn sürdü. Yani bir koşul
+  yaklaşık 2,5–3 saat, 6 test koşulu yaklaşık 16 saat, 16 model koşulunun hepsi ise yaklaşık 42 saat sürüyor. Savunma 31
+  Aralık'ta.
+- **Bağlantı koparsa:** Biten koşullar yeniden koşulmaz, yarım kalan koşul baştan koşulur. Üretim belirlenimci olduğu için
+  sonuç değişmez. Kopmalar değişiklik günlüğüne yazılır.
+- **Kayıt:**
+  - `komutlar.jsonl`: her koşulun komutu, süresi, GPU'su, kütüphane sürümleri ve indirdiği taban model revizyonu.
+  - `kosu_bilgisi.json`: commit, test kümesi özeti, adaptör ve taban model özeti, çıktı dosyalarının özetleri.
+
+**Derlem genişlemesi (11 Aralık, PR #64):** 300 sık kullanılan kısa cümle (1–4 kelime) eklendi ve kümeleri sabitlendi: 240 eğitim,
+30 doğrulama, 30 test. Eski 2.907 cümlenin hiçbiri küme değiştirmedi. Bu cümleler ön kayıt yazıldıktan **sonra** ve doğrulama
+sonuçlarının bir kısmı görüldükten sonra seçildiği için (sık söylenen, kısa cümleler; amaç anlamca garip önerileri azaltmak) birincil
+H-A1 testi ön kayıttaki **ilk 295 test cümlesinde** yapılır. Tanım: #64'ten önceki derlemde (`data/corpus/aac_sentences.jsonl`, commit `4795668`)
+de bulunan test cümleleri; yeni 300 cümle dosyanın sonuna eklendi (satır 2.908–3.207). 325 cümlenin tamamı ve yalnızca yeni 30 cümle ek olarak raporlanır.
+Doğrulama karşılaştırmaları (v2 / v3) eski 291 doğrulama cümlesinde yapılır.
+23 Aralık'taki v2/v3 karşılaştırması bu kurala tam uymadı. Karşılaştırma doğrulama kümesinin ilk 100 cümlesinde (70 eski,
+30 yeni kısa cümle) ve demo dizüstünde llama.cpp ile yapıldı. Yalnızca eski 70 cümlede ilk-1: bağlamlı v2 9, v3 7;
+bağlamsız v2 3, v3 2. İlk-5: bağlamlı 12 ve 11; bağlamsız 4 ve 5. Sonuç değişmiyor: fark anlamlı değil ve model bu
+karşılaştırmaya göre seçilmedi.
 
 ### 3.3 Çalışma B
 
@@ -214,6 +282,13 @@ sayılar odur (onaylandı, Taha, 20 Kasım).
 - **Atlanan cümleler:** Atlanan cümleler ana tabloda ortalamaya girmez. Atlamalar daha çok yavaş koşulda (büyük olasılıkla A)
   olacağı için bu, o koşulun hızını olduğundan iyi gösterir. Bu yüzden `wpm` bir kez de atlanan her cümleye **180 sn** (atlama
   sınırı) verilmiş hâliyle hesaplanır; iki tablo birlikte verilir ve koşul başına atlama sayısı yazılır.
+- **Bakış boşluğu (K3, 7 Aralık):** Kamera modunda tarayıcı, kırpışta ya da baş kalibrasyon aralığının dışındayken bakış örneği
+  göndermez. Bu bekleme deneme süresine (dolayısıyla `wpm`'e) girer ama kayıtta etiketi yoktur. Kayıttaki ~30 Hz'lik `gaze`
+  olaylarında **200 ms'den uzun** aralıklar, `wpm`'in süre penceresi içinde (ilk seçimden cümlenin bitişine) toplanır ve koşul
+  başına deneme süresinin **yüzdesi** olarak katılımcı tablosuna yazılır (`bosluk_yuzde_A/B`). Bu değer bir üst sınırdır: boşluğun
+  sebebi (kırpış, baş, yüz bulunamadı, kare kaybı) ayrılamaz. `wpm` bu süreden **düzeltilmez**, çünkü kırpış ve baş hareketi
+  sistemin gerçek kullanımının parçasıdır; yalnızca raporlanır ve sınırlılıklarda yorumlanır. Denemede hiç bakış örneği yoksa
+  (fare modu, tıklama) değer boş kalır.
 - `study.py`'nin ürettiği p değerleri ve etki büyüklükleri rapora konmaz.
 
 ### 3.4 Güç
@@ -232,7 +307,17 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
 ## 4. Deney tasarımı (`study/protocol.py`)
 
 - **Koşullar:** A harf harf (aynı arayüz, aynı ızgara, dil modeli yok), B kısaltma + aday listesi (S1). Dwell süresi iki koşulda da
-  **700 ms** (`DWELL_MS`), hedef boyutu, kamera ve çene desteği aynı.
+  **700 ms** (`DWELL_MS`), hedef boyutu, kamera (dizüstünün kendi kamerası) ve baş sabitleme düzeni aynı (21 Aralık; `docs/oturum-yonergesi.md` 3).
+- **B'nin aday listesi (karar, 1 Aralık):** Adayları yalnızca ince ayarlı model üretir. Ana uygulamadaki derlem önerileri
+  (`phrasebook.py`, eğitim kümesinden en fazla 2 hazır cümle listenin başına) deney ve provalarda **kapalıdır**:
+  `EXPANDER_PHRASEBOOK_SLOTS=0`. Gerekçe: deney cümleleri bilerek derlemin dışında tutulduğu için bu yerler deneyde hiçbir
+  zaman doğru cümleyi veremez; açık kalsa B'yi sistematik olarak yavaşlatır ve ölçülen şey modelin değil önerilerin etkisi
+  olur. Dilbilgisi süzgeci (`plausibility.py`) ve model olasılığıyla sıralama (#45–#47) sistemin parçası olarak **açıktır**;
+  ayarları ve yüklü model dosyası (`LLAMACPP_MODEL`) her oturumun not formuna yazılır ve oturumlar arasında değişmez.
+- **B'nin modeli (karar, 20 Aralık):** v3 (genişletilmiş derlemle ince ayar) ölçüm gününden önce eğitilmiş ve demo bilgisayarında
+  çalışıyorsa v3, değilse v2 (`turkish-gemma-aac-v2-Q4_K_M.gguf`) kullanılır. Seçimi Taha yapar; dosya adı ve SHA-256 özetinin ilk
+  12 hanesi kilit commit'inde bu satıra yazılır. K oturumları v3'ü beklemez; oturumlar başladıktan sonra model değişmez.
+  Seçilen model: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet: `9cc22f483602`).
 - **Katılımcılar:** Proje ekibinin 4 üyesi, `K01`–`K04`. Kodlar oturumdan önce kurayla dağıtılır.
 - **Sıra:** Katılımcı kodundan çıkar: tek numara A→B, çift numara B→A; yani 2 kişi A→B, 2 kişi B→A. Deneyi yürüten seçmez.
   Dışlanan ekip üyesinin yerine kimse alınmaz; denge bozulursa raporlanır.
@@ -254,7 +339,8 @@ büyüklüğü değildir. Bu yüzden Çalışma B'de hipotez testi yapılmaz (B�
 - **Set dengesi (kontrol edildi):** 1. set 39 kelime / 248 karakter, 2. set 38 kelime / 249 karakter.
 - **Sızıntı:** Deney cümleleri ve yakın biçimleri derlemde yok; `build_corpus` bunu her derlemede kontrol ediyor (PR #17).
   Test kümesinde de eğitimdeki bir cümlenin yakın biçimi bulunmaz (anlam grupları birlikte sabitlenir, PR #14).
-- **Oturum:** 5 dk eğitim → kalibrasyon → blok 1 → 2 dk mola → yeniden kalibrasyon → blok 2 → anket + SUS. 35–40 dk.
+- **Oturum:** onam ve demografi → 5 dk eğitim → kalibrasyon → 2 dk serbest deneme → blok 1 → 2 dk mola (blok 1 B ise SUS-TR
+  burada) → yeniden kalibrasyon → blok 2 → blok 2 B ise SUS-TR, sonra k1–k5. 40–45 dk (`docs/oturum-yonergesi.md` 1).
 - **Kod:** `sentences.json`'un özeti (`materials`) her kayda yazılır; katılımcılar arasında değişirse `check_sessions` uyarır.
   Bu dosya `onkayit-v1`'den sonra değiştirilmez.
 
@@ -285,8 +371,28 @@ Izgara, Berkay ve Yusuf'un karar belgesindeki ölçüm kuralıyla seçilir (`doc
 Izgara seçilip θ yazılmadan hiçbir K oturumu başlamaz.
 Gerekçe: Katılımcı, sistemi kullanamadığı için dışlanmalı; kullanılabilirliği de tuşun boyutu belirler. Bakış hatası tuşun yarı
 boyunu aşınca bakış ortalamada tuşun dışına düşer ve ölçülen WPM sistemi değil kalibrasyonu yansıtır. Sabit 2,5° bu ilişkiyi yok
-sayıyordu: bugünkü 4×3 ızgarada (tuşun yarı yüksekliği ≈ 1,9 cm) formül ≈ 1,8° verir, ekip ölçümleri ise 1,8–4,5° (Taha, 13 Kasım;
-tek kişi). Daha büyük tuşlar seçilirse eşik kendiliğinden gevşer.
+sayıyordu: 4×3 ızgarada (tuşun yarı yüksekliği ≈ 1,9 cm) formül 60 cm'de ≈ 1,8°, 45 cm'de ≈ 2,4° verir; ekip ölçümleri 60 cm'de
+1,8–4,5° idi (Taha, 13 Kasım; tek kişi). Daha büyük tuşlar seçilirse eşik kendiliğinden gevşer.
+**Mesafe eşiği ekranda gevşetmez (20 Aralık):** Hata da θ da aynı mesafeyle dereceye çevrilir; küçük açılarda kural, ekrandaki
+bakış hatasının tuşun yarı boyundan (k/2) küçük olmasına denktir ve mesafeden bağımsızdır. 45 cm'de θ'nın derece olarak büyümesi
+tek başına kimseyi içeri almaz; 45 cm'deki iyileşme ancak takibin kendisi iyileştiyse (yüz kamerada daha büyük) gerçektir. Bu
+yüzden kalibrasyon hatası raporda derecenin yanında ekrandaki santimetre olarak da verilir.
+**Not (28 Kasım, açık soru):** k, deneyin yapılacağı ekranda **ana uygulamadaki** tuştan ölçülür, `?bakis`'ten değil: ana
+uygulamada ızgara ekranın alt %62'sini kapladığı için (`layout.ts`, `GRID_AREA`; PR #42) tuş yüksekliği ekran yüksekliğinin
+≈ 0,199'u, `?bakis`'te 1/3'ü. 16:9 ekranda hesapla (ölçülmedi), 60 cm → 45 cm: 14" → θ ≈ 1,7° → 2,2°, 15,6" → ≈ 1,8° → 2,5°,
+24" → ≈ 2,8° → 3,8°. Yukarıdaki 1,9 cm örneği 15,6" ekrandaki ana uygulamayla uyumlu. Eşik ekip ölçümlerinin alt ucunda kaldığı için ön kayıt, ekran / ızgara
+alanı ya da kural ekiple konuşulmadan kilitlenmez.
+**Nasıl karar verilecek (5 Aralık):** Ekran ve eşik, ölçümden önce yazılmış bir kuralla seçilir: dört ekip üyesinin `P` kodlu
+kalibrasyon provası ve karar kuralı `docs/oturum-yonergesi.md` Bölüm 8.1'de. 9 Aralık: aynı gün önce ızgara (PR #28'in
+4×3 / 6×2 kuralı), sonra seçilen ızgarayla θ sınanır; ızgara k'yı, k da θ'yı belirlediği için sıra budur. Yusuf'un 2 Aralık ölçümünde (dizüstü, θ = 1,9°)
+3 denemenin 2'si eşiği aştı; hatanın çoğu dikeydi (PR #51).
+**Düzen ve yedek kural (21 Aralık, ölçümden önce):** Harici kamera, çene desteği ve harici monitör bulunamadı. Ölçüm günü ve
+K oturumları **demo dizüstünün kendi kamerasıyla** ve basit bir baş sabitleme düzeniyle yapılır (tekerleksiz sandalye, bantla
+işaretlenmiş 45 cm, kitaplardan çene dayanağı; ayrıntı `docs/oturum-yonergesi.md` 3). Monitör olmadığı için 8.1'deki
+"dizüstü tutmazsa monitör" adımı düşer. Yerine: dizüstünde 4 kişiden en az 3'ü θ'nın altına inerse yukarıdaki dışlama kuralı K
+oturumlarında aynen uygulanır. İnemezse K oturumlarında **kimse dışlanmaz**; kişi başı kabul edilen kalibrasyon hatası (derece ve
+ekranda cm) sonuçların yanında verilir ve raporun sınırlılıklarında yazılır. Gerekçe: Çalışma B dört ekip üyesiyle betimseldir;
+iki kişi dışlanırsa A→B ve B→A sıralarından birer kişi kalır ve geriye karşılaştırılacak bir şey kalmaz.
 `study.py` dışlamayı şu an uygulamıyor; analizden önce eklenecek ya da elle uygulanıp gerekçesiyle raporlanacak.
 
 **Diğer kurallar:**
@@ -299,8 +405,9 @@ tek kişi). Daha büyük tuşlar seçilirse eşik kendiliğinden gevşer.
   kaydedilir; `study.py` yalnızca `K` kodlarını okuduğu için analize girmez. Prova yapan ekip üyesi sonra kendi `K` oturumuna da
   katılır; provadaki alıştırma etkisi sınırlılık olarak yazılır.
 
-**Veri koruma:** Kamera görüntüsü ve 478 noktalı yüz ağı yazılmaz; yalnızca öznitelik vektörü, zaman damgaları, bakış tahminleri ve
-seçim olayları kaydedilir. `data/sessions/` repoya girmez. Ad–kod eşleşmesi repoda değil, ayrı ve şifreli bir dosyada durur.
+**Veri koruma:** Kamera görüntüsü ve 478 noktalı yüz ağı yazılmaz; yalnızca zaman damgaları, bakış tahminleri (ekran konumu) ve
+seçim olayları kaydedilir. Öznitelik vektörü tarayıcıda kalır, kayda yazılmaz (K2g, 6 Aralık). `data/sessions/` repoya girmez.
+Ad–kod eşleşmesi repoda değil, ayrı ve şifreli bir dosyada durur.
 Tam yüz ağını (478 nokta) kaydeden `?olcum` sayfası yalnızca **ekip içi** göz takibi ölçümleri (17 Kasım raporu) içindir;
 katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 
@@ -317,4 +424,18 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-11-20 | 1.1, 2.2, 3.2 | Tur sınırı kaldırıldı (`max_rounds = 0`); cümle başına CSV tanımlandı; test kümesinin Ocak'ta bir kez çalıştırılması onaylandı; 1.1'deki etik onay gerekçesi düzeltildi | Taha'nın kararları (PR #29) | Evet (yalnızca n-gram doğrulama sonuçları görüldü; karar o karşılaştırmaya dayanıyor. İnce ayarlı modelin ilk 20 cümlelik doğrulama koşusu karardan sonra yapıldı; test sonuçları görülmedi) |
 | 2026-11-20 | 0, 1.1, 1.2, 3.3, 3.4, 4, 5 | Çalışma B yalnızca ekibin 4 üyesiyle; hipotez testi yerine katılımcı başına betimsel raporlama; sıra 2/2, yerine alma yok; ekip içi yanlılıklar sınırlılık olarak eklendi; etik kurul ifadeleri çıkarıldı | Danışmanla kararlaştırılan örneklem; 4 kişiyle test gücü yetersiz (d_z ≈ 2,13) | Evet (katılımcı verisi yok) |
 | 2026-11-21 | 4, 5 | Kalibrasyon eşiği sabit 2,5° yerine tuş boyutundan türetiliyor (θ = atan((k/2)/60 cm)); Polat'ın K oturumu ilk ve Taha yürütür; prova ve pilot ayrı cümle setiyle (`prova_sentences.json`) | Ekip ölçümleri (1,8–4,5°) sabit eşiğin üstünde; ekip içi testte prova deney cümlelerini açığa çıkarırdı | Evet (katılımcı verisi yok; yalnızca ekibin göz takibi ölçümleri görüldü) |
+| 2026-11-25 | 2.4 | Kilit öncesi düzeltme: SUS-TR kaynağı yazıldı (10 Kasım'da doğrulanmıştı); WPM tanımının kaynağı (Wobbrock, 2007) eklendi ve künyesi doğrulandı (s. 47–74); k'nin deney ekranındaki ana uygulama tuşundan ölçüleceği ve ekran boyutuna göre θ notu eklendi; kalibrasyon maddesindeki eskimiş tarih yerine "ayrım yazılmadan K oturumu başlamaz" | Kilitli belgede eskimiş bilgi kalmaması | Evet (katılımcı verisi yok); kural değişmedi |
+| 2026-12-01 | 4 | B koşulunda derlem önerileri kapalı (`EXPANDER_PHRASEBOOK_SLOTS=0`); dilbilgisi süzgeci ve olasılık sıralaması açık, ayarlar oturumlar arasında sabit | #47–#48 aday listesinin ilk 2 yerini derlem cümlelerine ayırdı; deney cümleleri derlemde olmadığı için bu yerler deneyde hep yanlış olur | Evet (katılımcı verisi yok) |
+| 2026-12-05 | 5 | Ekran ve θ kararının nasıl verileceği yazıldı: 4 kişilik kalibrasyon provası ve önceden yazılmış karar kuralı (yönerge 8.1) | #51 ölçümünde 3 denemenin 2'si θ = 1,9°'yi aştı | Evet (katılımcı verisi yok; kalibrasyon ölçümü sonuç ölçütü değil) |
+| 2026-12-07 | 3.3 | Bakış boşluğu payı betimsel olarak eklendi (200 ms'den uzun `gaze` aralıkları, deneme süresinin yüzdesi); `wpm` düzeltilmez | K3 kararı (6 Aralık, PR #28): kırpış ve baş aralık dışı istemcide çözüldü, bekleme süresi deneme süresine giriyor ama kayıtta etiketsiz | Evet (katılımcı verisi yok) |
+| 2026-12-09 | 5 | Ölçüm günü: önce ızgara (#28 kuralı), sonra θ (yönerge 8.1) aynı gün; kalibrasyon sonucu 11 Aralık'a kadar kayda yazılmazsa not formu tek kaynak, iki kişi ayrı girer | İki karar kuralı ayrı yazılmıştı ve biri diğerinin girdisi; K4a'nın sahibi yok | Evet (katılımcı verisi yok) |
 | 2026-12-18 | 4, 5 | Göz–ekran mesafesi 60 cm'den **45 cm**'e düşürüldü (θ formülü ve `docs/oturum-yonergesi.md`, `docs/olcum-yonergesi-goz.md` buna göre güncellendi; kod: `backend/.env`, `SCREEN_DISTANCE_CM` varsayılanı, `?bakis` sabiti) | Ekibin 45 cm sabit kalibrasyon denemelerinde (F, H) dikey hata eşiğin altına iniyor; 60 cm'deki denemelerde (1,2,3,A,C) dikey hata sistematik olarak baskın çıkıyordu (bkz. proje içi dikey-hata notları) | Evet (katılımcı verisi yok; yalnızca ekibin kendi göz takibi ölçümleri görüldü) |
+| 2026-12-20 | Özet, 3.2, 3.3 | Derleme 300 kısa cümle eklendi (PR #64; test 295 → 325); birincil H-A1 ilk 295 test cümlesinde, 325 ve yeni 30 ek olarak. Çalışma B modeli: v3 ölçüm gününden önce hazırsa v3, değilse v2; kilitte yazılır | Yeni cümleler ön kayıttan sonra ve bazı doğrulama sonuçları görüldükten sonra seçildi; birincil testi önceden tanımlı kümede tutmak seçim yanlılığını önler | Evet (test kümesi açılmadı; katılımcı verisi yok) |
+| 2026-12-21 | 4, 5 | Harici kamera, çene desteği ve monitör yok: deney dizüstünün kendi kamerasıyla ve basit baş sabitleme düzeniyle yapılır; monitör adımı düştü, yerine "dizüstünde 3 kişi θ'nın altına inemezse kimse dışlanmaz, hata sonuçların yanında verilir" kuralı (ölçüm gününden önce yazıldı). | Ekipman eksikliği; monitör olmadan eski kuralın 2. adımı uygulanamıyor | Evet (ölçüm günü 23 Aralık) |
+| 2026-12-21 | 3.2 | Test kümesi "Ocak'ta" değil, kilitten sonra ve savunmadan önce (en geç 29 Aralık) bir kez çalıştırılır; kilitteki kod ve modellerle, Taha. | Son savunma 31 Aralık; birincil sonuç (H-A1) savunmaya yetişmeli | Evet (test kümesi açılmadı) |
+| 2026-12-23 | 1.1, 2.3 | İki ifade kodla eşitlendi: simülasyonda dilbilgisi süzgeci yok ("morfolojik filtre" yazıyordu), geri kontrol ve bir ek istek her koşulda aynı; 11 Aralık'ta eklenen 300 cümlede bağlam yok | Rapor yazılırken kodla karşılaştırıldı; yöntem değişmedi | Evet (test kümesi açılmadı) |
+| 2026-12-23 | 3.2 | H-A2–H-A4 de ilk 295 test cümlesinde; H-A2 üç McNemar (S1–S2/S3/S4, ince ayarlı, bağlamsız); Holm ailesi 5 p değeri; Wilcoxon'da sıfır farklar çıkarılır; GA'lar yüzdelik bootstrap (10.000, tohum 42); analiz kodu `hypotheses_a.py` | Ön kayıt ikincil hipotezlerin kümesini ve H-A2'nin karşılaştırmalarını tanımlamıyordu; analiz kodu henüz yoktu | Evet (test kümesi açılmadı; kod doğrulama kümesi ve yapay veriyle sınandı) |
+| 2026-12-23 | 4 | B'nin modeli yazıldı: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet `9cc22f483602`). Seçim Taha'nın, 20 Aralık kuralıyla: v3 ölçüm gününden önce (13 Aralık) eğitildi ve demo dizüstünde çalışıyor. Bilgi için v2 ile karşılaştırma (doğrulama kümesinin ilk 100 cümlesi, S1, demo dizüstü): ilk-1 bağlamlı v3 7, v2 11; bağlamsız v3 2, v2 5 (100 cümlede; 100 cümlenin 30'u 11 Aralık'ta eklenen kısa cümleler; eski 70'te ilk-1 bağlamlı v3 7 / v2 9, bağlamsız v3 2 / v2 3); KSR bağlamlı %31,7 ve %30,0, bağlamsız %27,0 ve %27,1; eşli fark anlamlı değil (bağlamlı ilk-1, kesin McNemar p = 0,39) | Kilit commit'inde yazılması gereken bilgi. Model bu karşılaştırmaya göre seçilmedi; kural 20 Aralık'ta yazılmıştı | Evet (test kümesi açılmadı; yalnızca doğrulama kümesinin ilk 100 cümlesi) |
+| 2026-12-24 | 4, 5 | İki ifade yönerge ve kodla eşitlendi: oturum akışı (2 dk serbest deneme, SUS-TR B bloğundan hemen sonra, k1–k5 en sonda, 40–45 dk; `docs/oturum-yonergesi.md` 1) ve kayıt içeriği (öznitelik vektörü kayda yazılmaz, K2g) | Rapor yazılırken yönerge ve kodla karşılaştırıldı; yöntem değişmedi | Evet (katılımcı verisi yok; test kümesi açılmadı) |
+| 2026-12-26 | Özet, 3.2 | Test koşusunun ortamı, üretim ayarları ve sırası yazıldı (Colab T4, `hf_local`, ışın araması; önce 6 test koşulu, kalan 10 betimsel koşul zaman kalırsa). v2/v3 karşılaştırmasının hangi cümlelerde yapıldığı düzeltildi | Kilitten önceki denemede T4'te bir istek 6,6–7,9 sn sürdü: 6 test koşulu ~16 saat, 16 model koşulu ~42 saat, savunma 31 Aralık. llama.cpp paralel isteklerde tekrarlanabilir değil, ön kayıt ise belirlenimci üretim istiyor. Denemenin taban model revizyonu defter hatası yüzünden kaydedilemedi (#76'da düzeltildi), sonradan Hub'dan okundu: son değişiklik 2025-06-28, yani deneme bu sürümle yapıldı | Evet (test kümesi açılmadı; deneme yalnızca doğrulama kümesinden 21 cümleyle yapıldı) |
+| 2026-12-26 | 2.4 | Kalibrasyon hatasındaki [EKİPLE] notunun karşılandığı yazıldı: hata #51'den beri modele girmeyen 6 doğrulama noktasında hesaplanıyor. | Kilitten önce açık not kalmasın. | Evet (katılımcı verisi yok; koşul 4 Aralık'tan beri karşılanıyordu) |

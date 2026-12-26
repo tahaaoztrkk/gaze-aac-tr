@@ -48,13 +48,21 @@ sistemin koda göre belirlediği koşul sırası olmalı.
 
 **Ortam**
 - [ ] Oda: perde kapalı ya da ışık sabit; ekranın arkasında pencere yok, yüzde güçlü gölge yok.
-- [ ] Çene desteği takılı; göz–ekran mesafesi **45 cm** (18 Aralık kararı, ön kayıt: docs/hipotezler.md), şerit metreyle ölçüldü.
-- [ ] Harici 1080p kamera ekranın üst ortasında, sabit.
+- [ ] Dizüstü masada bantla işaretli yerinde; **kapak açısı** işaretli (kamera dizüstünün kendi kamerası, 21 Aralık; kapak oturum
+      boyunca oynatılmaz).
+- [ ] Tekerleksiz sandalye; göz–ekran mesafesi **45 cm** (18 Aralık kararı, ön kayıt: docs/hipotezler.md), mezurayla ölçüldü ve
+      masada bantla işaretli.
+- [ ] Çene dayanağı (21 Aralık; çene desteği yok): masada üst üste kitaplar + katlanmış havlu; yükseklik katılımcıya göre ayarlanır,
+      gözler ekranın üst kenarı hizasında. Dirsekler masada. Kitap sayısı not formuna yazılır, ikinci blokta aynı kalır.
 - [ ] Bilgisayar prize takılı; bildirimler, güncellemeler ve diğer uygulamalar kapalı (GPU belleği sınırlı).
 
 **Yazılım**
-- [ ] Sunucu ve arayüz çalışıyor; tarayıcı **tam ekran**, adres `http://localhost:5173/?deney`.
-- [ ] `.env`: `DWELL_MS=700`, `GAZE_SOURCE=webcam`.
+- [ ] Sunucu ve arayüz çalışıyor; tarayıcı **tam ekran**, adres `http://localhost:5173/?deney`. Oturum baştan sona bu
+      adreste kalır; adres değişirse ya da sayfa yenilenirse kalibrasyon silinir.
+- [ ] `.env`'de `SCREEN_WIDTH_CM` deney ekranının görünen alanının **cetvelle** ölçülmüş genişliği (cm). Yazılıysa arayüz inç
+      sormaz. Kalibrasyon sonuç ekranında yazan tuş kenarı (k) bir kez cetvelle ekranda doğrulandı.
+- [ ] `.env`: `DWELL_MS=700`, `GAZE_SOURCE=webcam`, **`EXPANDER_PHRASEBOOK_SLOTS=0`** (derlem önerileri kapalı; ön kayıt
+      Bölüm 4). Dilbilgisi süzgeci açık kalır. Bu üç satır ve `LLAMACPP_MODEL` not formuna yazılır.
 - [ ] Sağlayıcı `EXPANDER_PROVIDER=llamacpp` (demo dizüstü, RTX 5060 Laptop 8 GB; karar: Taha, 20 Kasım). `mock` değil;
       `mock` ile alınan kayıt analizde uyarı verir. Bütün katılımcılarda aynı sağlayıcı ve aynı model dosyası kullanılır.
 - [ ] `llama-server` ince ayarlı GGUF modelle çalışıyor; `.env`'de `LLAMACPP_URL` doğru (`docs/setup.md` → "Demo bilgisayarı
@@ -115,11 +123,15 @@ geçilir. Hız önemli ama acele etmeyin; yanlış yazarsanız Sil ile düzelteb
 
 ### 4.4 Kalibrasyon (≤ 3 dk)
 
-**[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı (9 nokta + doğrulama noktaları) henüz repoda yok; adım bu ekrana göre güncellenecek.
+Ekran #51'e göre: önce kalibrasyon noktaları, sonra modele **girmeyen** 6 doğrulama noktası, ardından sonuç ekranı
+(ortalama, yatay ve dikey hata, θ, kalan hak). **K** yeniden kalibre eder, **Enter** devam eder. Arayüz devam etmeyi
+engellemez; karar deneyi yürütenindir ve aşağıdaki kurala göre verilir.
 
-» "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Başınızı çene desteğinde sabit tutun."
+» "Şimdi ekranda sırayla noktalar çıkacak. Her noktaya, kaybolana kadar bakın. Çenenizi dayanağa koyun ve başınızı sabit tutun."
 
-- [ ] Doğrulama hatası (kalibrasyona **girmeyen** doğrulama noktalarından, derece) not formuna yazıldı.
+- [ ] Her denemenin sonucu (ortalama, yatay, dikey hata, derece) not formuna yazıldı. Sonuç kayda yazılmaz (K4a 11 Aralık'a
+      kadar gelmedi): **not formu tek kaynaktır**; değerler, anketler gibi iki kişi tarafından ayrı ayrı girilip karşılaştırılır
+      (Bölüm 6).
 - [ ] Hata eşiği aşarsa yeniden kalibrasyon; **en fazla 2 tekrar.** Üçüncü denemede de aşarsa:
       » "Sistem bugün sizin gözünüzü yeterince doğru izleyemedi; bu sizinle değil, sistemle ilgili. Katkınız için teşekkür ederiz."
       Katılımcı **her iki koşuldan** dışlanır, nedeni not formuna yazılır. Yerine kimse alınmaz;
@@ -128,6 +140,11 @@ geçilir. Hız önemli ama acele etmeyin; yanlış yazarsanız Sil ile düzelteb
       yazılır; yazılmadan K oturumu başlamaz).*
 
 ### 4.4b Serbest deneme (2 dk)
+
+Kalibrasyon kabul edilince (sonuç ekranı → **Devam**) `?deney` sayfasında **Serbest deneme** düğmesine basılır (#52). Klavye
+A koşulundaki gibidir (Tamamla ve aday listesi yok), kayıt tutulmaz, ekranda "Serbest deneme · Ölçülmüyor" ve geçen süre
+görünür. Süre dolunca deneme kendiliğinden bitmez; deneyi yürüten **Denemeyi bitir**'e basar, ardından katılımcı kodu girilip
+**Deneyi başlat**'a geçilir. Yeniden kalibrasyon gerekmez.
 
 Amaç: Bakarak seçmeye alışmanın birinci blokta olmasını önlemek. Yoksa ilk blok yavaş çıkar ve sıra etkisi büyür. Deneme
 yalnızca **iki koşulda ortak olan** becerileri çalıştırır: grup ve harf seçmek, Sil. Kısaltma ve aday listesi burada
@@ -138,8 +155,7 @@ istediğiniz harflere bakabilirsiniz."
 
 - [ ] Kelimeler (`evet`, gerekirse `tamam`) deney ve alıştırma cümlelerinde geçmez (17 Kasım'da kontrol edildi).
 - [ ] Süre 2 dakikayı geçmez; katılımcı erken bitirirse bekletilmez.
-- [ ] **[EKİPLE — Yusuf]** Serbest deneme `?deney` modunun dışında yapılıyor. Mod değişince kalibrasyon kaybolmamalı ya da
-      deneme `?deney` içinde bir "serbest deneme" adımı olarak yapılabilmeli. Aksi hâlde 4.4 deneme sonrasında tekrarlanır.
+- [ ] Süre 2:00'ı gösterince **Denemeyi bitir**'e basıldı.
 
 ### 4.5 Blok 1 (8–10 dk)
 
@@ -198,9 +214,13 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 ## 6. Oturumdan sonra (10 dk)
 
 - [ ] `data/sessions/<kod>/` altında kayıt dosyası var ve boş değil.
-- [ ] Anket ve demografi yanıtları **iki kez** girildi: önce `anket_giris1.csv` / `katilimcilar_giris1.csv`, en az bir saat sonra
-      kâğıda yeniden bakarak `..._giris2.csv` (satır sırası aynı). İki dosya `diff` ile karşılaştırıldı; her fark kâğıttan
-      düzeltildi, ardından dosya `anket.csv` / `katilimcilar.csv` olarak kaydedildi.
+- [ ] Anket, demografi ve **kalibrasyon** (not formundaki her deneme; şablon `data/study/kalibrasyon_sablonu.csv`) değerleri
+      **iki kez** girildi: önce `..._giris1.csv`, en az bir saat sonra kâğıda yeniden bakarak `..._giris2.csv`. Mümkünse ikinci
+      girişi başka bir ekip üyesi yapar. İki dosya karşılaştırıldı, her fark kâğıttan düzeltildi, ardından `anket.csv` /
+      `katilimcilar.csv` / `kalibrasyon.csv` olarak kaydedildi:
+      `python -m gaze_aac.evaluation.double_entry anket_giris1.csv anket_giris2.csv --key katilimci`
+      `python -m gaze_aac.evaluation.double_entry kalibrasyon_giris1.csv kalibrasyon_giris2.csv --key katilimci,kalibrasyon,deneme`
+      (PR #67; "Fark yok" yazana kadar.)
 - [ ] Kâğıt formlar kodla etiketlenip kilitli bir yerde saklandı.
 - [ ] Not formundaki olağan dışı her durum (atlama, çökme, yeniden kalibrasyon, dışlama) aynı gün ekip kanalına yazıldı.
 - [ ] Dışlama kararları **ön kayıttaki kurallara göre** verildi; kural dışında hiçbir katılımcı ya da cümle çıkarılmadı.
@@ -217,9 +237,10 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 | Deney cümlelerini önceden gördü mü? (evet / hayır / emin değil) | |
 | Gözlük / lens | |
 | Model dosyası (GGUF) | |
-| Kalibrasyon 1: hata (°), deneme sayısı | |
+| Ekran genişliği (cm) ve kaynağı (`.env` / inç sorusu), θ (°), k (cm) | |
+| Kalibrasyon 1: her deneme için ortalama / yatay / dikey hata (°), kabul edilen deneme | |
 | Blok 1 koşulu (A/B) | |
-| Kalibrasyon 2: hata (°), deneme sayısı | |
+| Kalibrasyon 2: her deneme için ortalama / yatay / dikey hata (°), kabul edilen deneme | |
 | Blok 2 koşulu (A/B) | |
 | Atlanan cümleler (blok, sıra, neden) | |
 | Molalar, çökmeler, yeniden kalibrasyonlar (saat, ne oldu) | |
@@ -231,9 +252,10 @@ Deneyi yürüten katılımcının yerine karar vermez ve ipucu vermez. Yalnızca
 
 ## Açık noktalar
 
-- **[EKİPLE — Taha]** Sağlayıcı `llamacpp` olarak kararlaştırıldı (20 Kasım). Hangi ince ayar sürümünün (GGUF) kullanılacağı ince ayar
-  koşusundan sonra netleşecek; o sürüm bütün oturumlarda sabit kalır.
-- **[BEKLENİYOR — Yusuf]** Kalibrasyon ekranı ve doğrulama noktalarından hata hesabı (`purpose: "validate"`).
+- Sağlayıcı `llamacpp` (20 Kasım); model v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (SHA-256'nın ilk 12 hanesi `9cc22f483602`; ön
+  kayıt, 23 Aralık). Bu dosya bütün oturumlarda sabit kalır ve not formuna yazılır.
+- Kalibrasyon ekranı ve derece cinsinden hata #51'de geldi. Sonucun kayda yazılması (K4a) 11 Aralık'a kadar gelmedi; not formu
+  tek kaynaktır (4.4, 6).
 - 25 Kasım fare provası: Bölüm 8'e göre **prova cümle setiyle** yapılır. 4.4 atlanır (`GAZE_SOURCE=mouse`), geri kalan adımlar ve
   süreler bu yönergeyle denenir; prova `P` koduyla
   yapılır. Okunacak metinler provada **yüksek sesle** okunur; takılınan ya da katılımcının soru sorduğu her yer not edilip
@@ -265,4 +287,52 @@ git restore data/study/sentences.json
 
 - [ ] Bölüm 3'teki "asıl cümle dosyası yerinde" kontrolü yapıldı (`git status` boş, özet `55630ed3d54f`).
 - [ ] Provada takılınan yerler, süreler ve 4.3'teki üç arayüz sorusunun cevabı not edildi; yönerge gerekiyorsa düzeltildi.
+
+### 8.1 Ölçüm günü: önce ızgara, sonra θ (kurallar ölçümden önce yazıldı: 5 ve 9 Aralık)
+
+Amaç: Deneyden önce ızgarayı (tuş boyutu, PR #28) ve ekranla dışlama eşiğini (θ) gerçek ölçümle seçmek. İki karar birbirine
+bağlı: ızgara k'yı, k da θ'yı belirler. Bu yüzden ikisi **aynı gün, bu sırayla** yapılır. Bu günde **cümle yazılmaz**, deney
+cümleleri ve sonuç ölçütleri (WPM, düzeltme, SUS) görülmez. Kişi başı yaklaşık 20 dakika, dört ekip üyesi `P01`–`P04`.
+
+Düzen asıl oturumdaki gibi (3. bölümdeki kontrol listesi): dizüstünün kendi kamerası, bantla işaretli **45 cm** (18 Aralık kararı), kitaplardan çene dayanağı, `GAZE_SOURCE=webcam`, `.env`'de cetvelle ölçülmüş `SCREEN_WIDTH_CM`.
+
+**Malzeme:** demo dizüstü (şarjda), mezura, maskeleme bandı, 3–5 kitap ve bir havlu, basılı iki tablo ve kalem. Dil modeli
+gerekmez. `backend/.env`: `GAZE_SOURCE=webcam`, `SCREEN_DISTANCE_CM=45`, `SCREEN_WIDTH_CM=` (görüntü alanı, cetvelle). Ölçülen
+kişi formu dolduramaz; formu başka biri tutar. Yüz ve ekran fotoğrafı çekilmez, yalnızca form fotoğraflanır.
+
+**Adım 1 — Izgara (#28'deki kural, Berkay + Yusuf).** `?bakis&alan=uygulama` (4×3, ana uygulamanın tuş alanı) ile kişi başı
+10 deneme. Gerekirse `?bakis&izgara=6x2&alan=uygulama` ile 10 deneme daha.
+
+| Kod | 4×3 doğru / 10 | 6×2 doğru / 10 (gerekirse) |
+|---|---|---|
+| P01 | | |
+| P02 | | |
+| P03 | | |
+| P04 | | |
+
+Kural: 4×3'te **herkes** en az 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir ve `layout.ts`'i Yusuf çevirir. Seçilen ızgarada
+tuşun kısa kenarı (k) deney ekranında cetvelle ölçülür ve θ = atan((k/2)/45 cm) hesaplanır. (`?bakis` kalibrasyon hatasını
+ölçmez, `validate: false`; hata Adım 2'de ölçülür.)
+
+**Adım 2 — θ ve ekran (bu yönergenin 5 Aralık kuralı).** Adım 1'de seçilen ızgarayla `?deney` sayfasında kalibrasyon. Asıl
+kuraldaki gibi kişi başı **en fazla 3 deneme** (ilk + 2 tekrar). Tek düzen: demo dizüstü (21 Aralık: harici monitör yok).
+
+| Kod | Düzen | k (cm) | θ (°) | Deneme 1: ort / yatay / dikey (°) | Deneme 2 | Deneme 3 | θ'nın altına indi mi? |
+|---|---|---|---|---|---|---|---|
+| P01 | | | | | | | |
+| P02 | | | | | | | |
+| P03 | | | | | | | |
+| P04 | | | | | | | |
+
+Kural:
+
+1. Dizüstünde 4 kişiden **en az 3'ü** 3 deneme içinde θ'nın altına iniyorsa: kalibrasyon dışlama kuralı K oturumlarında aynen
+   uygulanır.
+2. İnemiyorsa (21 Aralık, monitör adımının yerine): K oturumlarında **kimse dışlanmaz**. Kişi başı kabul edilen kalibrasyon hatası
+   (derece ve ekranda cm) sonuçların yanında verilir, raporun sınırlılıklarında yazılır ve bu tablo rapora girer.
+3. Bu iki kuraldan başkası uygulanmaz; sonuç görüldükten sonra kural değiştirilmez.
+
+Neden "en az 3": 4 kişiden 2'si dışlanırsa A→B ve B→A sıralarından birer kişi kalabilir; bu durumda karşılaştırma anlamını yitirir.
+Izgara doğruluğu ve kalibrasyon hatası sonuç ölçütü değildir. Bu yüzden ızgarayı, ekranı ve eşiği bunlara göre seçmek koşulların
+karşılaştırmasını doğrudan etkilemez, ama kimin katılabileceğini belirler. İki tablo, kararlarla birlikte rapora girer.
 
