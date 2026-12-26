@@ -257,6 +257,7 @@ GPU türünde ve aynı kütüphane sürümleriyle koşulur. Defter bir fark gör
 - **Kayıt:**
   - `komutlar.jsonl`: her koşulun komutu, süresi, GPU'su, kütüphane sürümleri ve indirdiği taban model revizyonu.
   - `kosu_bilgisi.json`: commit, test kümesi özeti, adaptör ve taban model özeti, çıktı dosyalarının özetleri.
+
 **Derlem genişlemesi (11 Aralık, PR #64):** 300 sık kullanılan kısa cümle (1–4 kelime) eklendi ve kümeleri sabitlendi: 240 eğitim,
 30 doğrulama, 30 test. Eski 2.907 cümlenin hiçbiri küme değiştirmedi. Bu cümleler ön kayıt yazıldıktan **sonra** ve doğrulama
 sonuçlarının bir kısmı görüldükten sonra seçildiği için (sık söylenen, kısa cümleler; amaç anlamca garip önerileri azaltmak) birincil
