@@ -16,6 +16,12 @@ import type {
   ServerStudyPlan,
 } from '@/types/messages';
 
+/**
+ * İstenen aday sayısı (`top_k`). Ön kayıttaki ilk-5 ölçütü bu sayıya bağlıdır
+ * (docs/hipotezler.md); aday listesi de bu kadar yuvayı tek satıra dizer.
+ */
+export const CANDIDATE_COUNT = 5;
+
 export interface ScreenInfo {
   /** backend/.env SCREEN_WIDTH_CM (cetvelle); `null` ise ekran boyutu kullanıcıya sorulur. */
   widthCm: number | null;
@@ -189,7 +195,7 @@ export function useGazeSession(
         abbreviation,
         scheme,
         context: context ?? null,
-        top_k: 5,
+        top_k: CANDIDATE_COUNT,
       });
     },
     [send],

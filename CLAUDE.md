@@ -511,6 +511,15 @@ rezerve edilir. Ayrıntılı kurulum, ince ayar ve llama.cpp adımları
 - **S4 etiketleri:** 8 etiket, sabit sırayla yazılır; backend `SUFFIX_TAGS`
   ile frontend `layout.ts` aynı küme ve sırada. Zemberek'ten önceki ya da
   12 etiketli S4 sonuçları ve modelleri yenileriyle karşılaştırılamaz.
+- **Aday kutucukları:** beş aday üst alanda tek satırda, yan yana durur
+  (`CandidateList.tsx`, 26 Aralık). Kutucuğun kısa kenarı harf tuşununkinden
+  (`KEY_SIZE`) küçük olmamalı: θ tuştan hesaplandığı için daha küçük aday, θ'yı
+  geçen kalibrasyonda bile kayar (kamerayla denemede yanlış cümle seçildi). Ölçüm
+  (Playwright, 1280×720'den 1920×1080'e 7 pencere boyutu, `?deney`'de hedef cümle
+  görünürken): aday / tuş kısa kenar oranı 1,13–1,36; önceki alt alta ya da
+  2 sütun × 3 satır düzende aynı koşulda 0,24–0,40'tı. Üst alana satır eklenirse
+  (ör. hedef cümlenin altına bir şey) bu oran yeniden ölçülür. Yanıt süresi bu yüzden aday listesinin altında
+  değil, durum çubuğundadır (`yanıt: … ms`).
 - **Cümle normalleştirme:** `study/protocol.py:normalize_sentence` ile
   `frontend/src/features/study/normalize.ts` aynı kuralı uygular.
 - **Simülasyon kuralları:** varsayılan deneme sınırı yok (`MAX_ROUNDS = 0`,

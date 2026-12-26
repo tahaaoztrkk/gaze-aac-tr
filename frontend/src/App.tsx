@@ -399,7 +399,6 @@ export default function App() {
               candidates={state.candidates}
               dwellTargetId={state.dwellTargetId}
               dwellProgress={state.dwellProgress}
-              latencyMs={state.lastLatencyMs}
               noResult={
                 validCandidates.length === 0 &&
                 abbreviation.trim() !== '' &&
