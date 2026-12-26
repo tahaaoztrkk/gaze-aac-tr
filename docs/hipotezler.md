@@ -25,7 +25,7 @@ Kod ile bu dosya ayrışırsa, veri toplanmadan önce biri düzeltilir.
 |---|---|---|
 | Soru | Türkçede hangi kısaltma şeması en iyi tuş tasarrufu–doğruluk dengesini verir? | Kısaltma sistemi, harf harf göz klavyesine göre yazma hızını artırır mı? |
 | Gözlem birimi | Cümle | Katılımcı |
-| Tasarım | 4 şema × 3 model × bağlamlı/bağlamsız = 24 koşul, aynı cümlelerle eşleştirilmiş | Denek içi, 2 koşul (A harf harf, B kısaltma), karşıt dengelemeli |
+| Tasarım | 4 şema × 3 model × bağlamlı/bağlamsız = 24 koşul, aynı cümlelerle eşleştirilmiş; testler bunların 6'sını kullanır, koşu sırası 3.2'de | Denek içi, 2 koşul (A harf harf, B kısaltma), karşıt dengelemeli |
 | Örneklem | Ayrılmış test kümesi: 295 cümle (doğrulama 291, eğitim 2.321; 11 Kasım derlemi). 11 Aralık'ta 300 kısa cümle eklendi (test 325, doğrulama 321, eğitim 2.561; PR #64); birincil sonuç yine ilk 295 cümleden, bkz. 3.2 | Proje ekibinin 4 üyesi (K01–K04); hipotez testi yok, betimsel |
 | Kod | `python -m gaze_aac.evaluation.simulate` | `python -m gaze_aac.evaluation.study` |
 
@@ -224,12 +224,49 @@ yanına yazdığı **cümle başına** dosyayı (`<out>_cumleler.csv`; `cumle_no
 **Hangi küme:** Simülasyon şu an doğrulama kümesinde (291 cümle) ölçüyor. 15 Aralık sonuçları doğrulama kümesinden gelir. Kod ve model
 dondurulduktan sonra (commit hash kaydedilir) ayrılmış test kümesi (295 cümle) **bir kez** çalıştırılır; rapordaki asıl
 sayılar odur (onaylandı, Taha, 20 Kasım). **Zaman (21 Aralık):** son savunma 31 Aralık'ta olduğu için "Ocak'ta" yerine: ön kayıt kilitlendikten (`onkayit-v1`) sonra, kilit commit'indeki kod ve modellerle, savunmadan önce (en geç 29 Aralık) bir kez, Taha çalıştırır; çalıştırma komutu ve çıktının özeti değişiklik günlüğüne yazılır. Sonrasında hiçbir ayar, istem ya da model değişmez; değişirse yeni sonuç ek analiz sayılır.
+
+**Test koşusunun ortamı ve sırası (25 Aralık, Taha; test kümesi açılmadan):** Test kümesi Colab'da, T4 GPU'da,
+`notebooks/test_kosusu_colab.ipynb` defteriyle (`ASAMA = "test"`) ve kilit commit'indeki kodla koşulur. Bütün koşullar aynı
+GPU türünde ve aynı kütüphane sürümleriyle koşulur. Defter bir fark görürse durur.
+- **Modeller:**
+  - Sıfır atış: `ytu-ce-cosmos/Turkish-Gemma-9b-v0.1` (revizyon `1bbe9f19a26a`), 4 bit (`hf_local`).
+  - İnce ayarlı: aynı taban model ve v3 LoRA adaptörü (`hf_local+lora`). Eğitim commit'i `7cc4f977233e`, en iyi epoch 1
+    (`checkpoint-945`), `adapter_model.safetensors` özeti `b4f3a37a6621`.
+  - Çalışma B'deki GGUF (`9cc22f483602`), bu adaptörün taban modelle birleştirilip Q4_K_M'e nicelenmiş hâlidir.
+  - Çalışma A'da llama.cpp kullanılmaz, çünkü paralel isteklerde aynı girdiye farklı aday veriyor: aynı 30 doğrulama cümlesi
+    iki koşuda 7 ve 4 isabet verdi.
+- **Ortam (kilitten önceki deneme, 25 Aralık):** Tesla T4, CUDA 13.0, Python 3.13, torch 2.14.1, transformers 5.24.1, peft
+  0.22.0, bitsandbytes 0.51.0, accelerate 1.16.0. Test aşamasında son dört kütüphane bu sürümlere sabitlenir.
+- **Üretim:** Işın araması (`--decoding beam`, 5 ışın), aday sayısı 5, en çok 24 belirteç, `max_rounds = 0`,
+  `EXPANDER_MAX_REFILLS=1`. Ek istek örnekleme yapar, ama tohumu sabittir. Kilitten önceki denemede aynı girdi aynı sonucu
+  verdi (8/8 cümle).
+- **Koşu sırası:**
+  1. Bigram, 4 şema × 2 bağlam.
+  2. Testlerin kullandığı 6 koşul: ince ayarlı S1, S4, S2 ve S3 bağlamsız; ince ayarlı S1 bağlamlı; sıfır atış S1 bağlamsız.
+  3. Zaman kalırsa betimsel tablonun kalan 10 koşulu, bu sırayla: ince ayarlı S2, S3, S4 bağlamlı; sıfır atış S1 bağlamlı;
+     sıfır atış S2, S3, S4 bağlamsız; sıfır atış S2, S3, S4 bağlamlı.
+
+  Testlerin kullandığı 6 koşul her durumda tamamlanır. 29 Aralık'a kadar bitmeyen betimsel koşullar Tablo 4.1'de
+  "koşulamadı" diye yazılır. Hiçbir koşul sonuca bakılarak atlanmaz ya da yinelenmez.
+
+  Gerekçe: Kilitten önceki denemede T4'te bir istek ince ayarlı modelde 7,9 sn, sıfır atışta 6,6 sn sürdü. Yani bir koşul
+  yaklaşık 2,5–3 saat, 6 test koşulu yaklaşık 16 saat, 16 model koşulunun hepsi ise yaklaşık 42 saat sürüyor. Savunma 31
+  Aralık'ta.
+- **Bağlantı koparsa:** Biten koşullar yeniden koşulmaz, yarım kalan koşul baştan koşulur. Üretim belirlenimci olduğu için
+  sonuç değişmez. Kopmalar değişiklik günlüğüne yazılır.
+- **Kayıt:**
+  - `komutlar.jsonl`: her koşulun komutu, süresi, GPU'su, kütüphane sürümleri ve indirdiği taban model revizyonu.
+  - `kosu_bilgisi.json`: commit, test kümesi özeti, adaptör ve taban model özeti, çıktı dosyalarının özetleri.
 **Derlem genişlemesi (11 Aralık, PR #64):** 300 sık kullanılan kısa cümle (1–4 kelime) eklendi ve kümeleri sabitlendi: 240 eğitim,
 30 doğrulama, 30 test. Eski 2.907 cümlenin hiçbiri küme değiştirmedi. Bu cümleler ön kayıt yazıldıktan **sonra** ve doğrulama
 sonuçlarının bir kısmı görüldükten sonra seçildiği için (sık söylenen, kısa cümleler; amaç anlamca garip önerileri azaltmak) birincil
 H-A1 testi ön kayıttaki **ilk 295 test cümlesinde** yapılır. Tanım: #64'ten önceki derlemde (`data/corpus/aac_sentences.jsonl`, commit `4795668`)
 de bulunan test cümleleri; yeni 300 cümle dosyanın sonuna eklendi (satır 2.908–3.207). 325 cümlenin tamamı ve yalnızca yeni 30 cümle ek olarak raporlanır.
 Doğrulama karşılaştırmaları (v2 / v3) eski 291 doğrulama cümlesinde yapılır.
+23 Aralık'taki v2/v3 karşılaştırması bu kurala tam uymadı. Karşılaştırma doğrulama kümesinin ilk 100 cümlesinde (70 eski,
+30 yeni kısa cümle) ve demo dizüstünde llama.cpp ile yapıldı. Yalnızca eski 70 cümlede ilk-1: bağlamlı v2 9, v3 7;
+bağlamsız v2 3, v3 2. İlk-5: bağlamlı 12 ve 11; bağlamsız 4 ve 5. Sonuç değişmiyor: fark anlamlı değil ve model bu
+karşılaştırmaya göre seçilmedi.
 
 ### 3.3 Çalışma B
 
@@ -395,5 +432,6 @@ katılımcılarla kullanılmaz ve kayıtları repoya girmez.
 | 2026-12-21 | 3.2 | Test kümesi "Ocak'ta" değil, kilitten sonra ve savunmadan önce (en geç 29 Aralık) bir kez çalıştırılır; kilitteki kod ve modellerle, Taha. | Son savunma 31 Aralık; birincil sonuç (H-A1) savunmaya yetişmeli | Evet (test kümesi açılmadı) |
 | 2026-12-23 | 1.1, 2.3 | İki ifade kodla eşitlendi: simülasyonda dilbilgisi süzgeci yok ("morfolojik filtre" yazıyordu), geri kontrol ve bir ek istek her koşulda aynı; 11 Aralık'ta eklenen 300 cümlede bağlam yok | Rapor yazılırken kodla karşılaştırıldı; yöntem değişmedi | Evet (test kümesi açılmadı) |
 | 2026-12-23 | 3.2 | H-A2–H-A4 de ilk 295 test cümlesinde; H-A2 üç McNemar (S1–S2/S3/S4, ince ayarlı, bağlamsız); Holm ailesi 5 p değeri; Wilcoxon'da sıfır farklar çıkarılır; GA'lar yüzdelik bootstrap (10.000, tohum 42); analiz kodu `hypotheses_a.py` | Ön kayıt ikincil hipotezlerin kümesini ve H-A2'nin karşılaştırmalarını tanımlamıyordu; analiz kodu henüz yoktu | Evet (test kümesi açılmadı; kod doğrulama kümesi ve yapay veriyle sınandı) |
-| 2026-12-23 | 4 | B'nin modeli yazıldı: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet `9cc22f483602`). Seçim Taha'nın, 20 Aralık kuralıyla: v3 ölçüm gününden önce (13 Aralık) eğitildi ve demo dizüstünde çalışıyor. Bilgi için v2 ile karşılaştırma (doğrulama kümesinin ilk 100 cümlesi, S1, demo dizüstü): ilk-1 bağlamlı v3 7, v2 11; bağlamsız v3 2, v2 5 (100 cümlede); KSR bağlamlı %31,7 ve %30,0, bağlamsız %27,0 ve %27,1; eşli fark anlamlı değil (bağlamlı ilk-1, kesin McNemar p = 0,39) | Kilit commit'inde yazılması gereken bilgi. Model bu karşılaştırmaya göre seçilmedi; kural 20 Aralık'ta yazılmıştı | Evet (test kümesi açılmadı; yalnızca doğrulama kümesinin ilk 100 cümlesi) |
+| 2026-12-23 | 4 | B'nin modeli yazıldı: v3, `turkish-gemma-aac-v3-Q4_K_M.gguf` (özet `9cc22f483602`). Seçim Taha'nın, 20 Aralık kuralıyla: v3 ölçüm gününden önce (13 Aralık) eğitildi ve demo dizüstünde çalışıyor. Bilgi için v2 ile karşılaştırma (doğrulama kümesinin ilk 100 cümlesi, S1, demo dizüstü): ilk-1 bağlamlı v3 7, v2 11; bağlamsız v3 2, v2 5 (100 cümlede; 100 cümlenin 30'u 11 Aralık'ta eklenen kısa cümleler; eski 70'te ilk-1 bağlamlı v3 7 / v2 9, bağlamsız v3 2 / v2 3); KSR bağlamlı %31,7 ve %30,0, bağlamsız %27,0 ve %27,1; eşli fark anlamlı değil (bağlamlı ilk-1, kesin McNemar p = 0,39) | Kilit commit'inde yazılması gereken bilgi. Model bu karşılaştırmaya göre seçilmedi; kural 20 Aralık'ta yazılmıştı | Evet (test kümesi açılmadı; yalnızca doğrulama kümesinin ilk 100 cümlesi) |
 | 2026-12-24 | 4, 5 | İki ifade yönerge ve kodla eşitlendi: oturum akışı (2 dk serbest deneme, SUS-TR B bloğundan hemen sonra, k1–k5 en sonda, 40–45 dk; `docs/oturum-yonergesi.md` 1) ve kayıt içeriği (öznitelik vektörü kayda yazılmaz, K2g) | Rapor yazılırken yönerge ve kodla karşılaştırıldı; yöntem değişmedi | Evet (katılımcı verisi yok; test kümesi açılmadı) |
+| 2026-12-26 | Özet, 3.2 | Test koşusunun ortamı, üretim ayarları ve sırası yazıldı (Colab T4, `hf_local`, ışın araması; önce 6 test koşulu, kalan 10 betimsel koşul zaman kalırsa). v2/v3 karşılaştırmasının hangi cümlelerde yapıldığı düzeltildi | Kilitten önceki denemede T4'te bir istek 6,6–7,9 sn sürdü: 6 test koşulu ~16 saat, 16 model koşulu ~42 saat, savunma 31 Aralık. llama.cpp paralel isteklerde tekrarlanabilir değil, ön kayıt ise belirlenimci üretim istiyor. Denemenin taban model revizyonu defter hatası yüzünden kaydedilemedi (#76'da düzeltildi), sonradan Hub'dan okundu: son değişiklik 2025-06-28, yani deneme bu sürümle yapıldı | Evet (test kümesi açılmadı; deneme yalnızca doğrulama kümesinden 21 cümleyle yapıldı) |
