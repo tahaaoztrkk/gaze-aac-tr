@@ -1,11 +1,13 @@
 /**
  * Kamera kontrol sayfası (`?kamera`).
  *
- * Geliştirici aracıdır, katılımcı görmez. Üç işe yarar:
+ * Geliştirici aracıdır, katılımcı görmez. Dört işe yarar:
  *  1. MediaPipe'ın bu bilgisayarda, bu tarayıcıda çalıştığını göstermek.
  *  2. Kare işleme süresini gecikme bütçesine (< 33 ms) karşı ölçmek.
  *  3. Landmark kaydı indirmek: aynı kareler Python'daki features.py'den de
  *     geçirilip TypeScript öznitelikleriyle karşılaştırılır.
+ *  4. Yüz koordinatlarını bir referansla karşılaştırmak (FaceCompare): kaş, kapak
+ *     ya da baş oynayınca hangi ölçüm ne kadar değişiyor.
  *
  * Kayda görüntü girmez, yalnızca landmark koordinatları ve zaman damgaları.
  */
@@ -13,6 +15,8 @@
 import { useCallback, useRef, useState } from 'react';
 import type { NormalizedLandmark } from '@mediapipe/tasks-vision';
 
+import { FaceCompare, type FrameListener } from './FaceCompare';
+import { CAMERA_SIZE } from './useWebcamGaze';
 import { useFaceTracking, type FaceFrame } from './useFaceTracking';
 
 const BUDGET_MS = 33;
@@ -77,10 +81,12 @@ export function CameraCheck() {
   const [recording, setRecording] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const recordRef = useRef<{ until: number; frames: RecordedFrame[] } | null>(null);
+  const compareRef = useRef<FrameListener>(() => {});
   const finishRef = useRef<() => void>(() => {});
 
   const onFrame = useCallback((frame: FaceFrame) => {
     if (canvasRef.current) drawFrame(canvasRef.current, frame);
+    compareRef.current(frame, canvasRef.current);
 
     const record = recordRef.current;
     if (!record) return;
@@ -93,7 +99,7 @@ export function CameraCheck() {
     if (frame.t >= record.until) finishRef.current();
   }, []);
 
-  const { videoRef, status, stats } = useFaceTracking({ enabled, onFrame });
+  const { videoRef, status, stats } = useFaceTracking({ enabled, onFrame, size: CAMERA_SIZE });
 
   finishRef.current = () => {
     const record = recordRef.current;
@@ -198,6 +204,8 @@ export function CameraCheck() {
           </div>
         </aside>
       </div>
+
+      <FaceCompare listenerRef={compareRef} running={status.state === 'running'} />
     </div>
   );
 }

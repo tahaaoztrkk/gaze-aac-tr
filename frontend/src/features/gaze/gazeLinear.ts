@@ -2,7 +2,7 @@
  * Tarayıcıda çalışan canlı bakış tahmini (`?bakis` sayfası için).
  *
  * features.ts'deki (features.py'nin karşılığı) ilk 8 öznitelik, üstüne
- * StandardScaler + Ridge(alpha=1) ile doğrusal eşleme. 10 Kasım ölçümlerinde
+ * StandardScaler + Ridge(alpha=ALPHA) ile doğrusal eşleme. 10 Kasım ölçümlerinde
  * 1. derece model en iyi sonucu verdi. Baş öznitelikleri ancak kalibrasyonda
  * baş farklı pozlarda tutulursa işe yarıyor: baş sabitken öğrenilen model
  * küçük bir baş hareketinde tahmini ekran dışına fırlatıyor.
@@ -30,6 +30,72 @@ export const YAW = FEATURE_INDEX.head_yaw;
 export const PITCH = FEATURE_INDEX.head_pitch;
 const IRIS_FEATURE_COUNT = PITCH + 1;
 
+/**
+ * `irisFeatures().values` düzeni: 0–9 eski öznitelikler, 10–13 köşeye göre iris
+ * (sol yatay, sol dikey, sağ yatay, sağ dikey). Kırpış kapısı ve baş denetimi
+ * ilk 8'i her iki modelde de kullanır.
+ */
+export const LEGACY_COLUMNS: readonly number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+/** Göz köşelerine göre iris + baş pozu; göz açıklığı içermez. */
+export const CORNER_COLUMNS: readonly number[] = [10, 11, 12, 13, YAW, PITCH];
+const OPENNESS_COLUMNS: readonly number[] = [4, 5];
+
+/** Modelin gördüğü sütunlar; `weights` 1'den küçükse o sütunun etkisi kısılır. */
+export interface FeatureSpec {
+  columns: readonly number[];
+  weights?: Readonly<Record<number, number>>;
+  /**
+   * Tahmin, kalibrasyon noktalarının uçlarına (0,1 / 0,9) oturana kadar eksen
+   * başına esnetilsin mi? Yalnızca eski modelde (bkz. BrowserGazeModel.fit).
+   */
+  stretchToEdges?: boolean;
+}
+
+/** Yalnızca kıyas için: dikeyi büyük ölçüde kapaktan okuyan eski model. */
+export const LEGACY_SPEC: FeatureSpec = { columns: LEGACY_COLUMNS, stretchToEdges: true };
+
+/**
+ * "Dengeli karma" (23 Aralık denemesi). Göz sabitken kapak oynayınca:
+ * eski model hafif kısmada ~17 cm aşağı, kocaman açmada ~16 cm yukarı kayıyor;
+ * yalnız köşe modeli kısmada iyi (2 cm) ama açmada 13 cm aşağı (MediaPipe irisi
+ * aşağıda buluyor). Göz açıklığı kısık ağırlıkla eklenince ikisi de ~4-6 cm.
+ * Ağırlık tek kişinin birer ölçümüne ve 8 kaydına bakılarak seçildi.
+ */
+const OPENNESS_WEIGHT = 0.35;
+export const BALANCED_SPEC: FeatureSpec = {
+  columns: [...CORNER_COLUMNS, ...OPENNESS_COLUMNS],
+  weights: Object.fromEntries(OPENNESS_COLUMNS.map((column) => [column, OPENNESS_WEIGHT])),
+};
+
+/**
+ * İris merkezinin, kendi gözünün iki köşesinin ortasına göre konumu. Eksen iki
+ * dış köşeyi birleştiren çizgidir (baş yana yatınca birlikte döner), birim o
+ * çizginin boyu. Kapak noktaları (159/145/386/374) kullanılmaz. `aspect`:
+ * görüntünün en/boyu; landmark'lar en ve boya ayrı ayrı normalize gelir.
+ */
+export function cornerIris(points: Landmarks, aspect: number): number[] {
+  const at = (index: number): [number, number] => {
+    const p = points[index];
+    if (!p) throw new Error(`Landmark eksik: ${index}`);
+    return [p.x, p.y / aspect];
+  };
+  const leftOuter = at(33);
+  const rightOuter = at(263);
+  const dx = rightOuter[0] - leftOuter[0];
+  const dy = rightOuter[1] - leftOuter[1];
+  const span = Math.hypot(dx, dy);
+  if (span < 1e-6) return [0, 0, 0, 0];
+  const relative = (iris: number, outer: number, inner: number): [number, number] => {
+    const [ix, iy] = at(iris);
+    const [ox, oy] = at(outer);
+    const [nx, ny] = at(inner);
+    const x = ix - (ox + nx) / 2;
+    const y = iy - (oy + ny) / 2;
+    return [(x * dx + y * dy) / span ** 2, (y * dx - x * dy) / span ** 2];
+  };
+  return [...relative(468, 33, 133), ...relative(473, 263, 362)];
+}
+
 export function openness(features: readonly number[]): number {
   return ((features[4] ?? 0) + (features[5] ?? 0)) / 2;
 }
@@ -53,7 +119,7 @@ export function openness(features: readonly number[]): number {
  * göz kapağı açıklığına değil göz genişliğine bölünmüş, daha kararlı payı
  * kullanmasını sağlıyor. Çarpım terimleri de yeni `ly`/`ry`'den hesaplanır.
  */
-export function irisFeatures(points: Landmarks): IrisFeatures {
+export function irisFeatures(points: Landmarks, aspect = 16 / 9): IrisFeatures {
   const { values, confidence } = extractFeatures(points);
   const base = values.slice(0, IRIS_FEATURE_COUNT);
   const [lx, , rx] = base;
@@ -62,7 +128,11 @@ export function irisFeatures(points: Landmarks): IrisFeatures {
   adjusted[1] = leftY;
   adjusted[3] = rightY;
   const interactions = [(lx ?? 0) * leftY, (rx ?? 0) * rightY];
-  return { values: [...adjusted, ...interactions], confidence, faceScale: values[FACE_SCALE] ?? 0 };
+  return {
+    values: [...adjusted, ...interactions, ...cornerIris(points, aspect)],
+    confidence,
+    faceScale: values[FACE_SCALE] ?? 0,
+  };
 }
 
 export interface GazeSample {
@@ -72,6 +142,8 @@ export interface GazeSample {
 }
 
 export interface LinearGazeModel {
+  /** Modelin kullandığı öznitelik sütunları (`values` dizini). */
+  columns: readonly number[];
   mean: number[];
   scale: number[];
   weightsX: number[];
@@ -114,10 +186,21 @@ function solve(matrix: number[][], rhs: number[]): number[] {
   return result;
 }
 
-const ALPHA = 1;
+/**
+ * Ridge cezası. 23 Aralık: 1 → 30 (deneme). 7 kayıtta çevrimdışı ortalama hata
+ * 4,0° → 3,6°; tek kişinin verisi, kalıcı olması ekip kararına bağlı.
+ */
+const ALPHA = 30;
 
-/** scikit-learn'deki StandardScaler + Ridge(alpha=1) ile aynı çözüm. */
-export function fitLinear(samples: readonly GazeSample[]): LinearGazeModel {
+/** scikit-learn'deki StandardScaler + Ridge(alpha=ALPHA) ile aynı çözüm. */
+export function fitLinear(
+  all: readonly GazeSample[],
+  { columns, weights = {} }: FeatureSpec = LEGACY_SPEC,
+): LinearGazeModel {
+  const samples = all.map((sample) => ({
+    ...sample,
+    features: columns.map((column) => sample.features[column] ?? 0),
+  }));
   const count = samples.length;
   const dim = samples[0]?.features.length ?? 0;
   const mean = new Array<number>(dim).fill(0);
@@ -131,7 +214,8 @@ export function fitLinear(samples: readonly GazeSample[]): LinearGazeModel {
     for (const sample of samples) variance += ((sample.features[d] ?? 0) - m) ** 2;
     const std = Math.sqrt(variance / count);
     mean[d] = m;
-    scale[d] = std > 0 ? std : 1;
+    // Ağırlık < 1: ölçek büyür, Ridge bu sütuna daha az pay verir.
+    scale[d] = (std > 0 ? std : 1) / (weights[columns[d] ?? -1] ?? 1);
   }
 
   const z = samples.map((sample) =>
@@ -162,6 +246,7 @@ export function fitLinear(samples: readonly GazeSample[]): LinearGazeModel {
   const x = axis((sample) => sample.x);
   const y = axis((sample) => sample.y);
   return {
+    columns,
     mean,
     scale,
     weightsX: x.weights,
@@ -175,8 +260,8 @@ export function fitLinear(samples: readonly GazeSample[]): LinearGazeModel {
 export function predictLinear(model: LinearGazeModel, features: readonly number[]): [number, number] {
   let x = model.interceptX;
   let y = model.interceptY;
-  features.forEach((value, d) => {
-    const z = (value - (model.mean[d] ?? 0)) / (model.scale[d] ?? 1);
+  model.columns.forEach((column, d) => {
+    const z = ((features[column] ?? 0) - (model.mean[d] ?? 0)) / (model.scale[d] ?? 1);
     x += z * (model.weightsX[d] ?? 0);
     y += z * (model.weightsY[d] ?? 0);
   });

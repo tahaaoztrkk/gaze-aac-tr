@@ -61,7 +61,9 @@ frontend/src/
   features/study/    useStudy (plan akışı), normalize.ts (sunucudaki normalize_sentence'ın eşi)
   features/gaze/     Tarayıcıda MediaPipe: camera, landmarker, useFaceTracking, features.ts
                      (features.py'nin birebir eşi), gazeLinear.ts, dwellTrial.ts (?bakis D denemesi),
-                     browserGaze.ts + useWebcamGaze.ts (TEK bakış motoru: ?bakis, ana sayfa, ?deney)
+                     browserGaze.ts + useWebcamGaze.ts (TEK bakış motoru: ?bakis, ana sayfa, ?deney),
+                     calibrationDump.ts (?bakis "Sayıları indir"), faceCoords.ts + FaceCompare.tsx
+                     (?kamera'da yüz koordinatı karşılaştırması)
   types/             messages.generated.ts (ÜRETİLİR, elle düzenlenmez), messages.ts
 
 data/corpus/aac_sentences.jsonl   Elle derlenen ~3.200 cümle, 6 kategori (repoda)
@@ -90,10 +92,12 @@ Seslendirme tarayıcıda yapılır; `speak` mesajı yalnızca kayıt içindir.
 **Ana uygulama, kamera modu (`GAZE_SOURCE=webcam`; K1-a, projenin kalıcı yolu).**
 App kaynağı `ready.gaze_source`'tan seçer (K5); sunucu bu ayarı yalnızca
 bildirir. MediaPipe FaceLandmarker tarayıcıda koşar (`features/gaze/`),
-`irisFeatures` (12 özniteliğin ilk 8'i + göz başına x·y çarpımı) çıkar.
+`irisFeatures` 14 sayı çıkarır (0–9 eski öznitelikler, 10–13 irisin göz
+köşelerine göre konumu); model bunlardan `BALANCED_SPEC`'tekileri kullanır.
 `useWebcamGaze` tam ekran kalibrasyonu yürütür (9 nokta baş sabit + 4 baş
-pozunda 5'er nokta), `browserGaze.ts` modeli kurar (StandardScaler + Ridge,
-köşe düzeltmesi, kırpış kapısı, baş aralığı, iki noktalı ortalama) ve
+pozunda 5'er nokta + 5 ince ayar + 6 doğrulama noktası, ~90 sn),
+`browserGaze.ts` modeli kurar (StandardScaler + Ridge, ince
+ayar, kırpış kapısı, baş aralığı, Boşluk ile iki noktalı ortalama) ve
 tahmin edilen nokta 5 karelik medyandan geçip mevcut `gaze` mesajıyla gider.
 Protokol değişmedi. Yumuşatma `?bakis`'teki sırayla yapılır: medyan tarayıcıda
 (`useWebcamGaze`), One Euro sunucuda (`GazeSmoother`; sunucuda medyan yok,
@@ -106,14 +110,15 @@ sonuç ekranında Enter kabul et.
 **Tek bakış motoru (3 Aralık).** `?bakis` (`GazeLive.tsx`), ana sayfa ve
 `?deney` AYNI motoru kullanır: `useWebcamGaze.ts` (kalibrasyon akışı,
 zamanlamalar, baş pozu turları, Boşluk ile ortalama, kırpış/baş/pencere
-denetimi, medyan) + `browserGaze.ts` (model, köşe düzeltmesi, doğrulama, θ).
+denetimi, medyan) + `browserGaze.ts` (model, ince ayar, doğrulama, θ).
 Kalibrasyon ekranı da ortaktır (`CalibrationScreen`, `GazeHoldBanner`).
 Kalibrasyonla ilgili her düzeltme yalnızca bu dosyalarda yapılır; `?bakis`'te
 test edilir ve ana sayfaya ve `?deney`'e kendiliğinden geçer. Kopya yazılmaz.
 Sayfalara özgü olanlar kendi dosyalarında: `?bakis` tam ekran ızgara, imleç,
-One Euro (sunucusuz olduğu için), D dwell denemesi; doğrulama
-kapalı (`validate: false`). Ana uygulama: klavye, sunucuya `gaze`, doğrulama
-açık. (Önceden `GazeLive.tsx` kendi kopya kalibrasyonunu taşıyordu; ana
+One Euro (sunucusuz olduğu için), D dwell denemesi, E eski model imleci,
+"Sayıları indir". Ana uygulama: klavye, sunucuya `gaze`. Doğrulama ikisinde de
+açık (`?bakis`'te 8 Aralık'tan beri).
+(Önceden `GazeLive.tsx` kendi kopya kalibrasyonunu taşıyordu; ana
 uygulama onun ayrı bir yeniden yazımını kullanıyordu ve `?bakis`'teki
 düzeltmeler ana uygulamaya geçmiyordu.)
 
@@ -167,7 +172,8 @@ akışına taşındı: baş pozu turlarından sonra, model kurulur kurulmaz
 daha, otomatik uygulanır (üç sayfaya birden geçer). Ana uygulamada son baş
 pozu turu "aşağı" ve hemen ardından doğrulama geliyor; bu adım onu telafi
 eder, ama dikey hatanın kendisini (ızgara/tuş boyutu kararı) çözmez — bkz.
-PR #28 (`docs/gaze-protokol`).
+PR #28 (`docs/gaze-protokol`). **Bu otomatik adım 23 Aralık'ta kaldırıldı**, bkz.
+"Kalibrasyon değişiklikleri (22–24 Aralık)".
 Yusuf'un PR #28 cevabına göre (4 Aralık): uyuşmazlık ölçekte değil, tuş
 boyutunda (`browserGaze.ts`/`useWebcamGaze.ts` dokunulmaz); bunun yerine
 `?bakis`'in TEST ızgarası `&alan=uygulama` ile ana uygulamanın tuş alanına
@@ -176,6 +182,8 @@ dışı bakış hiçbir hücreye düşmez) ve `&izgara=6x2` denenebilir (θ ≈ 
 4×3'ün ≈ 1,9°). Karar henüz verilmedi: `?bakis&alan=uygulama` (4×3) kişi
 başı 10 denemede ≥ 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir (bkz.
 PR #28'deki tam gerekçe).
+22–23 Aralık'ta kalibrasyon belirgin değişti; ne yapıldığı, ölçümler ve açık
+konular aşağıda "Kalibrasyon değişiklikleri (22–24 Aralık)" bölümündedir.
 6 Aralık kararı (Berkay + Yusuf, `docs/oneri-canli-bakis-mesaji.md` K1–K5):
 K1-a bu projenin kalıcı yoludur. K1-b (`gaze_features` mesajı, eşlemenin
 sunucudaki `GazeMapper`'a geçmesi) yapılmadı, raporda gelecek çalışma olarak
@@ -221,6 +229,239 @@ Colab'da `hf_local` ve ışın aramasıyla yapılır, çünkü llama.cpp paralel
 isteklerde tekrarlanabilir sonuç vermiyor. Defter:
 `notebooks/test_kosusu_colab.ipynb`. Her koşul ayrı bir `simulate.py` çağrısıdır
 (`--contexts without|with`), sıra ön kayıttadır.
+
+## Kalibrasyon değişiklikleri (22–24 Aralık)
+
+Durum: `feat/kalibrasyon-teshis` dalında, PR olarak **ekip incelemesi bekliyor**. Motor ortak olduğu için değişiklikler `?bakis`, ana sayfa ve `?deney`'in
+üçünü birden etkiler. Backend, WS protokolü, `features.py` ve `features.ts`
+değişmedi. Berkay'ın `fix/kalibrasyon-otomatik-ortalama-kaldir` dalı aşağıdaki
+1. maddenin aynısını yapar; ikisi `useWebcamGaze.ts`'te çakışır, biri seçilmeli.
+
+### Sorun neydi
+
+İmleç dikeyde kayıyordu ve aynı kişide hata testten teste 2° ile 12° arasında
+değişiyordu. İki sebep bulundu:
+
+1. **Otomatik ortalama güvenilmezdi.** Kalibrasyon sonunda iki noktaya bakılıp
+   eksen başına kazanç + kayma yeniden çözülüyordu (PR #44'ten). İki noktadan
+   çözülen kazanç, tek noktadaki küçük hatayı bütün ekrana yayıyor.
+2. **Dikey bakış göz bebeğinden çok göz kapağından okunuyordu.** Göz açıklığının
+   hedef y ile korelasyonu −0,90…−0,97; `irisStableY` ise kapakların ORTASINA göre
+   ölçtüğü için o da kapakla oynuyor. Kullanıcı aynı noktaya bakarken gözünü
+   açınca imleç yukarı, kısınca aşağı gidiyordu (Yusuf'un gözlemi; hesapla
+   ~16 cm ve ~17 cm, tuş satırı 6×2'de 6,3 cm).
+
+### Ne değişti
+
+| # | Değişiklik | Nerede |
+|---|---|---|
+| 1 | Kalibrasyon sonundaki otomatik `recenter()` kaldırıldı. Boşluk ile elle ortalama aynen duruyor. | `useWebcamGaze.ts` `calibrate` |
+| 2 | Yerine 5 noktalı **ince ayar**: `FINE_TUNE_POINTS`'teki ortalama kayma kadar bütün tahminler kaydırılır, kazanca DOKUNULMAZ. En az 4 noktada geçerli kare yoksa uygulanmaz. Noktalar doğrulama noktalarından ayrıdır, yoksa hata olduğundan düşük görünür. | `browserGaze.ts` `fineTune` |
+| 3 | "Aşağı" pozundan sonra "Başını düzelt" yazısı: en az 3 sn, baş ya da mesafe hâlâ sapıksa en çok 8 sn beklenir. | `useWebcamGaze.ts` `HEAD_SETTLE_MS`, `HEAD_SETTLE_MAX_MS` |
+| 4 | **Dengeli karma model** (`BALANCED_SPEC`): irisin göz köşelerine göre konumu (`cornerIris`, sütun 10–13) + yaw + pitch + 0,35 ağırlıkla göz açıklığı. | `gazeLinear.ts` |
+| 5 | Ridge cezası `ALPHA` 1 → 30. | `gazeLinear.ts` |
+| 6 | Eski model (`LEGACY_SPEC`) aynı örneklerden ayrıca kurulur; tahmine girmez, yalnızca kıyas içindir. Kendisi de ince ayar ve `ALPHA = 30` kullanır, yani 22 Aralık'taki sürümün birebir aynısı değildir. | `useWebcamGaze.ts` `legacyRef` |
+| 7 | Oturuş uyarısı: yüz boyu ilk 9 noktaya göre ±%8 değişirse (yaklaştın / uzaklaştın); ince ayar ve doğrulamada baş yaw 0,04 / pitch 0,03'ten çok saparsa. Yalnızca uyarır, tahmini durdurmaz. Başta yanlış mesafede oturmayı YAKALAMAZ. | `browserGaze.ts` `postureWarning` |
+| 8 | Kamera doğrudan 1280×720 açılır (`CAMERA_SIZE`). Önce 640×480 açılıp `applyConstraints` ile büyütme isteniyordu, her zaman uygulanmıyordu. | `camera.ts`, `useFaceTracking.ts` |
+| 9 | Ekrandaki mesafe tahmini en-boy oranını hesaba katar; 16:9'da 4/3 kat büyük çıkıyordu (45 cm'de ~58 cm). Kalibrasyona girmez. | `distance.ts` |
+| 10 | D denemesine çıkış kilidi: bakış seçilen hücreden çıkmadan o hücre yeniden seçilmez (sunucudaki `DwellDetector` ile aynı kural). Yeni hedef kilitli hücrenin kendisiyse kilit kalkar. | `dwellTrial.ts` |
+| 11 | (24 Aralık) Yeni modelde kenarlara esnetme ("köşe düzeltmesi") kaldırıldı; yalnızca `LEGACY_SPEC`'te duruyor. Sebep ve sayılar aşağıda, (f). | `browserGaze.ts` `fit`, `gazeLinear.ts` `stretchToEdges` |
+
+Teşhis araçları (tahmini değiştirmez):
+
+- **Sonuç ekranı** (`CalibrationScreen.tsx`): aynı doğrulama karelerinde eski ve
+  yeni modelin hatası, ince ayarsız/ince ayarlı hata, kaydırma miktarı, baş farkı,
+  gerçek kamera boyutu ve fps. `RecenterDetails` ve `lastRecenter` 22 Aralık'tan
+  kaldı; otomatik adım kapalıyken `check.recenter` hep `null`, ekranda çıkmaz.
+- **`?bakis` → "Sayıları indir"** (`calibrationDump.ts`): kare başına 32 sayı (12
+  öznitelik + yalnızca gözlere ait 10 noktanın x, y'si). Görüntü ve 478 noktalı ağ
+  yoktur; kendiliğinden kaydedilmez, sunucuya gitmez. **Bu dosyalar repoya konmaz.**
+- **`?bakis` → D kaydı** (`dwell-trial@2`, `calibrationDump.ts` `TrialRow`): K4'ten
+  sonra eklendi. Seçimlere ek olarak kare başına hedef, hücre, imleç konumu ve aynı
+  32 sayı; yalnızca kullanıcı indirirse dosyaya yazılır, **repoya konmaz**. Zaman (`t`)
+  kalibrasyon dökümüyle aynı saattir. Ana uygulama bu sayıları hesaplamaz ve göndermez.
+- **`?bakis` → E tuşu:** eski modelin imlecini kesik çizgili daire olarak gösterir
+  (D sırasında gizli). Göz sabitken kapağı açıp kısarak iki model karşılaştırılır.
+- **`?kamera` → yüz koordinatları** (`faceCoords.ts`, `FaceCompare.tsx`): merkez iki
+  dış göz köşesinin ortası, birim yaklaşık mm (dış köşeler arası 90 mm sayılır).
+  R referans alır, C o anki farkı sütun olarak ekler. Hiçbir şey kaydetmez.
+
+`irisFeatures().values` düzeni: 0–7 FEATURE_NAMES'in ilk sekizi (1 ve 3
+`irisStableY` ile değiştirilmiş), 8–9 göz başına x·y çarpımı, 10–13 `cornerIris`.
+Kırpış kapısı (4, 5) ve baş denetimi (6, 7) dizinle okur: **sırayı değiştirmeyin,
+yeni öznitelik sona eklenir.**
+
+### Ölçümler
+
+Koşullar: aynı dizüstü (16,2″, 35,9 cm), kamera 1280×720, 45 cm hedef mesafe.
+**fps:** 23 Aralık testleri ~30 fps (dosyası duran Y, Z, K3 ve K4'te ölçülü; ötekilerde Yusuf'un beyanı),
+24 Aralık testleri (1-6) ~20 fps. 22 Aralık'ın dosyası duran iki kaydı da ~20 fps. Günler arasında ışık,
+kod sürümü ve ızgara da değişti; bu yüzden iki günün farkı fps'in etkisi diye okunamaz.
+Hata, modele girmeyen 6 doğrulama noktasının ortalamasıdır. Sınır θ: 4×3 için
+2,7°, 6×2 için 3,7° (`&alan=uygulama` ile), düz `?bakis`'te 4,3° (tuşlar tam ekran
+olduğu için klavyeyi temsil etmez). D: 700 ms ile 10 seçim, ölçüt ≥ 8/10.
+
+**a) Otomatik ortalama neden kaldırıldı** (Yusuf; iki sütun aynı kareler):
+
+| Ölçüm | ortalamasız | ortalamayla | |
+|---|---|---|---|
+| 22 Ara, A | 4,6° | 7,2° | reddedilmişti |
+| 22 Ara, B | 6,6° | 5,7° | uygulandı |
+| 22 Ara, C | 3,8° | 5,5° | uygulandı |
+| 23 Ara, sabah | 3,7° | 2,8° | uygulandı |
+| 23 Ara, test 1 | 2,8° | 4,0° | uygulandı |
+| 23 Ara, test 2 | 4,2° | 5,7° | uygulandı |
+| 23 Ara, test 3 | 2,9° | 6,6° | reddedilmişti |
+
+7 ölçümün 5'inde kötüleştirdi ya da uygulansaydı kötüleştirecekti. 22 Aralık'ta
+`?deney`'de görülen 12,2°'lik ölçümün sebebi bilinmiyor (teşhis satırı yoktu).
+
+**b) Ara sürümler** (Yusuf, gözlüklü; Y: otomatik ortalama kapalı, eski model;
+Z: + ince ayar, `ALPHA = 30`, çıkış kilidi):
+
+| Test | Izgara | Hata / θ | D | Not |
+|---|---|---|---|---|
+| Y1 | 4×3 | 6,1° / 2,7° | 0/10 | D dosyası yok, Yusuf'un beyanı |
+| Y2 | 6×2 | 2,2° / 3,7° | 8/10 | |
+| Y3 (40 cm) | 6×2 | 3,5° / 3,7° | 7/10 | mesafe yanlıştı |
+| Y3 (tekrar) | 6×2 | 3,4° / 3,7° | 8/10 | tekrar kararı sonuçtan sonra |
+| Y4 | 4×3 | 2,1° / 2,7° | 7/10 | önceki 2 kalibrasyon baş bozulduğu için atıldı |
+| Z1 | 6×2 | 4,4° / 3,7° | 9/10 | ince ayarsız 5,6° |
+| Z2 | 6×2 | 5,3° / 3,7° | 9/10 | ince ayarsız 4,1°: ince ayar bozdu |
+
+Z2'de ince ayarın bozması, sorunun kapakta olduğunu düşündürdü ve 4. maddeye götürdü.
+
+**c) Göz sabitken kapak/kaş/baş oynatma** (Yusuf, `?kamera`; ölçülen kayma 8
+kayıttaki modellere verilerek hesaplandı, + aşağı):
+
+| Hareket | Köşeye göre dikey | Eski model | Yalnız köşe | Dengeli karma |
+|---|---|---|---|---|
+| Hafif kısma (%20) | −0,09 mm | +17 cm | +2 cm | +6 cm |
+| Kocaman açma 1 | −0,61 mm | −16 cm | +13 cm | +4 cm |
+| Kocaman açma 2 | −0,37 mm | −18 cm | +9 cm | +1 cm |
+| Kocaman açma 3 | −0,28 mm | −18 cm | +7 cm | −1 cm |
+
+Kaş kaldırma (0,01 mm) ve başı eğme (0,00 mm) köşeye göre ölçümü oynatmadı. Gözün
+%45 ve %67 kapandığı kısmalar kırpış eşiğini (~%23) aştığı için imleç kaymaz, durur.
+Yalnız köşe modeli de kapaktan bağımsız DEĞİL: göz kocaman açılınca MediaPipe irisi
+aşağıda buluyor. Göz açıklığı ters yöne ittiği için ikisi birbirini dengeliyor; 0,35
+ağırlık bu dengeye ve (d)'deki hataya bakılarak seçildi.
+
+**d) Çevrimdışı karşılaştırma** (Yusuf'un 8 kaydı: Y'ler, 22 Ara C, Z1, Z2; hepsi
+`ALPHA = 30`). İnce ayar kaydı olmayan 6 dosyada kaydırma, ölçülen nokta dışındaki 5
+doğrulama noktasından hesaplandı; canlıdaki kazanç daha az olabilir.
+
+| Model | ince ayarsız | ince ayarla |
+|---|---|---|
+| Eski | 3,5° | 3,2° |
+| Yalnız köşe | 4,4° | 3,0° |
+| **Dengeli karma** | 3,9° | **2,5°** (8 kaydın 7'sinde eskiden iyi) |
+
+Yeni model ince ayara bağımlıdır; o adım atlanırsa eskisinden kötüdür.
+
+**e) Son sürümle canlı testler** (eski ve yeni model aynı kareler):
+
+| Test | Kişi | Izgara | Eski | **Yeni** / θ | D |
+|---|---|---|---|---|---|
+| K1 | Yusuf | 6×2 | 6,3° | **3,5°** / 3,7° | 7/10 |
+| K2 (`K1-2`) | Yusuf | 6×2 | 3,5° | **2,9°** / 3,7° | 9/10 |
+| K3 | Yusuf | 6×2 | 3,9° | **2,2°** / 3,7° | 10/10 |
+| K4 | Yusuf | 6×2 | 1,95° | **1,92°** / 3,7° | 7/10 |
+| Taha-1 | Taha | 4×3 | 2,6° | **1,8°** / 2,7° | 9/10 |
+
+Beş testin dördünde yeni model daha iyi, K4'te ikisi aynı (dikeyde eski biraz iyi:
+1,5° / 1,6°). Beşinde de ince ayar hatayı düşürdü (K1 5,1→3,5°, K2 4,6→2,9°,
+K3 3,3→2,2°, K4 2,7→1,9°, Taha 2,9→1,8°). Önceden konan kural (Yusuf'un 3 testinin en az
+2'sinde hata < θ VE D ≥ 8/10) K2 ve K3 ile sağlandı. K4 sonradan eklenen testtir;
+önceden konan ölçütü (hata < 3,7° VE D ≥ 8/10) D yüzünden geçemedi. K3 sayaçta 2. deneme; ilk
+kalibrasyonun neden bırakıldığı kayıtlı değil. K1, K2 ve Taha-1'in ham dosyaları
+bu yazıldığında bulunamadı; sayıları inceleme sırasında dosyalardan okunmuştu. E testinde Yusuf, eski modelin imlecinin belirgin daha çok
+kaçtığını gözledi (sayı yok). K1'de kaçırılan üç tuşun üçü de üst satırdaydı ve
+alttaki seçildi; K4'te ise tersi oldu, kaçan üçü de alt satırdaydı ve tam üstündeki
+seçildi (kayma yönü testten teste değişiyor). K1'de göz açıklığı kalibrasyon boyunca %13 azalmıştı, K2'de sabitti.
+
+**f) 24 Aralık: kenarlara esnetme** (Yusuf, 20 fps; esnetme AÇIK sürümle ölçüldü):
+
+| Test | Tuş alanı (4×3) | Eski | Yeni / θ | D |
+|---|---|---|---|---|
+| 1 | tam ekran (adres yanlıştı, ızgara kararına sayılmaz) | 2,9° | 1,6° / 4,3° | 10/10 |
+| 2 | uygulama | 2,7° | 1,7° / 2,7° | 8/10 |
+
+Test 2'de sağ alt tuş 11 sn sürdü: imleç ekranın dibine (y = 1,00) yapıştı, tuş alanı
+ise 0,98'de bitiyor. Esnetme tahmini %11-19 büyütüyordu. Aynı kareler esnetmesiz yeniden
+hesaplanınca doğrulama hatası ince ayarlı 6 kaydın 6'sında düştü: 1,6→1,2 · 1,7→1,1 ·
+2,2→2,0 (K3) · 1,9→1,6 (K4) · 3,5→2,8 (Z1) · 3,4→3,2 (Z2). İnce ayar kaydı olmayan Y2 ve
+Y4'te arttı (2,2→2,4 · 0,8→1,1). 8 seçenek aynı kayıtlarda denendi, yani canlıdaki kazanç
+daha az olabilir. Sağ sütundaki aşağı kayma azaldı ama bitmedi (hesapla ekranın %13 ve
+%19'u → %11 ve %14'ü; yarım tuş %10).
+
+**Esnetmesiz sürümün ilk canlı testi** (24 Aralık, test 3; Yusuf, 4×3, `alan=uygulama`, 20 fps):
+hata **2,4°** / 2,7°, D **9/10** (önceden konan kural: ızgara kararına bu sayılır). Eski model
+3,4°; aynı kareler esnetmeyle yeniden hesaplanınca 3,4°. Kaçan tek seçim sağ sütunda, ortadan
+alta (8→12, 1'den sayınca). Sol alt tuş 6,4 sn sürdü: karelerin yarısında (61/123) imleç tuş alanının altındaki
+boşluktaydı, orada hiçbir tuş seçilmez. Aşağı kayma eğilimi sürüyor (10 hedefin 8'inde).
+
+**Tekrar** (test 4; aynı kişi ve koşullar, ızgara kararında test 3'ün yerine geçmez): hata **2,1°** / 2,7°,
+D **9/10**. Eski model 2,7°, esnetmeyle yeniden hesap 2,3°. Kaçan yine orta satırdan alta (7→11,
+1'den sayınca). Alttaki tuş (11) 5,9 sn sürdü, karelerin 83/118'i alttaki boşluktaydı. Alt boşlukta
+takılma `alan=uygulama` ile yapılan üç testin (2, 3, 4) üçünde de görüldü. İmleç D'de iki testte de
+ortalama ekranın ~%6'sı kadar aşağıda; sebebi bilinmiyor, sabit kaydırma eklenmedi.
+
+**Test 5 ve 6** (aynı kişi ve koşullar; Yusuf'un isteğiyle tekrar, karar yine test 3'e dayanır): 5'te hata
+**2,2°**, D **8/10** (ekranda "Deneme 4": öncesinde kabul edilmeyen 3 kalibrasyon var, sebebi yazılmadı);
+6'da **2,3°**, D **9/10**. 5'te kaçan iki seçim bir ÜST satıra gitti (11→7, 12→8, 1'den sayınca), D'de ortalama
+kayma %3 yukarı; 6'da bir alt satıra (1→5), %3,5 aşağı. Yani kayma yönü kalibrasyondan kalibrasyona
+değişiyor, sabit kaydırma doğru çözüm değil. Esnetmesiz sürümün dört testi (3-6): hata 2,1-2,4°, toplam
+35/40; beş hatanın beşi de satır hatası. 3 ve 4'te görülen alt boşlukta uzun takılma 5 ve 6'da olmadı.
+Aynı karelerde esnetmeli → esnetmesiz: 3,4→2,4 · 2,3→2,1 · **2,1→2,2 (kötüleşti)** · 2,6→2,3; ortalama 2,6° → 2,2°.
+
+### Denenip eklenmeyenler (çevrimdışı)
+
+- **Kazancı da çözen 5 noktalı düzeltme:** iki kayıtta hatayı belirgin artırdı.
+- **`stableY × pitch`** (Berkay'ın önerisi): 3,93° → 3,87°, fark ihmal edilebilir.
+- **İki gözün dikey farkı:** 3,93° → 3,98°; var olan iki sütunun doğrusal birleşimi,
+  doğrusal modele yeni bilgi katmaz.
+- **Roll, eski `relY`, iki gözün ortalaması, ince ayar noktalarını eğitime katmak:**
+  tutarlı kazanç yok ya da belirgin kötü.
+- **640×480'e dönmek:** yüz karede büyür ama daha az pikselle görünür (~267 → ~178 px).
+
+### Bilinen sınırlar ve açık konular
+
+- Kanıt az: tek dizüstü; esnetmesiz son sürüm yalnızca Yusuf'ta, 4 testte (3-6) denendi. Taha'nın testi
+  esnetmenin kaldırılmasından öncedir, tekrarlanmalı. Ağırlık ve `ALPHA` yalnızca
+  Yusuf'un gözlüklü kayıtlarıyla seçildi.
+- **Kalibrasyondan sonraki dikey kayma açık sorun.** K4'te hata 1,9° iken D 7/10
+  çıktı: doğrulama hatasının düşük olması tek başına yetmiyor. O D dosyası bakış konumunu
+  ve göz açıklığını yazmadığı için sebebi görülemedi; kayıt bunun için genişletildi.
+- Hafif kısmada ~6 cm kayma sürüyor (tek ölçüm); kapak zamanla düşünce imleç
+  yanlış satıra geçebilir.
+- Fiziksel sınır: 9 noktada ekranın %80'i, köşeye göre dikeyde yalnızca ~0,7 mm'dir
+  (1–2 piksel); 0,1 mm ≈ 2,3 cm.
+- **Izgara kararı verilmedi.** Ana klavye hâlâ 4×3. Yusuf son sürümle 4×3'te ölçütü geçti (test 3: 2,4° / 2,7°,
+  9/10). Berkay, Polat ve Taha son sürümle 4×3'ü denemedi; kural dördünün de ≥ 8/10 olmasını ister.
+- Sağ-sol hata farkı kayıttan kayda yön değiştiriyor; karar için kullanılmamalı.
+- Gözlüksüz ölçüm yapılmadı, gözlüğün etkisi bilinmiyor.
+- Klavyenin altındaki ince boşluğa (y > 0,98) düşen bakış hiçbir tuşu seçmez; en alt satıra saydırma
+  önerildi, eklenmedi.
+- Ana sayfa ve `?deney` son sürümle kamerayla denenmedi.
+- Çıkış kilidinden önceki D sonuçları (Y ve öncesi) sonrakilerle bire bir karşılaştırılmaz.
+- `npm run lint` ESLint ayar dosyası bulamadığı için çalışmıyor (bu dalla ilgisi yok).
+
+### İnceleyecekler için
+
+1. `cd frontend && npm install && npm run typecheck && npm test` (130 test geçmeli).
+2. `npm run dev`, sonra `http://localhost:5173/?bakis&alan=uygulama&izgara=4x3`
+   (ya da `6x2`). Cetvelle 45 cm; kalibrasyonda göz doğal, baş sabit.
+3. Sonuç ekranında θ'nın 2,7° (4×3) ya da 3,7° (6×2) olduğunu ve "İnce ayar:
+   uygulandı" yazdığını denetleyin. Ekran görüntüsü alın, "Sayıları indir"e basın.
+4. Devam edip D ile 10 seçim yapın (bu sırada Boşluk'a basmayın), sonra E ile kapak
+   testini yapın. Sonucu beğenmediğiniz için tekrarlamayın; tekrarın sebebini yazın.
+5. Koda bakarken öncelik: `gazeLinear.ts` (`cornerIris`, `BALANCED_SPEC`,
+   `fitLinear`), `browserGaze.ts` (`fineTune`, `postureWarning`),
+   `useWebcamGaze.ts` (`calibrate`).
+
+Karar bekleyenler: dengeli karma + ince ayar `main`'e girsin mi, 4×3 mü 6×2 mi,
+`LEGACY_SPEC` kıyası ve teşhis satırları deneyden önce kaldırılsın mı.
 
 ## Çalıştırma ve test
 

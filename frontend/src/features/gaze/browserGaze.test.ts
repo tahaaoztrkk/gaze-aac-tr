@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import {
   BrowserGazeModel,
   CALIBRATION_GRID,
+  FINE_TUNE_POINTS,
   HEAD_POSE_POINTS,
   PoseWatcher,
   RECENTER_POINTS,
   VALIDATION_POINTS,
   fitAxis,
+  postureWarning,
   resolveRequireSign,
   sameWindow,
   thresholdDeg,
@@ -15,7 +17,7 @@ import {
   type Point,
   type ScreenGeometry,
 } from './browserGaze';
-import { PITCH, YAW, type GazeSample } from './gazeLinear';
+import { LEGACY_SPEC, PITCH, YAW, type GazeSample } from './gazeLinear';
 
 const WINDOW = { width: 1920, height: 1080 };
 const BASELINE = { yaw: 0, pitch: 0 };
@@ -42,7 +44,23 @@ function features(
   const ly = 0.4 + 0.2 * y + shiftY + rand() * 0.002;
   const rx = 0.42 + 0.2 * x + shift + rand() * 0.002;
   const ry = 0.41 + 0.2 * y + shiftY + rand() * 0.002;
-  return [lx, ly, rx, ry, open, open, yaw + rand() * 0.02, pitch + rand() * 0.02, lx * ly, rx * ry];
+  return [
+    lx,
+    ly,
+    rx,
+    ry,
+    open,
+    open,
+    yaw + rand() * 0.02,
+    pitch + rand() * 0.02,
+    lx * ly,
+    rx * ry,
+    // Köşeye göre iris (sol x, y, sağ x, y); burada aynı sinyaller yeter.
+    lx,
+    ly,
+    rx,
+    ry,
+  ];
 }
 
 function calibrationSamples(rand: () => number): GazeSample[] {
@@ -215,6 +233,79 @@ describe('BrowserGazeModel', () => {
   });
 });
 
+describe('kenarlara esnetme', () => {
+  it('yeni modelde yapılmaz, eski modelde yapılır', () => {
+    const rand = noise(5);
+    const samples = calibrationSamples(rand);
+    const probe = features([0.9, 0.9], rand);
+
+    const balanced = BrowserGazeModel.fit(samples, BASELINE, WINDOW);
+    const legacy = BrowserGazeModel.fit(samples, BASELINE, WINDOW, LEGACY_SPEC);
+    if (!balanced || !legacy) throw new Error('model kurulamadı');
+
+    expect(balanced.project(probe)).toEqual(balanced.raw(probe));
+    expect(legacy.project(probe)).not.toEqual(legacy.raw(probe));
+  });
+});
+
+describe('fineTune', () => {
+  const groupsAt = (points: readonly Point[], shiftY: number, seed: number) => {
+    const rand = noise(seed);
+    return points.map((target) => ({
+      target,
+      samples: Array.from({ length: 10 }, () => ({
+        features: features(target, rand, { shiftY }),
+        x: target[0],
+        y: target[1],
+      })),
+    }));
+  };
+  const meanAbsY = (model: BrowserGazeModel, shiftY: number) => {
+    const errors = groupsAt(VALIDATION_POINTS, shiftY, 9).flatMap((g) =>
+      g.samples.map((s) => Math.abs(model.project(s.features)[1] - g.target[1])),
+    );
+    return errors.reduce((a, b) => a + b, 0) / errors.length;
+  };
+
+  it('ortak kaymayı düzeltir, kazanca dokunmaz', () => {
+    const model = fitted();
+    const before = meanAbsY(model, 0.02);
+    const tuned = model.fineTune(groupsAt(FINE_TUNE_POINTS, 0.02, 5));
+    expect(tuned?.applied.gainY).toBe(tuned?.previous.gainY);
+    expect(tuned?.applied.gainX).toBe(tuned?.previous.gainX);
+    expect(meanAbsY(model, 0.02)).toBeLessThan(before / 3);
+  });
+
+  it('yeterli nokta yoksa hiçbir şey değiştirmez', () => {
+    const model = fitted();
+    const before = model.project(features([0.5, 0.5], () => 0));
+    expect(model.fineTune(groupsAt(FINE_TUNE_POINTS.slice(0, 3), 0.02, 5))).toBeNull();
+    expect(model.project(features([0.5, 0.5], () => 0))).toEqual(before);
+  });
+
+  it('noktaları kalibrasyon ve doğrulama noktalarından ayrı', () => {
+    for (const [x, y] of FINE_TUNE_POINTS) {
+      for (const [px, py] of [...VALIDATION_POINTS, ...CALIBRATION_GRID]) {
+        expect(Math.hypot(x - px, y - py)).toBeGreaterThan(0.1);
+      }
+    }
+  });
+});
+
+describe('postureWarning', () => {
+  const reference = { yaw: 0.03, pitch: 0.05, faceScale: 0.203 };
+  it('40 cm ile 45 cm arasını yakalıyor, küçük oynamayı değil', () => {
+    expect(postureWarning({ ...reference, faceScale: 0.228 }, reference, true)).toBe('near');
+    expect(postureWarning({ ...reference, faceScale: 0.18 }, reference, true)).toBe('far');
+    expect(postureWarning({ ...reference, faceScale: 0.208 }, reference, true)).toBeNull();
+  });
+  it('başı yalnızca düz olması gerekirken denetliyor', () => {
+    const tilted = { ...reference, pitch: 0.1 };
+    expect(postureWarning(tilted, reference, true)).toBe('head');
+    expect(postureWarning(tilted, reference, false)).toBeNull();
+  });
+});
+
 describe('validationError', () => {
   // 34,5 cm genişlik, 1920 px: 1 px ≈ 0,018 cm; 60 cm'de 1° ≈ 1,05 cm.
   const GEO: ScreenGeometry = {
@@ -234,6 +325,50 @@ describe('validationError', () => {
         y: target[1],
       })),
     }));
+
+  /** Baş oynamış gibi: ortalama noktalarında dikey iris değeri kaymış. */
+  const recenterGroups = (rand: () => number, shiftY: number) =>
+    RECENTER_POINTS.map((target) => ({
+      target,
+      samples: Array.from({ length: 10 }, () => ({
+        features: features(target, rand, { shiftY }),
+        x: target[0],
+        y: target[1],
+      })),
+    }));
+
+  it('teşhis: büyük kaymada ortalama reddediliyor, uygulansaydı hata düşerdi', () => {
+    const model = fitted(40);
+    const rand = noise(41);
+    const shiftY = 0.09; // ekran yüksekliğinin ~%45'i (22 Aralık ölçümü)
+    expect(model.recenter(recenterGroups(rand, shiftY))).toBe(false);
+    const report = model.lastRecenter;
+    expect(report?.outcome).toBe('rejected');
+    expect(report?.rejectedBy).toContain('dikey kayma');
+    if (!report?.candidate) throw new Error('aday düzeltme yok');
+
+    const groups = groupsFor(rand, { shiftY });
+    const actual = validationError(model, groups, GEO);
+    const without = validationError(model, groups, GEO, report.previous);
+    const withFix = validationError(model, groups, GEO, report.candidate);
+    expect(actual?.meanDeg).toBe(without?.meanDeg);
+    expect(actual?.meanDeg ?? 0).toBeGreaterThan(5);
+    expect(withFix?.meanDeg ?? 99).toBeLessThan(1);
+  });
+
+  it('teşhis: küçük kaymada ortalama uygulanıyor, baş farkı ilk tabana göre kalıyor', () => {
+    const model = fitted(42);
+    const rand = noise(43);
+    expect(model.recenter(recenterGroups(rand, 0.02))).toBe(true);
+    expect(model.lastRecenter?.outcome).toBe('applied');
+    const samples = Array.from({ length: 11 }, () => ({
+      features: features([0.5, 0.5], rand, { pitch: 0.1 }),
+      x: 0.5,
+      y: 0.5,
+    }));
+    expect(model.headShift(samples)?.pitch).toBeCloseTo(0.1, 1);
+    expect(model.headShift([])).toBeNull();
+  });
 
   it('doğrulama noktaları kalibrasyon noktalarına denk gelmiyor (ezber ölçülmesin)', () => {
     const used = new Set([...CALIBRATION_GRID, ...HEAD_POSE_POINTS].map((p) => p.join(',')));

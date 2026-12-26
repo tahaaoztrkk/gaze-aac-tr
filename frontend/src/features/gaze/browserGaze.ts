@@ -22,9 +22,11 @@ import {
   PITCH,
   YAW,
   blinkThreshold,
+  BALANCED_SPEC,
   fitLinear,
   openness,
   predictLinear,
+  type FeatureSpec,
   type GazeSample,
   type LinearGazeModel,
 } from './gazeLinear';
@@ -68,6 +70,55 @@ export const VALIDATION_POINTS: readonly Point[] = [
   [0.65, 0.8],
 ];
 
+/**
+ * İnce ayar noktaları: baş pozlarından sonra bakılır, modele girmez; yalnızca
+ * tahminin ortalama kaymasını düzeltir. Doğrulama noktalarından ayrıdır, yoksa
+ * doğrulama kendi düzeltmesini ölçer ve hatayı olduğundan düşük gösterir.
+ */
+export const FINE_TUNE_POINTS: readonly Point[] = [
+  [0.5, 0.25],
+  [0.25, 0.42],
+  [0.75, 0.42],
+  [0.25, 0.92],
+  [0.75, 0.92],
+];
+/** Bu kadar noktadan azında geçerli kare varsa ince ayar yapılmaz. */
+const FINE_TUNE_MIN_POINTS = 4;
+
+/** Yüz boyu ilk 9 noktadakinden bu oranda saparsa uyarılır (45 → 40 cm ≈ %12). */
+export const DISTANCE_TOLERANCE = 0.08;
+/** Baş, ilk 9 noktadaki konumundan bu kadar saparsa uyarılır (yüz boyuna oran). */
+export const HEAD_TOLERANCE = { yaw: 0.04, pitch: 0.03 } as const;
+
+export type PostureWarning = 'near' | 'far' | 'head';
+
+export interface Posture {
+  yaw: number;
+  pitch: number;
+  faceScale: number;
+}
+
+/** Oturuş ilk 9 noktadakinden belirgin saptı mı? `checkHead`: baş düz olmalıyken. */
+export function postureWarning(
+  now: Posture,
+  reference: Posture,
+  checkHead: boolean,
+): PostureWarning | null {
+  if (reference.faceScale > 0 && now.faceScale > 0) {
+    const ratio = now.faceScale / reference.faceScale;
+    if (ratio > 1 + DISTANCE_TOLERANCE) return 'near';
+    if (ratio < 1 - DISTANCE_TOLERANCE) return 'far';
+  }
+  if (
+    checkHead &&
+    (Math.abs(now.yaw - reference.yaw) > HEAD_TOLERANCE.yaw ||
+      Math.abs(now.pitch - reference.pitch) > HEAD_TOLERANCE.pitch)
+  ) {
+    return 'head';
+  }
+  return null;
+}
+
 /** Kalibrasyonda bu kadar az örnek kalırsa model kurulmaz. */
 export const MIN_SAMPLES = 12;
 /** Kalibrasyonda bu güvenin altındaki kareler örneğe girmez. */
@@ -81,7 +132,7 @@ export type GazeEstimate =
   | { kind: 'point'; x: number; y: number }
   | { kind: 'hold'; reason: HoldReason };
 
-interface AxisCorrection {
+export interface AxisCorrection {
   gainX: number;
   offsetX: number;
   gainY: number;
@@ -181,6 +232,25 @@ export interface WindowSize {
   height: number;
 }
 
+/** Baş pozunun ilk 9 noktadaki (baş düz) tabana göre farkı; yüz boyuna oran. */
+export interface HeadShift {
+  yaw: number;
+  pitch: number;
+}
+
+/**
+ * Son recenter()'ın ne yaptığı (yalnızca teşhis; tahmini etkilemez).
+ * `candidate`: ölçümden çıkan düzeltme, reddedilse de doldurulur; doğrulama
+ * noktalarında "uygulansaydı hata ne olurdu" bununla hesaplanır.
+ */
+export interface RecenterReport {
+  outcome: 'applied' | 'rejected' | 'no_samples';
+  /** Sınırı aşan ölçütler; yalnızca `rejected` iken dolu. */
+  rejectedBy: Array<'yatay kazanç' | 'dikey kazanç' | 'yatay kayma' | 'dikey kayma'>;
+  previous: AxisCorrection;
+  candidate: AxisCorrection | null;
+}
+
 export class BrowserGazeModel {
   private readonly model: LinearGazeModel;
   private readonly gate: BlinkGate;
@@ -189,6 +259,10 @@ export class BrowserGazeModel {
   private correction: AxisCorrection;
   private headRange: Range;
   private headBaseline: { yaw: number; pitch: number };
+  /** İlk 9 noktadaki baş pozu; recenter bunu değiştirmez (teşhis için). */
+  private readonly initialHead: { yaw: number; pitch: number };
+  /** Son recenter()'ın sonucu (teşhis); hiç çağrılmadıysa `null`. */
+  lastRecenter: RecenterReport | null = null;
   /** Kalibrasyonun yapıldığı pencere; klavye de aynı boyutta olmalı. */
   readonly window: WindowSize;
   readonly sampleCount: number;
@@ -208,6 +282,7 @@ export class BrowserGazeModel {
     this.correction = correction;
     this.headRange = headRange;
     this.headBaseline = headBaseline;
+    this.initialHead = headBaseline;
     this.window = window;
     this.sampleCount = sampleCount;
   }
@@ -216,23 +291,30 @@ export class BrowserGazeModel {
    * Kalibrasyon örneklerinden model kurar; yeterli örnek yoksa `null`.
    *
    * `baseline`: baş düzken (ilk 9 nokta) ölçülen yaw/pitch medyanı.
+   * `spec`: varsayılan dengeli karma; LEGACY_SPEC yalnızca kıyas için.
    */
   static fit(
     collected: readonly GazeSample[],
     baseline: { yaw: number; pitch: number },
     window: WindowSize,
+    spec: FeatureSpec = BALANCED_SPEC,
   ): BrowserGazeModel | null {
     // Kalibrasyon sırasındaki kırpışlar modele girmesin.
     const threshold = blinkThreshold(collected);
     const samples = collected.filter((sample) => openness(sample.features) >= threshold);
     if (samples.length < MIN_SAMPLES) return null;
 
-    const model = fitLinear(samples);
+    const model = fitLinear(samples, spec);
     const headRange: Range = {
       yaw: rangeOf(samples.map((sample) => sample.features[YAW] ?? 0)),
       pitch: rangeOf(samples.map((sample) => sample.features[PITCH] ?? 0)),
     };
 
+    // 24 Aralık: dengeli karma modelde bu esnetme YAPILMAZ. Tahmini %11-19
+    // büyütüp kenarlarda taşırıyordu (sağ alt tuşta imleç ekranın dibine
+    // yapışıyordu); onsuz, ince ayarlı 6 kaydın 6'sında doğrulama hatası düştü
+    // (ortalama 2,4° → 2,0°). Eski model kıyas için olduğu gibi kalır.
+    //
     // Model uç noktalarda (0,1 / 0,9) tam orada çıkmayabiliyor; kendi
     // kalibrasyon verisiyle eksen başına kazanç + kayma ile oraya çekilir.
     // Üç grubun (0,1 / 0,5 / 0,9) en küçük kareler fiti kullanılır, sadece
@@ -245,8 +327,12 @@ export class BrowserGazeModel {
           .map((sample) => predictLinear(model, sample.features)[axis]),
       );
     const AXIS_GROUPS = [0.1, 0.5, 0.9] as const;
-    const fx = fitAxis(AXIS_GROUPS.map((t) => ({ raw: groupMedian(t, 0), trueVal: t })));
-    const fy = fitAxis(AXIS_GROUPS.map((t) => ({ raw: groupMedian(t, 1), trueVal: t })));
+    const edgeFit = (axis: 0 | 1) =>
+      spec.stretchToEdges
+        ? fitAxis(AXIS_GROUPS.map((t) => ({ raw: groupMedian(t, axis), trueVal: t })))
+        : { gain: 1, offset: 0 };
+    const fx = edgeFit(0);
+    const fy = edgeFit(1);
 
     return new BrowserGazeModel(
       model,
@@ -265,10 +351,22 @@ export class BrowserGazeModel {
   }
 
   /** Kırpılmamış, düzeltilmiş tahmin (kırpış ve baş denetimi olmadan). */
-  project(features: readonly number[]): [number, number] {
+  project(
+    features: readonly number[],
+    correction: AxisCorrection = this.correction,
+  ): [number, number] {
     const [rawX, rawY] = predictLinear(this.model, features);
-    const { gainX, offsetX, gainY, offsetY } = this.correction;
+    const { gainX, offsetX, gainY, offsetY } = correction;
     return [rawX * gainX + offsetX, rawY * gainY + offsetY];
+  }
+
+  /** Teşhis: bu örneklerde baş, ilk 9 noktadaki konumundan ne kadar uzakta? */
+  headShift(samples: readonly GazeSample[]): HeadShift | null {
+    if (samples.length === 0) return null;
+    return {
+      yaw: median(samples.map((s) => s.features[YAW] ?? 0)) - this.initialHead.yaw,
+      pitch: median(samples.map((s) => s.features[PITCH] ?? 0)) - this.initialHead.pitch,
+    };
   }
 
   /** Canlı karede: ekran noktası ya da imlecin neden durduğu. */
@@ -292,6 +390,37 @@ export class BrowserGazeModel {
 
     const [x, y] = this.project(features);
     return { kind: 'point', x: clamp01(x), y: clamp01(y) };
+  }
+
+  /**
+   * İnce ayar: FINE_TUNE_POINTS'teki ortalama kayma kadar bütün tahminleri
+   * kaydırır. Kazanca dokunmaz: 7 kayıtta kazancı da çözmek iki kayıtta hatayı
+   * belirgin artırdı, yalnızca kaydırmak 6'sında azalttı (23 Aralık). Önceki ve
+   * yeni düzeltmeyi döner; yeterli nokta yoksa hiçbir şey değiştirmez, `null`.
+   */
+  fineTune(
+    groups: ReadonlyArray<{ target: Point; samples: readonly GazeSample[] }>,
+  ): { previous: AxisCorrection; applied: AxisCorrection } | null {
+    const shifts: Point[] = [];
+    for (const { target, samples } of groups) {
+      const points = samples
+        .filter((sample) => openness(sample.features) >= this.blinkThreshold)
+        .map((sample) => this.project(sample.features));
+      if (points.length === 0) continue;
+      shifts.push([
+        target[0] - median(points.map((p) => p[0])),
+        target[1] - median(points.map((p) => p[1])),
+      ]);
+    }
+    if (shifts.length < FINE_TUNE_MIN_POINTS) return null;
+    const mean = (axis: 0 | 1) => shifts.reduce((sum, s) => sum + s[axis], 0) / shifts.length;
+    const previous = this.correction;
+    this.correction = {
+      ...previous,
+      offsetX: previous.offsetX + mean(0),
+      offsetY: previous.offsetY + mean(1),
+    };
+    return { previous, applied: this.correction };
   }
 
   /**
@@ -330,7 +459,11 @@ export class BrowserGazeModel {
     }
 
     const [a, b] = medians;
-    if (!a || !b) return false;
+    const previous = this.correction;
+    if (!a || !b) {
+      this.lastRecenter = { outcome: 'no_samples', rejectedBy: [], previous, candidate: null };
+      return false;
+    }
     const fx = fitAxis([
       { raw: a.x, trueVal: a.target[0] },
       { raw: b.x, trueVal: b.target[0] },
@@ -339,15 +472,23 @@ export class BrowserGazeModel {
       { raw: a.y, trueVal: a.target[1] },
       { raw: b.y, trueVal: b.target[1] },
     ]);
-    if (
-      !plausibleGain(fx.gain, this.correction.gainX) ||
-      !plausibleGain(fy.gain, this.correction.gainY) ||
-      !plausibleOffset(fx.offset, this.correction.offsetX) ||
-      !plausibleOffset(fy.offset, this.correction.offsetY)
-    ) {
+    const candidate: AxisCorrection = {
+      gainX: fx.gain,
+      offsetX: fx.offset,
+      gainY: fy.gain,
+      offsetY: fy.offset,
+    };
+    const rejectedBy: RecenterReport['rejectedBy'] = [];
+    if (!plausibleGain(fx.gain, previous.gainX)) rejectedBy.push('yatay kazanç');
+    if (!plausibleGain(fy.gain, previous.gainY)) rejectedBy.push('dikey kazanç');
+    if (!plausibleOffset(fx.offset, previous.offsetX)) rejectedBy.push('yatay kayma');
+    if (!plausibleOffset(fy.offset, previous.offsetY)) rejectedBy.push('dikey kayma');
+    if (rejectedBy.length > 0) {
+      this.lastRecenter = { outcome: 'rejected', rejectedBy, previous, candidate };
       return false;
     }
-    this.correction = { gainX: fx.gain, offsetX: fx.offset, gainY: fy.gain, offsetY: fy.offset };
+    this.lastRecenter = { outcome: 'applied', rejectedBy, previous, candidate };
+    this.correction = candidate;
 
     const yaw = yaws.reduce((sum, v) => sum + v, 0) / yaws.length;
     const pitch = pitches.reduce((sum, v) => sum + v, 0) / pitches.length;
@@ -413,12 +554,14 @@ function toDeg(cm: number, distanceCm: number): number {
  *
  * Tahmin kırpılmaz ve baş aralığı denetlenmez: amaç hatayı dürüstçe
  * ölçmek. Yalnızca kırpış kareleri atlanır. Bir noktada hiç geçerli kare
- * yoksa `null` döner (ölçüm yapılamadı).
+ * yoksa `null` döner (ölçüm yapılamadı). `correction` verilirse modelin
+ * geçerli düzeltmesi yerine o kullanılır (teşhis: ortalama öncesi/sonrası).
  */
 export function validationError(
   model: BrowserGazeModel,
   groups: ReadonlyArray<{ target: Point; samples: readonly GazeSample[] }>,
   screen: ScreenGeometry,
+  correction?: AxisCorrection,
 ): ValidationResult | null {
   const cmPerPx = screen.widthCm / screen.screenWidthPx;
   const widthCm = screen.windowWidthPx * cmPerPx;
@@ -444,7 +587,7 @@ export function validationError(
     const pointHorizontal: number[] = [];
     const pointVertical: number[] = [];
     for (const sample of kept) {
-      const [x, y] = model.project(sample.features);
+      const [x, y] = model.project(sample.features, correction);
       const dx = (x - target[0]) * widthCm;
       const dy = (y - target[1]) * heightCm;
       errors.push(toDeg(Math.hypot(dx, dy), screen.distanceCm));

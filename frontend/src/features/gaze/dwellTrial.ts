@@ -118,6 +118,12 @@ export class DwellTrial {
   private dwellStart = 0;
   private pauseUntil = -Infinity;
   private lastT: number | null = null;
+  /**
+   * Çıkış kilidi, sunucudaki DwellDetector ile aynı kural: bakış seçilen
+   * hücreden çıkmadan o hücre yeniden seçilmez. Yoksa göz yeni hedefe
+   * giderken önceki hücre ikinci kez seçilip yanlış sayılıyordu (23 Aralık).
+   */
+  private lockedTile = -1;
 
   constructor(
     readonly targets: readonly number[],
@@ -131,6 +137,11 @@ export class DwellTrial {
 
   get target(): number | null {
     return this.done ? null : (this.targets[this.index] ?? null);
+  }
+
+  /** Seçimden sonraki arada mı (hedef ekranda değil). */
+  get waiting(): boolean {
+    return this.shownAt === null;
   }
 
   /** Kaçıncı denemede olunduğu, 1'den başlar. */
@@ -166,7 +177,9 @@ export class DwellTrial {
       newTarget = this.results.length > 0;
     }
 
-    if (tile < 0) {
+    // Yeni hedef kilitli hücrenin kendisiyse kilit kalkar (deneme takılmasın).
+    if (tile !== this.lockedTile || tile === this.target) this.lockedTile = -1;
+    if (tile < 0 || tile === this.lockedTile) {
       this.dwellTile = -1;
       return idle(newTarget);
     }
@@ -191,6 +204,7 @@ export class DwellTrial {
     this.index += 1;
     this.shownAt = null;
     this.dwellTile = -1;
+    this.lockedTile = tile;
     this.pauseUntil = t + this.pauseS;
     return { progress: 1, selected: result, newTarget: false, done: this.done };
   }

@@ -116,7 +116,26 @@ describe('DwellTrial', () => {
     const first = hold(trial, 3, 0, 1);
     const during = hold(trial, 3, first.t + 1 / 30, 0.7);
     expect(during.update.selected).toBeNull();
+    expect(trial.waiting).toBe(true);
     expect(trial.results).toHaveLength(1);
+    trial.update(3, first.t + 1);
+    expect(trial.waiting).toBe(false);
+  });
+
+  it('önceki hücreden ayrılmadan onu ikinci kez seçmez (çıkış kilidi)', () => {
+    const trial = new DwellTrial([6, 7]);
+    const first = hold(trial, 6, 0, 1);
+    const stay = hold(trial, 6, first.t + 1 / 30, 3);
+    expect(trial.results).toHaveLength(1);
+    hold(trial, 7, stay.t + 1 / 30, 1);
+    expect(trial.results[1]).toMatchObject({ target: 7, selected: 7, correct: true });
+  });
+
+  it('kilitli hücre yeni hedefse kilit kalkar', () => {
+    const trial = new DwellTrial([6, 7]);
+    const first = hold(trial, 7, 0, 1);
+    hold(trial, 7, first.t + 1 / 30, 2);
+    expect(trial.results[1]).toMatchObject({ target: 7, selected: 7, correct: true });
   });
 
   it('10 denemeyi sayar ve süreyi hedef gösterildiği andan ölçer', () => {
@@ -124,7 +143,7 @@ describe('DwellTrial', () => {
     const trial = new DwellTrial(targets);
     let t = 0;
     for (const target of targets) {
-      const looked = target < 8 ? target : 11; // son ikisi yanlış
+      const looked = target < 8 ? target : target + 2; // son ikisi yanlış
       const { t: end } = hold(trial, looked, t, 2);
       t = end + 1; // aradan sonra
     }

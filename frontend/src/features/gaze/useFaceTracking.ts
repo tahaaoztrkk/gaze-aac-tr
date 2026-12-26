@@ -14,7 +14,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { FaceLandmarker, NormalizedLandmark } from '@mediapipe/tasks-vision';
 
-import { CameraError, closeCamera, openCamera } from './camera';
+import { CameraError, closeCamera, openCamera, type VideoSize } from './camera';
 import { LANDMARK_COUNT, loadLandmarker, type Delegate } from './landmarker';
 
 export interface FaceFrame {
@@ -46,6 +46,8 @@ export interface TrackingStats {
 interface Options {
   enabled: boolean;
   onFrame?: (frame: FaceFrame) => void;
+  /** Kameradan istenen boyut (yalnızca açılışta okunur; varsayılan 640×480). */
+  size?: VideoSize;
 }
 
 interface Result {
@@ -63,7 +65,9 @@ function percentile(sorted: number[], p: number): number {
   return sorted[index] ?? 0;
 }
 
-export function useFaceTracking({ enabled, onFrame }: Options): Result {
+export function useFaceTracking({ enabled, onFrame, size }: Options): Result {
+  const sizeRef = useRef(size);
+  sizeRef.current = size;
   const videoRef = useRef<HTMLVideoElement>(null);
   const onFrameRef = useRef(onFrame);
   onFrameRef.current = onFrame;
@@ -170,7 +174,7 @@ export function useFaceTracking({ enabled, onFrame }: Options): Result {
     const start = async () => {
       try {
         setStatus({ state: 'loading', step: 'Kamera açılıyor' });
-        const opened = await openCamera(video);
+        const opened = await openCamera(video, sizeRef.current);
         if (cancelled) {
           // Temizlik bu await sürerken çalıştıysa akışı o göremedi; burada kapat.
           closeCamera(video, opened);

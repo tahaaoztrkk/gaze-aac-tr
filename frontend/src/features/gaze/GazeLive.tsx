@@ -35,6 +35,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CalibrationScreen, GazeHoldBanner } from '@/components/CalibrationScreen';
 import { ScreenSizeDialog } from '@/components/ScreenSizeDialog';
 
+import type { TrialRow } from './calibrationDump';
 import {
   DWELL_S,
   DwellTrial,
@@ -64,7 +65,11 @@ interface TrialSummary {
   results: TrialResult[];
   correct: number;
   medianMs: number;
+  rows: TrialRow[];
 }
+
+/** Unutulan bir deneme belleği doldurmasın (~3 dk, 30 fps). */
+const MAX_TRIAL_ROWS = 6000;
 
 function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
@@ -127,9 +132,15 @@ export function GazeLive() {
   // Sunucu olmadığı için One Euro burada (ana uygulamada sunucuda yapılır).
   const filterRef = useRef({ x: new OneEuro(), y: new OneEuro() });
   const cursorRef = useRef<HTMLDivElement>(null);
+  /** E tuşu: eski (kapağa bağlı) modelin imleci, kıyas için. */
+  const ghostRef = useRef<HTMLDivElement>(null);
+  const ghostOnRef = useRef(false);
+  const ghostFilterRef = useRef({ x: new OneEuro(), y: new OneEuro() });
   const tilesRef = useRef<(HTMLDivElement | null)[]>([]);
   const activeTileRef = useRef(-1);
   const trialRef = useRef<DwellTrial | null>(null);
+  /** Süren D denemesinin kareleri; yalnızca bellekte, kullanıcı indirirse dosyaya. */
+  const trialRowsRef = useRef<TrialRow[]>([]);
   const trialInfoRef = useRef<HTMLParagraphElement>(null);
   const dwellBarRef = useRef<HTMLDivElement>(null);
 
@@ -161,6 +172,7 @@ export function GazeLive() {
   const startTrial = () => {
     const trial = new DwellTrial(pickTargets(TRIAL_COUNT, COLUMNS * ROWS));
     trialRef.current = trial;
+    trialRowsRef.current = [];
     setTrialSummary(null);
     markTarget(trial.target);
     setTrialInfo(`Deneme 1/${trial.targets.length} · yeşil çerçeveli hücreye bak`);
@@ -175,7 +187,7 @@ export function GazeLive() {
   const downloadTrial = (summary: TrialSummary) => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     download(`bakis-deneme-${stamp}.json`, {
-      format: 'gaze-aac/dwell-trial@1',
+      format: 'gaze-aac/dwell-trial@2',
       created: new Date().toISOString(),
       user_agent: navigator.userAgent,
       screen: { width: window.innerWidth, height: window.innerHeight },
@@ -184,6 +196,8 @@ export function GazeLive() {
       dwell_ms: DWELL_S * 1000,
       correct: summary.correct,
       trials: summary.results,
+      // Kare başına ekran konumu + 32 sayı; görüntü ve yüz ağı yok.
+      rows: summary.rows,
     });
   };
 
@@ -200,6 +214,17 @@ export function GazeLive() {
       cursor.style.transform = `translate(${x * window.innerWidth}px, ${y * window.innerHeight}px)`;
     }
 
+    const ghost = ghostRef.current;
+    if (ghost) {
+      const visible = ghostOnRef.current && !trialRef.current && sample.legacy !== null;
+      ghost.style.opacity = visible ? '1' : '0';
+      if (sample.legacy) {
+        const gx = ghostFilterRef.current.x.apply(sample.legacy[0], sample.t);
+        const gy = ghostFilterRef.current.y.apply(sample.legacy[1], sample.t);
+        ghost.style.transform = `translate(${gx * window.innerWidth}px, ${gy * window.innerHeight}px)`;
+      }
+    }
+
     const tile = gazeToTile(x, y, COLUMNS, ROWS, AREA) ?? -1;
     if (tile !== activeTileRef.current) {
       const previous = tilesRef.current[activeTileRef.current];
@@ -211,7 +236,22 @@ export function GazeLive() {
 
     const trial = trialRef.current;
     if (trial) {
+      const resultsBefore = trial.results.length;
+      const targetBefore = trial.target;
       const update = trial.update(tile, sample.t);
+      const numbers = trialRowsRef.current.length < MAX_TRIAL_ROWS ? sample.numbers() : null;
+      if (numbers) {
+        // Seçim karesi eski hedefe aittir; ondan sonraki arada hedef gösterilmez.
+        const selecting = trial.results.length > resultsBefore;
+        trialRowsRef.current.push({
+          t: sample.t,
+          target: selecting || !trial.waiting ? targetBefore : null,
+          tile,
+          x,
+          y,
+          ...numbers,
+        });
+      }
       showDwell(tile, update.progress);
       if (update.selected) {
         markTarget(null);
@@ -231,6 +271,7 @@ export function GazeLive() {
           results: [...trial.results],
           correct: trial.correctCount,
           medianMs: median(trial.results.map((r) => r.timeMs)),
+          rows: trialRowsRef.current,
         });
       }
     }
@@ -256,6 +297,8 @@ export function GazeLive() {
     if (phase !== 'live') return;
     filterRef.current.x.reset();
     filterRef.current.y.reset();
+    ghostFilterRef.current.x.reset();
+    ghostFilterRef.current.y.reset();
     activeTileRef.current = -1;
     // Süren denemenin hedefi ve yazısı yeniden çizilir.
     const trial = trialRef.current;
@@ -291,6 +334,8 @@ export function GazeLive() {
         calibrate();
       } else if (event.key.toLowerCase() === 'd') {
         startTrial();
+      } else if (event.key.toLowerCase() === 'e') {
+        ghostOnRef.current = !ghostOnRef.current;
       }
     };
     window.addEventListener('keydown', onKey);
@@ -359,7 +404,7 @@ export function GazeLive() {
           <p>
             Durum:{' '}
             {status.state === 'running'
-              ? `hazır (${status.delegate}, ${stats ? stats.fps.toFixed(0) : '…'} fps, yüz %${stats ? Math.round(stats.faceRatio * 100) : '…'})`
+              ? `hazır (${status.delegate}, ${gaze.videoSize ? `${gaze.videoSize.width}×${gaze.videoSize.height}` : '…'}, ${stats ? stats.fps.toFixed(0) : '…'} fps, yüz %${stats ? Math.round(stats.faceRatio * 100) : '…'})`
               : status.state === 'error'
                 ? status.message
                 : 'yükleniyor…'}
@@ -377,6 +422,16 @@ export function GazeLive() {
           gaze={gaze}
           screen={screen}
           onChangeScreen={() => setEditingScreen(true)}
+          onDownload={() =>
+            download(`kalibrasyon-${Date.now()}.json`, {
+              video: gaze.videoSize,
+              fps: stats?.fps ?? null,
+              window: { width: window.innerWidth, height: window.innerHeight },
+              screen,
+              check: gaze.check,
+              rows: gaze.dumpRows(),
+            })
+          }
         />
       )}
       {askScreen && (
@@ -420,6 +475,21 @@ export function GazeLive() {
               </div>
             ))}
           </div>
+          <div
+            ref={ghostRef}
+            style={{
+              position: 'absolute',
+              left: -16,
+              top: -16,
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              border: '3px dashed var(--text-dim)',
+              boxSizing: 'border-box',
+              opacity: 0,
+              pointerEvents: 'none',
+            }}
+          />
           <div
             ref={cursorRef}
             style={{
@@ -531,7 +601,7 @@ export function GazeLive() {
             }}
           >
             D: 10 dwell denemesi · Boşluk: başın oynadıysa düzelt (iki noktaya bak) · K: yeniden
-            kalibre et · Esc: tam ekrandan çık
+            kalibre et · E: eski ölçümün imleci · Esc: tam ekrandan çık
           </p>
         </div>
       )}

@@ -732,7 +732,7 @@ button {
   position: relative;
   flex: 1 1 480px;
   max-width: 960px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   background: var(--surface);
   border-radius: var(--radius);
   overflow: hidden;
@@ -814,6 +814,97 @@ button {
 
 .camera-check__actions a {
   color: var(--accent);
+}
+
+.face-compare {
+  margin-top: 16px;
+  max-width: 1280px;
+}
+
+/* Bakılacak nokta sayfa kaysa da ekranda aynı yerde kalır. */
+.face-compare__target {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+}
+
+.face-compare__target span {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border: 8px solid var(--error);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.face-compare__message {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: var(--warn);
+}
+
+.face-compare__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.face-compare__actions button,
+.face-compare__actions select {
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--surface-hover);
+  border: 1px solid #232a3a;
+  border-radius: 10px;
+}
+
+.face-compare__actions button:disabled {
+  opacity: 0.5;
+}
+
+.face-compare__scroll {
+  overflow-x: auto;
+}
+
+.face-compare table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.face-compare th,
+.face-compare td {
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--surface-hover);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.face-compare th:first-child {
+  text-align: left;
+}
+
+.face-compare tbody th {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.face-compare thead th {
+  padding-top: 14px;
+}
+
+.face-compare td.is-changed {
+  color: var(--error);
+  font-weight: 700;
+}
+
+.face-compare__note {
+  max-width: 80ch;
+  color: var(--text-dim);
 }
 
 /* Ekran boyutu sorusu (ScreenSizeDialog). Kamera önizlemesinin (z 21) üstünde. */
