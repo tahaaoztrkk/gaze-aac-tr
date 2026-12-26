@@ -70,8 +70,12 @@ export function parseArea(search: string): Area {
 }
 
 /**
- * Bakışın (0–1 ekran koordinatı) düştüğü hücre; `area` dışındaysa `null`
- * (hiçbir hücreye düşmez, PR #28 — alan dışı bakış dwell'e girmesin).
+ * Bakışın (0–1 ekran koordinatı) düştüğü hücre. `area`'nın üstündeki bakış
+ * `null`: ana uygulamada orada metin ve aday listesi var (PR #28). Alt satır
+ * ekranın dibine, sol ve sağ sütun ekranın yanlarına kadar uzanır, ana
+ * uygulamadaki `toDwellTargets` gibi: bakış ekranın kenarında kırpıldığı
+ * için alanın altındaki şeride düşen bakış ancak kenardaki hücreyi
+ * kastedebilir (önceden orada seçim 6–11 sn takılıyordu, #74).
  */
 export function gazeToTile(
   x: number,
@@ -80,11 +84,9 @@ export function gazeToTile(
   rows: number,
   area: Area,
 ): number | null {
-  if (x < area.x || x >= area.x + area.width || y < area.y || y >= area.y + area.height) {
-    return null;
-  }
-  const relX = (x - area.x) / area.width;
-  const relY = (y - area.y) / area.height;
+  if (y < area.y) return null;
+  const relX = Math.min(1, Math.max(0, (x - area.x) / area.width));
+  const relY = Math.min(1, (y - area.y) / area.height);
   const column = Math.min(columns - 1, Math.floor(relX * columns));
   const row = Math.min(rows - 1, Math.floor(relY * rows));
   return row * columns + column;

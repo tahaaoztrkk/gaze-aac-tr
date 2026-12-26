@@ -113,7 +113,11 @@ tek bir biçim hatası buna değmez.
 **Hedef listesi tek doğruluk kaynağıdır.** Arayüz neyi çiziyorsa onu
 `targets` olarak göndermelidir. İki liste ayrışırsa kullanıcı bir yere bakar,
 başka yer seçilir — ve bu hata ekranda görünmediği için saatlerce fark
-edilmez.
+edilmez. Tek istisna klavyenin kenarı (`layout.ts` `toDwellTargets`, 26 Aralık):
+alt satırın seçim alanı ekranın dibine, sol ve sağ sütununki ekranın yanlarına
+kadar uzatılarak gönderilir. Orada hiçbir şey çizilmez ve bakış tahmini ekranın
+kenarında kırpıldığı için o şeride düşen bakış ancak kenardaki tuşu kastedebilir;
+ilerleme yine o tuşun üstünde görünür.
 
 **Bakış örnekleri kuyruğa alınmaz.** Bağlantı kapalıyken gönderilen `gaze`
 mesajları atılır; biriken eski örnekler yeniden bağlanınca anlamsız bir

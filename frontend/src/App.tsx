@@ -33,6 +33,7 @@ import {
   LETTER_GROUPS,
   buildTargets,
   currentWordTags,
+  toDwellTargets,
   toggleSuffix,
   type KeyboardMode,
 } from '@/features/keyboard/layout';
@@ -298,12 +299,13 @@ export default function App() {
   // Ekran düzeni her değiştiğinde sunucudaki dwell hedefleri de değişmeli;
   // ayrışırlarsa kullanıcı bir yere bakar, başka yer seçilir. Yeniden
   // bağlanınca (yeni oturum) sunucu hedefleri bilmez, yine gönderilir.
+  // Klavyenin kenar tuşları ekran kenarına kadar seçilir (`toDwellTargets`).
   useEffect(() => {
     if (blocked || calibrating) {
       sendTargets([]);
       return;
     }
-    sendTargets([...targets, ...(lettersOnly ? [] : candidateTargets)]);
+    sendTargets([...toDwellTargets(targets), ...(lettersOnly ? [] : candidateTargets)]);
   }, [targets, candidateTargets, lettersOnly, blocked, calibrating, sendTargets, state.sessionId]);
 
   // Tıklama doğrudan işlenmez, sunucuya gönderilir: sunucu dwell'e kilit
