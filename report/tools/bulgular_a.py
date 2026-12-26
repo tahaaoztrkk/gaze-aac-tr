@@ -14,6 +14,11 @@ Yorum (hangi hipotez desteklendi) yazarlarındır; betik karar yazmaz.
 Prova: ``--deneme`` doğrulama çıktılarıyla çalışmak içindir; başlıklara ve şekle DENEME
 damgası basar ve yalnızca ``--out`` ile verilen başka bir dosyaya yazar.
 
+Koşulamayan koşullar (ön kayıt 3.2, 25 Aralık: test koşusu önce testlerin 6 koşulunu koşar,
+kalan betimsel koşullar zaman kalırsa): betimsel tabloda olmayan koşul Tablo 4.1'de "not run"
+satırı, Şekil 4.1'de sütunsuz "not run" yazısı olur; giriş cümlesi kaç koşulun koşulduğunu
+söyler. Testlerin 6 koşulundan biri eksikse betik durur.
+
 Gerekenler: ``pip install python-docx matplotlib``.
 """
 
@@ -176,6 +181,37 @@ def get(
         ) from None
 
 
+def find(
+    index: dict[tuple[str, str, str, bool], Summary],
+    sentence_set: str,
+    provider: str,
+    scheme: str,
+    context: bool,
+) -> Summary | None:
+    """``get`` gibi, ama koşulamamış (betimsel tabloda olmayan) koşul için None."""
+    return index.get((sentence_set, provider, scheme, context))
+
+
+# Testlerin kullandığı 6 koşul (ön kayıt 3.2): hepsi koşulmuş olmalı.
+def required(models: Sequence[Model]) -> list[tuple[str, str, bool]]:
+    finetuned, zeroshot = models[0].provider, models[1].provider
+    rows = [(finetuned, scheme, False) for scheme in SCHEMES]
+    return rows + [(finetuned, "S1", True), (zeroshot, "S1", False)]
+
+
+def missing_conditions(
+    index: dict[tuple[str, str, str, bool], Summary], models: Sequence[Model]
+) -> list[tuple[str, str, bool]]:
+    """Birincil kümede koşulamamış koşullar (model adı, şema, bağlam)."""
+    return [
+        (m.provider, s, c)
+        for m in models
+        for s in SCHEMES
+        for c in (False, True)
+        if find(index, "birincil", m.provider, s, c) is None
+    ]
+
+
 def num(value: float, digits: int = 1, sign: bool = False) -> str:
     """Sayı; eksi işareti tipografik, sıfır işaretsiz."""
     if round(value, digits) == 0:
@@ -205,16 +241,23 @@ def table_4_1(
     index: dict[tuple[str, str, str, bool], Summary], models: Sequence[Model], n: int, stamp: str
 ) -> Table:
     rows: list[list[str]] = []
+    not_run = 0
     for model in models:
         for position, (scheme, context) in enumerate(
             (s, c) for s in SCHEMES for c in (False, True)
         ):
-            s = get(index, "birincil", model.provider, scheme, context)
+            label = [model.label if position == 0 else "", scheme, "Yes" if context else "No"]
+            s = find(index, "birincil", model.provider, scheme, context)
+            if s is None:
+                # Nominal tasarruf yalnızca şemaya ve cümlelere bağlı: ince ayarlı modelin
+                # bağlamsız koşulundan alınır (o koşul testlerin koşulu, her zaman koşulur).
+                nominal = get(index, "birincil", models[0].provider, scheme, False).nominal
+                rows.append(label + [num(nominal)] + [DASH] * 6)
+                not_run += 1
+                continue
             rows.append(
-                [
-                    model.label if position == 0 else "",
-                    scheme,
-                    "Yes" if context else "No",
+                label
+                + [
                     num(s.nominal),
                     num(s.ksr),
                     num(s.top1),
@@ -225,15 +268,21 @@ def table_4_1(
                 ]
             )
     bigram = models[-1].provider
-    same = all(
-        _measures(get(index, "birincil", bigram, sc, False))
-        == _measures(get(index, "birincil", bigram, sc, True))
+    pairs = [
+        (find(index, "birincil", bigram, sc, False), find(index, "birincil", bigram, sc, True))
         for sc in SCHEMES
-    )
+    ]
+    same = all(a is not None and b is not None and _measures(a) == _measures(b) for a, b in pairs)
     bigram_note = (
         " The bigram model does not use the context, so its two rows for each scheme differ "
         "at most in latency."
         if same
+        else ""
+    )
+    not_run_note = (
+        f" {DASH}: not run; the condition was not finished before 29 December, as the "
+        "pre-registered order of the test run allowed (Section 3.2.2)."
+        if not_run
         else ""
     )
     return Table(
@@ -257,7 +306,7 @@ def table_4_1(
         note=(
             "Nominal saving depends only on the scheme and the sentences, so it is the same for "
             "every model. Latency is the mean time of one expansion, including a refill, on the "
-            "machine used for the test run." + bigram_note
+            "machine used for the test run." + bigram_note + not_run_note
         ),
     )
 
@@ -387,15 +436,20 @@ def draw_figure(
     slot = group / len(models)
     width = slot * 0.86
 
-    def values(metric: str) -> list[list[float]]:
-        return [
-            [getattr(get(index, "birincil", m.provider, s, False), metric) for s in SCHEMES]
-            for m in models
-        ]
+    def values(metric: str) -> list[list[float | None]]:
+        """Koşulamamış koşul None (sütun çizilmez, yerine "not run" yazılır)."""
+        out: list[list[float | None]] = []
+        for m in models:
+            row: list[float | None] = []
+            for s in SCHEMES:
+                summary = find(index, "birincil", m.provider, s, False)
+                row.append(None if summary is None else getattr(summary, metric))
+            out.append(row)
+        return out
 
     top1, ksr = values("top1"), values("ksr")
     nominal = [get(index, "birincil", models[0].provider, s, False).nominal for s in SCHEMES]
-    low = min(0.0, min(min(v) for v in ksr))
+    low = min([0.0] + [v for series in ksr for v in series if v is not None])
     low = -10.0 * ((-low + 9.99) // 10) if low < 0 else 0.0
     panels = [
         (axes[0], top1, "(a) Top-1 accuracy (%)", (0.0, 100.0)),
@@ -424,9 +478,22 @@ def draw_figure(
         rx, ry = abs(x1 - x0) * per_pt * radius_pt, abs(y1 - y0) * per_pt * radius_pt
         for k, series in enumerate(data):
             for i, height in enumerate(series):
+                left = i - group / 2 + k * slot + (slot - width) / 2
+                if height is None:
+                    ax.text(
+                        left + width / 2,
+                        2.0,
+                        "not run",
+                        rotation=90,
+                        ha="center",
+                        va="bottom",
+                        fontsize=6,
+                        color=INK_2,
+                        zorder=3,
+                    )
+                    continue
                 if round(height, 6) == 0:
                     continue
-                left = i - group / 2 + k * slot + (slot - width) / 2
                 ax.add_patch(
                     PathPatch(
                         _bar_path(MplPath, left, width, height, rx, ry),
@@ -439,6 +506,8 @@ def draw_figure(
                 )
     # (a) yalnızca ince ayarlı modelin değerleri yazılır; geri kalanı eksende ve Tablo 4.1'de.
     for i, value in enumerate(top1[0]):
+        if value is None:  # olmaz: ince ayarlı bağlamsız koşullar testlerin koşulları
+            continue
         x = i - group / 2 + slot / 2
         axes[0].text(
             x, value + 1.5, f"{value:.0f}", ha="center", va="bottom", fontsize=7, color=INK
@@ -562,14 +631,28 @@ def main(argv: Sequence[str] | None = None) -> int:
     ]
     sizes = {name: set_size(index, name) for name in ("birincil", "tum", "yeni")}
     n = sizes["birincil"]
+    missing = missing_conditions(index, models)
+    lacking = [c for c in required(models) if c in missing]
+    if lacking:
+        raise SystemExit(f"Testlerin koşulu koşulmamış: {lacking}. Tablo 4.2 yazılamaz.")
     stamp = f" {TRIAL_STAMP}" if args.deneme else ""
     figure_path = prefix.with_name(f"{prefix.name}_sekil_4_1.png")
     draw_figure(index, models, figure_path, args.deneme)
 
     conditions = 3 * len(SCHEMES) * 2
+    if missing:
+        first = (
+            f"Table 4.1 gives the results of the {conditions - len(missing)} of the {conditions} "
+            f"conditions that were run before 29 December, on the {n} primary test sentences; "
+            f"the other {len(missing)} were not run (Section 3.2.2)."
+        )
+    else:
+        first = (
+            f"Table 4.1 gives the results of all {conditions} conditions on the {n} primary "
+            "test sentences."
+        )
     intro = (
-        f"Table 4.1 gives the results of all {conditions} conditions on the {n} primary test "
-        "sentences, and Table 4.2 the pre-registered tests. Figure 4.1 shows, without context, "
+        first + " Table 4.2 gives the pre-registered tests. Figure 4.1 shows, without context, "
         "how the schemes trade savings for accuracy."
     )
     if sizes.get("tum"):
@@ -581,11 +664,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     blocks: list[Block] = [
         intro + stamp,
         table_4_1(index, models, n, stamp),
-        "[TODO: Text, in the order of the hypotheses. H-A1 first (Table 4.2): direction, median "
-        "difference with its interval, r and p, and whether it is supported under the rule of "
-        "Section 3.2.5. Then H-A2 (supported only if S1 is lower in all three tests after "
-        "correction), H-A3 and H-A4. Analyses that were not pre-registered go under a separate "
-        "heading (Appendix A).]",
+        (
+            "[TODO: Text, in the order of the hypotheses. H-A1 first (Table 4.2): direction, median "
+            "difference with its interval, r and p, and whether it is supported under the rule of "
+            "Section 3.2.5. Then H-A2 (supported only if S1 is lower in all three tests after "
+            "correction), H-A3 and H-A4. Analyses that were not pre-registered go under a separate "
+            "heading (Appendix A).]"
+        ),
         table_4_2(tests, n, stamp),
         Figure(
             figure_path,
@@ -593,11 +678,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             "Figure 4.1. Top-1 accuracy (a) and KSR (b) of the three models with each scheme, "
             f"without context, on the {n} primary test sentences. The dashed line over each "
             "scheme is its nominal saving, the KSR it would reach if every first attempt were "
-            f"right.{stamp}",
+            "right."
+            + (
+                " Conditions that were not run have no bar."
+                if any(not context for _, _, context in missing)
+                else ""
+            )
+            + stamp,
         ),
         table_4_3(index, args.finetuned, sizes, stamp),
-        "[TODO: Text: latency of the fine-tuned model (Table 4.1), and whether the results on "
-        "all and on the new sentences point the same way as on the primary set (Table 4.3).]",
+        (
+            "[TODO: Text: latency of the fine-tuned model (Table 4.1), and whether the results on "
+            "all and on the new sentences point the same way as on the primary set (Table 4.3).]"
+        ),
     ]
     document = docx.Document(str(args.docx))
     try:
