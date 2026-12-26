@@ -148,7 +148,8 @@ export interface BuildOptions {
  *
  * Döndürülen liste hem çizim hem de sunucuya gönderilen dwell hedefleri
  * için kullanılır; iki listenin ayrışması, seçimin görsel olarak başka
- * yerde görünmesine yol açar.
+ * yerde görünmesine yol açar. Tek istisna `toDwellTargets`: kenardaki
+ * tuşların seçim alanı, hiçbir şey çizilmeyen ekran kenarına kadar uzar.
  */
 export function buildTargets(
   mode: KeyboardMode,
@@ -215,4 +216,36 @@ export function buildTargets(
   });
 
   return targets;
+}
+
+/**
+ * Sunucuya gönderilecek dwell hedefleri: ızgaranın alt satırı ekranın
+ * dibine, sol ve sağ sütunu ekranın yanlarına kadar seçilebilir olur.
+ * Çizim `buildTargets`'in dikdörtgenleriyle yapılır; görünen tuş, k ve θ
+ * değişmez. Üst kenar uzatılmaz, orada metin ve aday listesi var.
+ *
+ * Neden: bakış tahmini ekranın kenarında kırpılır (`browserGaze.ts`), ızgara
+ * ise ekranın dibine kadar inmez. Alt satıra bakarken tahmin yarım tuştan
+ * fazla aşağı kayınca imleç tuşun altındaki boş şeride düşüyor, hiçbir
+ * tuşa değmiyor ve seçim saniyelerce takılıyordu (#74'ün D testlerinde
+ * 6–11 sn, karelerin yarısından fazlası şeritte). Kenarın ötesinde başka
+ * hedef olmadığı için oraya düşen bakış ancak kenardaki tuşu kastedebilir.
+ */
+export function toDwellTargets(targets: readonly GazeTarget[]): GazeTarget[] {
+  const cellWidth = GRID_AREA.width / GRID_COLUMNS;
+  const cellHeight = GRID_AREA.height / GRID_ROWS;
+  return targets.map((target) => {
+    // Hücre, hedefin merkezinden bulunur; ızgara dışındaki hedefe dokunulmaz.
+    const column = Math.floor((target.x + target.width / 2 - GRID_AREA.x) / cellWidth);
+    const row = Math.floor((target.y + target.height / 2 - GRID_AREA.y) / cellHeight);
+    if (column < 0 || column >= GRID_COLUMNS || row < 0 || row >= GRID_ROWS) return target;
+
+    const left = column === 0 ? 0 : target.x;
+    const right = column === GRID_COLUMNS - 1 ? 1 : target.x + target.width;
+    const bottom = row === GRID_ROWS - 1 ? 1 : target.y + target.height;
+    const unchanged =
+      left === target.x && right === target.x + target.width && bottom === target.y + target.height;
+    if (unchanged) return target;
+    return { ...target, x: left, width: right - left, height: bottom - target.y };
+  });
 }

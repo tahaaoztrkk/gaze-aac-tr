@@ -83,7 +83,12 @@ report/                           rapor.docx: bölüm şablonundan Word rapor (�
 `GazeSession.process_gaze` One Euro filtresinden geçirir, `DwellDetector`
 arayüzün bildirdiği hedeflere (`targets`) göre dwell ilerlemesi ve seçim
 üretir; sunucu `gaze`, `dwell_progress`, `selection` döner. Tıklama `select`
-ile aynı yoldan geçer. Kullanıcı "Tamamla"yı seçince `expand` gider,
+ile aynı yoldan geçer. Klavyenin kenar tuşları ekran kenarına kadar seçilir
+(`layout.ts` `toDwellTargets`, 26 Aralık): alt satırın seçim alanı ekranın
+dibine, sol ve sağ sütununki yanlara uzatılarak gönderilir, çizim değişmez.
+Önceden ızgaranın altındaki şeride düşen bakış hiçbir tuşu seçmiyor, alt satırda
+seçim 6–11 sn takılıyordu (#74'ün D testleri). `?bakis`'in `gazeToTile`'ı aynı
+kuralı uygular. Kullanıcı "Tamamla"yı seçince `expand` gider,
 `ExpansionService` sağlayıcıdan aday alır, her adayın kısaltmasını yeniden
 hesaplayıp girilenle karşılaştırır (geri kontrol), `top_k`'dan az geçerli
 aday kalırsa `EXPANDER_MAX_REFILLS` kadar yeniden ister ve `candidates` döner.
@@ -177,8 +182,9 @@ PR #28 (`docs/gaze-protokol`). **Bu otomatik adım 23 Aralık'ta kaldırıldı**
 Yusuf'un PR #28 cevabına göre (4 Aralık): uyuşmazlık ölçekte değil, tuş
 boyutunda (`browserGaze.ts`/`useWebcamGaze.ts` dokunulmaz); bunun yerine
 `?bakis`'in TEST ızgarası `&alan=uygulama` ile ana uygulamanın tuş alanına
-(`GRID_AREA`) daraltılabilir (`dwellTrial.ts` `parseArea`/`gazeToTile`; alan
-dışı bakış hiçbir hücreye düşmez) ve `&izgara=6x2` denenebilir (θ ≈ 2,6° vs
+(`GRID_AREA`) daraltılabilir (`dwellTrial.ts` `parseArea`/`gazeToTile`; alanın
+üstündeki bakış hiçbir hücreye düşmez, altı ve yanları 26 Aralık'tan beri kenardaki
+hücreye sayılır) ve `&izgara=6x2` denenebilir (θ ≈ 2,6° vs
 4×3'ün ≈ 1,9°). Karar henüz verilmedi: `?bakis&alan=uygulama` (4×3) kişi
 başı 10 denemede ≥ 8/10 ise ızgara değişmez; değilse 6×2'ye geçilir (bkz.
 PR #28'deki tam gerekçe).
@@ -441,8 +447,8 @@ Aynı karelerde esnetmeli → esnetmesiz: 3,4→2,4 · 2,3→2,1 · **2,1→2,2 
   9/10). Berkay, Polat ve Taha son sürümle 4×3'ü denemedi; kural dördünün de ≥ 8/10 olmasını ister.
 - Sağ-sol hata farkı kayıttan kayda yön değiştiriyor; karar için kullanılmamalı.
 - Gözlüksüz ölçüm yapılmadı, gözlüğün etkisi bilinmiyor.
-- Klavyenin altındaki ince boşluğa (y > 0,98) düşen bakış hiçbir tuşu seçmez; en alt satıra saydırma
-  önerildi, eklenmedi.
+- Klavyenin altındaki ince boşluğa (y > 0,98) düşen bakış hiçbir tuşu seçmiyordu; 26 Aralık'ta
+  kenar tuşlarının seçim alanı ekran kenarına uzatıldı (`toDwellTargets`, `gazeToTile`).
 - Ana sayfa ve `?deney` son sürümle kamerayla denenmedi.
 - Çıkış kilidinden önceki D sonuçları (Y ve öncesi) sonrakilerle bire bir karşılaştırılmaz.
 - `npm run lint` ESLint ayar dosyası bulamadığı için çalışmıyor (bu dalla ilgisi yok).

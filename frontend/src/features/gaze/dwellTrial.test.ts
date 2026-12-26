@@ -63,11 +63,36 @@ describe('gazeToTile', () => {
     expect(gazeToTile(0.9, 0.9, 4, 3, FULL_SCREEN_AREA)).toBe(11);
   });
 
-  it('daraltılmış alanda alan dışı bakış hiçbir hücreye düşmez', () => {
+  it('daraltılmış alanda alanın üstündeki bakış hiçbir hücreye düşmez', () => {
     const area = { x: 0.25, y: 0.5, width: 0.5, height: 0.5 };
     expect(gazeToTile(0.1, 0.1, 2, 2, area)).toBeNull();
+    expect(gazeToTile(0.5, 0.49, 2, 2, area)).toBeNull();
     expect(gazeToTile(0.3, 0.6, 2, 2, area)).toBe(0);
     expect(gazeToTile(0.7, 0.9, 2, 2, area)).toBe(3);
+  });
+
+  it('alt satır ekranın dibine, kenar sütunlar ekranın yanlarına kadar uzanır', () => {
+    // Bakış ekranın kenarında kırpılır: alanın altındaki şerit ve (1, 1) gibi
+    // uç değerler gelir.
+    const area = { x: 0.25, y: 0.5, width: 0.5, height: 0.4 };
+    expect(gazeToTile(0.3, 0.95, 2, 2, area)).toBe(2);
+    expect(gazeToTile(0.3, 1, 2, 2, area)).toBe(2);
+    expect(gazeToTile(0.1, 0.6, 2, 2, area)).toBe(0);
+    expect(gazeToTile(0, 1, 2, 2, area)).toBe(2);
+    expect(gazeToTile(1, 1, 2, 2, area)).toBe(3);
+  });
+
+  it('uygulama alanında ızgaranın altına düşen bakış alt satırı seçer', () => {
+    const app = parseArea('?bakis&alan=uygulama');
+    expect(gazeToTile(0.5, 0.99, 4, 3, app)).toBe(10);
+    expect(gazeToTile(0.01, 1, 4, 3, app)).toBe(8);
+    expect(gazeToTile(1, 1, 4, 3, app)).toBe(11);
+    expect(gazeToTile(0.5, app.y - 0.01, 4, 3, app)).toBeNull();
+  });
+
+  it('tam ekranda ekranın kenarındaki bakış kenardaki hücreye düşer', () => {
+    expect(gazeToTile(1, 1, 4, 3, FULL_SCREEN_AREA)).toBe(11);
+    expect(gazeToTile(0, 0, 4, 3, FULL_SCREEN_AREA)).toBe(0);
   });
 });
 

@@ -55,7 +55,10 @@ export interface TrialRow extends FrameNumbers {
   t: number;
   /** İşaretli hücre; seçimden sonraki arada `null`. */
   target: number | null;
-  /** İmlecin bulunduğu hücre, alan dışında -1. */
+  /**
+   * İmlecin seçeceği hücre (`gazeToTile`), alanın üstünde -1. 26 Aralık'tan
+   * önceki kayıtlarda alanın altı ve yanları da -1'di; şerit `y`'den okunur.
+   */
   tile: number;
   /** Dwell'in kullandığı süzülmüş nokta, 0–1. */
   x: number;
