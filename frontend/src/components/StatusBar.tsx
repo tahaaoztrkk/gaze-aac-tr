@@ -37,6 +37,10 @@ export function StatusBar({ state, scheme, onSchemeChange, schemeLocked = false,
       <span className="status__item">bakış: {state.gazeSource ?? '—'}</span>
       <span className="status__item">model: {state.expanderProvider ?? '—'}</span>
       <span className="status__item">dwell: {state.dwellMs} ms</span>
+      {/* Son genişletmenin süresi; aday listesinin altında dururken adaylardan yer yiyordu. */}
+      {state.lastLatencyMs !== null && (
+        <span className="status__item">yanıt: {Math.round(state.lastLatencyMs)} ms</span>
+      )}
       {state.calibrationErrorDeg !== null && (
         <span className="status__item">hata: {state.calibrationErrorDeg.toFixed(2)}°</span>
       )}

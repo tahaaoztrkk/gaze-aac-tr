@@ -9,17 +9,26 @@
  * yer aldığı için konumu üstündeki alanlara (durum çubuğu, hedef cümle,
  * kısaltma) bağlı; sabit koordinat verilirse kullanıcı bir adaya bakar,
  * dwell başkasını seçer.
+ *
+ * Adaylar tek satırda, yan yana durur (26 Aralık). Kalibrasyon eşiği θ harf
+ * tuşunun kısa kenarından hesaplanır (docs/hipotezler.md, Bölüm 5); kısa kenarı
+ * tuşunkinden küçük bir hedef, θ'yı geçen kalibrasyonda bile kayar. Önceden
+ * adaylar alt alta (ya da iki sütunda üç satır) diziliyordu ve kutucuğun
+ * yüksekliği tuşunkinin %24–46'sıydı; dikey hata büyük olduğu için bakış komşu
+ * adaya geçiyordu. Tek satırda her aday üst alanın bütün yüksekliğini alır.
+ * Yuva sayısı istenen aday sayısıdır: az aday gelirse sağda boş yuva kalır,
+ * adayların yeri değişmez.
  */
 
 import { useEffect, useLayoutEffect, useReducer, useRef } from 'react';
 
+import { CANDIDATE_COUNT } from '@/hooks/useGazeSession';
 import type { Candidate, GazeTarget } from '@/types/messages';
 
 interface Props {
   candidates: Candidate[];
   dwellTargetId: string | null;
   dwellProgress: number;
-  latencyMs: number | null;
   /** Genişletme yapıldı ama geçerli aday çıkmadı. */
   noResult: boolean;
   /** Tıklama hedef kimliğiyle bildirilir; seçim dwell ile aynı yoldan geçer. */
@@ -29,6 +38,13 @@ interface Props {
 }
 
 const round = (value: number) => Math.round(value * 10000) / 10000;
+
+/**
+ * Bundan uzun bir aday varsa satırın bütün adayları biraz küçük yazılır ve
+ * beş satıra kadar iner; yoksa 1280×720'de 57 harflik cümle dört satıra
+ * sığmayıp kesiliyordu. Derlemde 5–6 kelimelik cümlelerin %95'i 46–53 harf.
+ */
+const LONG_TEXT = 40;
 
 function measure(list: HTMLElement | null): GazeTarget[] {
   if (!list) return [];
@@ -52,7 +68,6 @@ export function CandidateList({
   candidates,
   dwellTargetId,
   dwellProgress,
-  latencyMs,
   noResult,
   onSelect,
   onTargetsChange,
@@ -90,9 +105,16 @@ export function CandidateList({
     );
   }
 
+  const long = visible.some((candidate) => candidate.text.length > LONG_TEXT);
+
   return (
     <div className="candidates" ref={listRef}>
-      <div className="candidates__grid">
+      <div
+        className={`candidates__grid${long ? ' candidates__grid--long' : ''}`}
+        style={{
+          gridTemplateColumns: `repeat(${Math.max(CANDIDATE_COUNT, visible.length)}, minmax(0, 1fr))`,
+        }}
+      >
         {visible.map((candidate, index) => {
           const targetId = `candidate:${index}`;
           const active = dwellTargetId === targetId;
@@ -113,9 +135,6 @@ export function CandidateList({
           );
         })}
       </div>
-      {latencyMs !== null && (
-        <p className="candidates__latency">{Math.round(latencyMs)} ms</p>
-      )}
     </div>
   );
 }
