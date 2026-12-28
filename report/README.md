@@ -65,6 +65,11 @@ kilitten sonra bir kez koşulduktan sonra (komutlar repo kökünden, sanal ortam
    (`hipotez_a.md`, `hipotez_a_testler.csv`, `hipotez_a_betimsel.csv`, cümle başına dosya) `git add -f` ile aynı PR'a
    eklenmesi önerilir; içlerinde kişisel veri yok, cümleler zaten derlemde.
 
+**Yapıldı (28 Aralık).** Test koşusunun 27 çıktı dosyası ve Şekil 4.1'in PNG'si `results/onkayit-v1/` altında (koşu kaydı
+`docs/hipotezler.md` günlüğünde). Rapora `python report/tools/bulgular_a.py results/onkayit-v1/hipotez_a --docx
+report/rapor.docx` ile işlendi; 4.1'in iki yorum TODO'su ve 4.4.1'deki "Deviations after locking" aynı PR'da metinle
+dolduruldu (sayılar aynı dosyalardan okundu). Bundan sonra yeniden üretmek gerekirse o metin elle korunur.
+
 Prova: doğrulama kümesi çıktılarıyla `--deneme --out /tmp/deneme.docx`. Başlıklara ve şekle DENEME damgası basar, asıl
 rapora yazmayı reddeder.
 
