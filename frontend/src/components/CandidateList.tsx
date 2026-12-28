@@ -18,6 +18,11 @@
  * adaya geçiyordu. Tek satırda her aday üst alanın bütün yüksekliğini alır.
  * Yuva sayısı istenen aday sayısıdır: az aday gelirse sağda boş yuva kalır,
  * adayların yeri değişmez.
+ *
+ * 6×2 ızgarada (28 Aralık) tuşun kısa kenarı eni oldu ve büyüdü. Adayın hem
+ * eni hem boyu bu kenardan küçük olmamalı: deneyde hedef cümle bu yüzden
+ * adayların üstünde değil, sol sütunda (App.tsx), sol sütun da dar
+ * (global.css `.composer`).
  */
 
 import { useEffect, useLayoutEffect, useReducer, useRef } from 'react';
