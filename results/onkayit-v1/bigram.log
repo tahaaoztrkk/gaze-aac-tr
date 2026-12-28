@@ -1,0 +1,11 @@
+[             ngram] S1 bağlam=yok KSR=  8.1%  ilk1=  0.9%  ilk5=  1.8%  bulunan=100.0%  istek=    18 ms  (24.0 sn)
+[             ngram] S1 bağlam=var KSR=  8.1%  ilk1=  0.9%  ilk5=  1.8%  bulunan=100.0%  istek=    18 ms  (24.2 sn)
+[             ngram] S2 bağlam=yok KSR=  9.5%  ilk1=  2.8%  ilk5=  4.6%  bulunan= 96.3%  istek=     3 ms  (4.0 sn)
+[             ngram] S2 bağlam=var KSR=  9.5%  ilk1=  2.8%  ilk5=  4.6%  bulunan= 96.3%  istek=     3 ms  (3.6 sn)
+[             ngram] S3 bağlam=yok KSR= 12.8%  ilk1=  4.6%  ilk5=  8.9%  bulunan= 96.0%  istek=     1 ms  (1.7 sn)
+[             ngram] S3 bağlam=var KSR= 12.8%  ilk1=  4.6%  ilk5=  8.9%  bulunan= 96.0%  istek=     1 ms  (1.8 sn)
+[             ngram] S4 bağlam=yok KSR= 10.9%  ilk1=  1.5%  ilk5=  3.1%  bulunan=100.0%  istek=   105 ms  (147.0 sn)
+[             ngram] S4 bağlam=var KSR= 10.9%  ilk1=  1.5%  ilk5=  3.1%  bulunan=100.0%  istek=     7 ms  (8.7 sn)
+
+8 koşul yazıldı: /content/kosu_gecici/bigram.csv
+Cümle başına satırlar: /content/kosu_gecici/bigram_cumleler.csv

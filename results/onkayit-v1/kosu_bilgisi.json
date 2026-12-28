@@ -1,0 +1,100 @@
+{
+  "asama": "test",
+  "etiket": "onkayit-v1",
+  "git": "e51584a69f7157f682b72444b18d538637d37670",
+  "test_kumesi_sha256": "824a062d5f8add6f07421378f643257f42a223581b452a6c6cb798b50da52096",
+  "ayar": {
+    "top_k": 5,
+    "max_rounds": 0,
+    "decoding": "beam",
+    "max_new_tokens": 24,
+    "beams": 5
+  },
+  "ortam_degiskenleri": {
+    "EXPANDER_MAX_REFILLS": "1",
+    "HF_MODEL_ID": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1",
+    "HF_LOAD_IN_4BIT": "true",
+    "HF_ADAPTER_PATH": "",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "PYTHONHASHSEED": "0"
+  },
+  "adaptor": {
+    "klasor": "/content/drive/MyDrive/gaze-aac/turkish-gemma-qlora-v3",
+    "adapter_config.json_sha256": "65131a7c72bf8aeed7773264ed61438cb79ae285f92bf299c419926cb78f3d27",
+    "adapter_model.safetensors_sha256": "b4f3a37a6621cbe758bc0d288daaf523d140a39e376627f6e1d79b7a36102c14",
+    "git_commit": "7cc4f977233ef3de076f8481bdcc4f34a2ed0d72",
+    "pairs_sha256": "8eeb644ed9a513d7a178746c0368fdf8c840fbf3260e3dc24c51b68a02bfd10b",
+    "train_examples": 15112,
+    "best_eval_loss": 1.0823038816452026,
+    "best_checkpoint": "/content/drive/MyDrive/gaze-aac/turkish-gemma-qlora-v3/checkpoint-945",
+    "finished_at": "2026-12-13T12:23:46+00:00",
+    "egitim_ciftleri_ayni": true
+  },
+  "taban_model": {
+    "model": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1",
+    "revizyon": "1bbe9f19a26a70dc4d0c709e1a816e6a9378a7f5",
+    "hub_revizyon": "1bbe9f19a26a70dc4d0c709e1a816e6a9378a7f5",
+    "hub_son_degisiklik": "2025-06-28 11:04:32+00:00"
+  },
+  "surumler": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0",
+    "accelerate": "1.16.0",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "zemberek-python": "0.2.3",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  },
+  "kosullar": {
+    "bigram": {
+      "sure_sn": 281,
+      "cumleler_sha256": "42cb09fb36ac5cfcd3c4cc9fdf3096256aa89d99be2840ab66567de9a9a8d034"
+    },
+    "ince_S1_var": {
+      "sure_sn": 8018,
+      "cumleler_sha256": "588afb6b2c8fce798ea4215161e60f6106ebfd7a569db7469a891ad0fd605c5b"
+    },
+    "ince_S1_yok": {
+      "sure_sn": 8783,
+      "cumleler_sha256": "b03717ee75214eb9afde38c0a1b0aabb1951ed2db3848d77fc30000a908021ca"
+    },
+    "ince_S2_yok": {
+      "sure_sn": 7854,
+      "cumleler_sha256": "de4533b4366d46119f37fd978639e985f196ead5ab61627c3e86ceb1f5e89b5a"
+    },
+    "ince_S3_yok": {
+      "sure_sn": 8229,
+      "cumleler_sha256": "530f9c437c9a4a07cb0928db212a548760a9e07ab6fba4c935ea7eec6346f856"
+    },
+    "ince_S4_yok": {
+      "sure_sn": 10235,
+      "cumleler_sha256": "fb5ffcaa12234ba79ecd5f44e8b21a914713a7af9cf2c5d1d00bdf48767b3961"
+    },
+    "sifir_S1_yok": {
+      "sure_sn": 8633,
+      "cumleler_sha256": "7aaa2f3df8c018f99a546e2733545a6c36d919039954a0578389b2e14d6a72cd"
+    }
+  },
+  "kosulamayan": [
+    "ince_S2_var",
+    "ince_S3_var",
+    "ince_S4_var",
+    "sifir_S1_var",
+    "sifir_S2_yok",
+    "sifir_S3_yok",
+    "sifir_S4_yok",
+    "sifir_S2_var",
+    "sifir_S3_var",
+    "sifir_S4_var"
+  ],
+  "taban_revizyonlari": [
+    "1bbe9f19a26a70dc4d0c709e1a816e6a9378a7f5"
+  ]
+}

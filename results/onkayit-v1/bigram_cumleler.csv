@@ -1,0 +1,2601 @@
+sema,saglayici,baglam,cumle_no,cumle,kelime,harf,secim,ilk_sira,ilk1,ilk5,bulunan_tur,gecikme_ms
+S1,ngram,False,0,Acıktım.,1,7,8,,False,False,1,5.0
+S1,ngram,False,1,Kahve içebilir miyim?,3,18,15,,False,False,2,20.4
+S1,ngram,False,2,Ilık su istiyorum.,3,15,7,,False,False,1,16.4
+S1,ngram,False,3,"Doydum, teşekkürler.",2,17,8,,False,False,1,9.8
+S1,ngram,False,4,Biraz daha yemek istiyorum.,4,23,5,1,True,True,0,24.7
+S1,ngram,False,5,Dışarı çıkmak istiyorum.,3,21,14,,False,False,2,14.9
+S1,ngram,False,6,Biraz temiz hava almak istiyorum.,5,28,21,,False,False,4,64.5
+S1,ngram,False,7,Bahçeye çıkmak istiyorum.,3,22,15,,False,False,2,17.2
+S1,ngram,False,8,Nefes almakta zorlanıyorum.,3,24,14,,False,False,2,10.7
+S1,ngram,False,9,Nefesim daralıyor.,2,16,17,,False,False,2,8.1
+S1,ngram,False,10,Midem bulanıyor.,2,14,15,,False,False,2,14.3
+S1,ngram,False,11,Kusacak gibiyim.,2,14,15,,False,False,2,27.1
+S1,ngram,False,12,Ateşim var gibi.,3,13,14,,False,False,3,21.4
+S1,ngram,False,13,Kulağım ağrıyor.,2,14,9,,False,False,1,15.2
+S1,ngram,False,14,Oturmak istiyorum.,2,16,9,,False,False,1,5.6
+S1,ngram,False,15,Kolumu düzeltir misin?,3,19,16,,False,False,2,21.9
+S1,ngram,False,16,Bacağımı biraz oynatır mısın?,4,25,22,,False,False,3,33.5
+S1,ngram,False,17,Kafamı sağa çevirir misin?,4,22,19,,False,False,3,37.3
+S1,ngram,False,18,Yüzümü kurular mısın?,3,18,15,,False,False,2,25.8
+S1,ngram,False,19,Tıraş olmak istiyorum.,3,19,12,,False,False,2,14.0
+S1,ngram,False,20,Sakalımı tıraş eder misin?,4,22,16,,False,False,2,29.4
+S1,ngram,False,21,Sakalım uzadı.,2,12,13,,False,False,2,6.5
+S1,ngram,False,22,Yatak ıslandı.,2,12,7,,False,False,1,5.2
+S1,ngram,False,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,3,42.8
+S1,ngram,False,24,Yanımda kalır mısın?,3,17,14,,False,False,2,225.8
+S1,ngram,False,25,Bana kızgın mısın?,3,15,12,,False,False,2,28.5
+S1,ngram,False,26,Kızgın mısın?,2,11,8,,False,False,1,10.8
+S1,ngram,False,27,Nereye gidiyorsun?,2,16,17,,False,False,2,8.4
+S1,ngram,False,28,Haberlerde ne var?,3,15,13,,False,False,1,5.9
+S1,ngram,False,29,Neden geç kaldın?,3,14,15,,False,False,3,35.5
+S1,ngram,False,30,Ne oldu?,2,6,3,2,False,True,0,4.0
+S1,ngram,False,31,Bir sorun mu var?,4,13,12,,False,False,3,26.0
+S1,ngram,False,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,58.8
+S1,ngram,False,33,Bayramda kim gelecek?,3,18,11,,False,False,1,35.1
+S1,ngram,False,34,Hoş geldin.,2,9,10,,False,False,2,10.3
+S1,ngram,False,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,28.7
+S1,ngram,False,36,Çok güzel olmuş.,3,13,4,5,False,True,0,12.4
+S1,ngram,False,37,Çok komiksin.,2,11,12,,False,False,2,19.5
+S1,ngram,False,38,Yine gel.,2,7,8,,False,False,2,25.8
+S1,ngram,False,39,Yine bekleriz.,2,12,13,,False,False,2,28.4
+S1,ngram,False,40,Çay demlendi mi?,3,13,13,,False,False,2,28.5
+S1,ngram,False,41,Çayım soğudu.,2,11,12,,False,False,2,19.6
+S1,ngram,False,42,Çayımı tazeler misin?,3,18,15,,False,False,2,28.8
+S1,ngram,False,43,Pipet bitmiş.,2,11,12,,False,False,2,20.5
+S1,ngram,False,44,Peynir ve zeytin istiyorum.,4,23,16,,False,False,3,28.7
+S1,ngram,False,45,Karpuz keser misin?,3,16,13,,False,False,2,53.5
+S1,ngram,False,46,Şekersiz olsun.,2,13,10,,False,False,1,8.3
+S1,ngram,False,47,Ellerim kurudu.,2,13,14,,False,False,2,30.3
+S1,ngram,False,48,Kulaklarımı temizler misin?,3,24,21,,False,False,2,37.3
+S1,ngram,False,49,Ojemi sürer misin?,3,15,12,,False,False,2,35.4
+S1,ngram,False,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,39.6
+S1,ngram,False,51,Tenime pudra sürer misin?,4,21,18,,False,False,3,59.8
+S1,ngram,False,52,Kaloriferi açar mısın?,3,19,13,,False,False,1,40.6
+S1,ngram,False,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,32.4
+S1,ngram,False,54,Çiçekleri sulamayı unutma.,3,23,19,,False,False,2,26.5
+S1,ngram,False,55,Çiçekleri pencerenin önüne koy.,4,27,26,,False,False,3,346.9
+S1,ngram,False,56,Yazılar çok küçük.,3,15,16,,False,False,3,73.6
+S1,ngram,False,57,Bunu kaldırır mısın?,3,17,14,,False,False,2,53.1
+S1,ngram,False,58,Yardıma ihtiyacım var.,3,19,18,,False,False,2,21.3
+S1,ngram,False,59,Ne istediğimi tahmin edebilir misin?,5,31,28,,False,False,4,82.5
+S1,ngram,False,60,Su içerken başımı tutar mısın?,5,25,22,,False,False,4,113.0
+S1,ngram,False,61,Sıcak bir çorba iyi gelir.,5,21,22,,False,False,5,127.2
+S1,ngram,False,62,Simit alır mısın?,3,14,11,,False,False,2,38.4
+S1,ngram,False,63,Kuru fasulye yemek istiyorum.,4,25,14,,False,False,2,68.7
+S1,ngram,False,64,Salata yapar mısın?,3,16,13,,False,False,2,38.9
+S1,ngram,False,65,Salatayı ince doğrar mısın?,4,23,20,,False,False,3,60.4
+S1,ngram,False,66,Çekirdeksiz üzüm istiyorum.,3,24,17,,False,False,2,18.8
+S1,ngram,False,67,Kaşlarımı alır mısın?,3,18,15,,False,False,2,40.9
+S1,ngram,False,68,Tıraş makinesini getirir misin?,4,27,9,,False,False,1,50.0
+S1,ngram,False,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,148.6
+S1,ngram,False,70,Kedimi sevmek istiyorum.,3,21,14,,False,False,2,43.1
+S1,ngram,False,71,Çöpü boşaltır mısın?,3,17,14,,False,False,2,36.1
+S1,ngram,False,72,Takvimi göreceğim yere koy.,4,23,22,,False,False,3,374.8
+S1,ngram,False,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,212.9
+S1,ngram,False,74,Bilgisayarda oyun oynamak istiyorum.,4,32,25,,False,False,3,48.2
+S1,ngram,False,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,46.5
+S1,ngram,False,76,Ağrı gece artıyor.,3,15,16,,False,False,3,55.6
+S1,ngram,False,77,Zonklayan bir ağrı var.,4,19,13,,False,False,1,55.7
+S1,ngram,False,78,Dünden beri ağrım var.,4,18,13,,False,False,2,65.7
+S1,ngram,False,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,174.9
+S1,ngram,False,80,Bu ilaçtan sonra başım dönüyor.,5,26,21,,False,False,4,161.9
+S1,ngram,False,81,İlacım bitmek üzere.,3,17,9,,False,False,1,27.2
+S1,ngram,False,82,Bu ilacın adı ne?,4,13,13,,False,False,3,57.2
+S1,ngram,False,83,Bu ilaç ne için?,4,12,10,,False,False,3,42.9
+S1,ngram,False,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,381.2
+S1,ngram,False,85,Sonuçlarımı doktora gösterdin mi?,4,29,29,,False,False,3,71.8
+S1,ngram,False,86,Kan verirken acıdı.,3,16,17,,False,False,3,48.8
+S1,ngram,False,87,Film çekilecek mi?,3,15,15,,False,False,2,21.3
+S1,ngram,False,88,Raporumu yeniletmemiz gerekiyor.,3,29,30,,False,False,3,46.8
+S1,ngram,False,89,Hastanede kalmak istemiyorum.,3,26,12,,False,False,1,39.6
+S1,ngram,False,90,Kararı ben vermek istiyorum.,4,24,17,,False,False,3,56.3
+S1,ngram,False,91,Biraz düşünmem lazım.,3,18,15,,False,False,2,27.3
+S1,ngram,False,92,Öksürmekte zorlanıyorum.,2,22,12,,False,False,1,3.6
+S1,ngram,False,93,Hıçkırık tuttu.,2,13,14,,False,False,2,15.9
+S1,ngram,False,94,Hapşırık geliyor.,2,15,16,,False,False,2,18.7
+S1,ngram,False,95,Ağzımda yara var.,3,14,13,,False,False,2,29.0
+S1,ngram,False,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,87.2
+S1,ngram,False,97,Ayaklarım şişti.,2,14,15,,False,False,2,11.8
+S1,ngram,False,98,Kaslarım seğiriyor.,2,17,18,,False,False,2,30.2
+S1,ngram,False,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,54.6
+S1,ngram,False,100,Uyuyunca geçer.,2,13,14,,False,False,2,16.8
+S1,ngram,False,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,26.4
+S1,ngram,False,102,Düşeceğim gibi hissediyorum.,3,25,15,,False,False,2,37.3
+S1,ngram,False,103,Biraz daha sağa.,3,13,14,,False,False,3,58.9
+S1,ngram,False,104,Biraz daha aşağı.,3,14,15,,False,False,3,55.9
+S1,ngram,False,105,Yatak hareket etmiyor.,3,19,14,,False,False,2,36.6
+S1,ngram,False,106,Askıyı düzgün tak.,3,15,16,,False,False,3,46.5
+S1,ngram,False,107,Askı beni sıkıyor.,3,15,16,,False,False,3,39.5
+S1,ngram,False,108,Kaldırırken korkuyorum.,2,21,22,,False,False,2,237.6
+S1,ngram,False,109,Masaya yanaşmak istiyorum.,3,23,16,,False,False,2,18.3
+S1,ngram,False,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,35.2
+S1,ngram,False,111,Kapıdan geçerken dikkat et.,4,23,23,,False,False,3,43.5
+S1,ngram,False,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,35.6
+S1,ngram,False,113,Başımı biraz öne eğer misin?,5,23,20,,False,False,4,50.3
+S1,ngram,False,114,Battaniye çok ağır.,3,16,12,,False,False,1,28.8
+S1,ngram,False,115,Kıyafetimi düzeltir misin?,3,23,20,,False,False,2,21.3
+S1,ngram,False,116,Kolyemi takar mısın?,3,17,14,,False,False,2,20.4
+S1,ngram,False,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,43.5
+S1,ngram,False,118,Göz merhemimi sürer misin?,4,22,19,,False,False,3,34.9
+S1,ngram,False,119,Dişlerimi diş ipiyle temizler misin?,5,31,28,,False,False,4,50.1
+S1,ngram,False,120,Kameranın önünde bir şey var.,5,24,19,,False,False,2,37.6
+S1,ngram,False,121,Masayı yatağın üstüne getir.,4,24,21,,False,False,3,33.1
+S1,ngram,False,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,3,71.1
+S1,ngram,False,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,271.5
+S1,ngram,False,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,37,,False,False,5,31.1
+S1,ngram,False,125,Yürüyemediğim için üzülüyorum.,3,27,28,,False,False,3,10.4
+S1,ngram,False,126,Kırgınım.,1,8,9,,False,False,1,7.1
+S1,ngram,False,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,52.7
+S1,ngram,False,128,Bazen çok yalnız hissediyorum.,4,26,16,,False,False,3,41.8
+S1,ngram,False,129,Hiçbir şey yapmak istemiyorum.,4,26,17,,False,False,3,33.8
+S1,ngram,False,130,Kafam çok karışık.,3,15,16,,False,False,3,40.2
+S1,ngram,False,131,Kendime kızıyorum.,2,16,17,,False,False,2,21.3
+S1,ngram,False,132,Sesini duymayı özledim.,3,20,15,,False,False,2,14.6
+S1,ngram,False,133,Saçımı okşar mısın?,3,16,13,,False,False,2,14.6
+S1,ngram,False,134,Kendimi suçlu hissediyorum.,3,24,14,,False,False,2,23.9
+S1,ngram,False,135,Allah'a şükür.,3,11,12,,False,False,3,17.7
+S1,ngram,False,136,Cihazla konuşabildiğim için mutluyum.,4,33,34,,False,False,4,31.5
+S1,ngram,False,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,44.4
+S1,ngram,False,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,26.9
+S1,ngram,False,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,36,,False,False,6,89.9
+S1,ngram,False,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,9.1
+S1,ngram,False,141,Askerlik anılarımı anlatayım.,3,26,27,,False,False,3,28.9
+S1,ngram,False,142,Bayram hangi gün?,3,14,13,,False,False,2,214.8
+S1,ngram,False,143,Saatler ileri mi alındı?,4,20,21,,False,False,4,42.2
+S1,ngram,False,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,64.6
+S1,ngram,False,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,31,,False,False,6,153.6
+S1,ngram,False,146,Dinlenebildin mi?,2,15,15,,False,False,1,7.4
+S1,ngram,False,147,Bir şey ister misin?,4,16,13,,False,False,3,25.1
+S1,ngram,False,148,Ocağı kapattın mı?,3,15,15,,False,False,2,23.0
+S1,ngram,False,149,Cihazın ayarları doğru mu?,4,22,18,,False,False,2,48.7
+S1,ngram,False,150,Hafta sonu kim burada?,4,18,19,,False,False,4,262.3
+S1,ngram,False,151,Benim fikrimi sordunuz mu?,4,22,22,,False,False,3,34.7
+S1,ngram,False,152,Ne yapmamı istersin?,3,17,18,,False,False,3,17.6
+S1,ngram,False,153,Ne izliyorsun?,2,12,13,,False,False,2,4.9
+S1,ngram,False,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,13.8
+S1,ngram,False,155,Bunu nereden duydun?,3,17,18,,False,False,3,20.4
+S1,ngram,False,156,Ekranı görebiliyor musun?,3,22,23,,False,False,3,17.8
+S1,ngram,False,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,47.1
+S1,ngram,False,158,Videoyu tekrar açar mısın?,4,22,16,,False,False,2,34.5
+S1,ngram,False,159,Yeni bir uygulama yükleyebilir misin?,5,32,29,,False,False,4,60.1
+S1,ngram,False,160,Ne zaman?,2,7,3,1,True,True,0,1.4
+S1,ngram,False,161,Olur mu?,2,6,6,,False,False,1,5.4
+S1,ngram,False,162,Bekler misin?,2,11,8,,False,False,1,9.3
+S1,ngram,False,163,Hoşça kal.,2,8,9,,False,False,2,16.5
+S1,ngram,False,164,Rahat uyu.,2,8,9,,False,False,2,2.5
+S1,ngram,False,165,Haklısın.,1,8,9,,False,False,1,2.4
+S1,ngram,False,166,Şimdi olmaz.,2,10,11,,False,False,2,4.3
+S1,ngram,False,167,Lütfen yavaş.,2,11,12,,False,False,2,9.1
+S1,ngram,False,168,Dert etme.,2,8,9,,False,False,2,8.2
+S1,ngram,False,169,Olur böyle şeyler.,3,15,16,,False,False,3,14.3
+S1,ngram,False,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,3.7
+S1,ngram,False,171,Allah kabul etsin.,3,15,16,,False,False,3,27.6
+S1,ngram,False,172,Ağzına sağlık.,2,12,13,,False,False,2,13.3
+S1,ngram,False,173,Buna sevindim.,2,12,13,,False,False,2,17.1
+S1,ngram,False,174,Dinliyorum.,1,10,11,,False,False,1,4.8
+S1,ngram,False,175,Ona merak etmemesini söyle.,4,23,24,,False,False,4,39.4
+S1,ngram,False,176,Telefonu sessize al.,3,17,17,,False,False,2,28.8
+S1,ngram,False,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,5,70.2
+S1,ngram,False,178,Yaşlandık artık.,2,14,11,,False,False,1,13.5
+S1,ngram,False,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,263.2
+S1,ngram,False,180,Bu da geçer.,3,9,10,,False,False,3,28.5
+S1,ngram,False,181,Suyumu her saat başı hatırlatır mısın?,6,32,29,,False,False,5,90.7
+S1,ngram,False,182,Gece uyanırsam yanımda su olsun.,5,27,24,,False,False,4,60.5
+S1,ngram,False,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,34,,False,False,6,100.1
+S1,ngram,False,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,26,,False,False,3,48.2
+S1,ngram,False,185,Markete gidersen bana yoğurt ve muz al.,7,32,32,,False,False,6,139.1
+S1,ngram,False,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,285.2
+S1,ngram,False,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,47.3
+S1,ngram,False,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,36,,False,False,4,64.5
+S1,ngram,False,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,32,,False,False,5,158.9
+S1,ngram,False,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,40,,False,False,7,401.2
+S1,ngram,False,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,36,,False,False,6,129.8
+S1,ngram,False,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,41,,False,False,7,152.2
+S1,ngram,False,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,39,,False,False,7,375.5
+S1,ngram,False,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,36,,False,False,6,51.6
+S1,ngram,False,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,34,,False,False,4,71.3
+S1,ngram,False,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,37,,False,False,7,162.7
+S1,ngram,False,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,28,,False,False,5,110.9
+S1,ngram,False,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,35,,False,False,6,323.5
+S1,ngram,False,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,45,,False,False,7,258.9
+S1,ngram,False,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,35,,False,False,4,275.9
+S1,ngram,False,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,32,,False,False,4,148.1
+S1,ngram,False,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,79.7
+S1,ngram,False,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,33,,False,False,5,417.9
+S1,ngram,False,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,50,,False,False,7,159.1
+S1,ngram,False,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,374.9
+S1,ngram,False,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,46,,False,False,6,112.4
+S1,ngram,False,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,38,,False,False,5,125.9
+S1,ngram,False,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,39,,False,False,7,139.8
+S1,ngram,False,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,379.3
+S1,ngram,False,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,39,,False,False,5,83.2
+S1,ngram,False,211,Gelirken bana gazete getirmeyi unutma.,5,33,29,,False,False,4,61.7
+S1,ngram,False,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,32,,False,False,4,58.4
+S1,ngram,False,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,38.7
+S1,ngram,False,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,65.4
+S1,ngram,False,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,52.0
+S1,ngram,False,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,36,,False,False,7,131.2
+S1,ngram,False,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,40.1
+S1,ngram,False,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,240.0
+S1,ngram,False,219,Eski mektuplarımı okumak istiyorum.,4,31,24,,False,False,3,23.2
+S1,ngram,False,220,Balıkların yemini verdin mi?,4,24,24,,False,False,3,26.7
+S1,ngram,False,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,34,,False,False,4,98.5
+S1,ngram,False,222,Evden yemek getirebilir misin?,4,26,23,,False,False,3,37.0
+S1,ngram,False,223,Ne zaman taburcu olacağımı sordun mu?,6,31,31,,False,False,5,72.2
+S1,ngram,False,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,25.4
+S1,ngram,False,225,Ağzımın içinde aft çıktı.,4,21,18,,False,False,3,34.8
+S1,ngram,False,226,Diş etlerim şişti.,3,15,16,,False,False,3,12.4
+S1,ngram,False,227,Ayak parmaklarım uyuşuyor.,3,23,17,,False,False,2,10.4
+S1,ngram,False,228,Dudağımın kenarı çatladı.,3,22,23,,False,False,3,26.6
+S1,ngram,False,229,Parmaklarımı tek tek açıp kapat.,5,27,24,,False,False,4,97.9
+S1,ngram,False,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,310.4
+S1,ngram,False,231,Ekranın açısını biraz aşağı indir.,5,29,22,,False,False,3,131.9
+S1,ngram,False,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,38,,False,False,6,188.7
+S1,ngram,False,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,37,,False,False,6,265.3
+S1,ngram,False,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,34,,False,False,5,132.6
+S1,ngram,False,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,33,,False,False,7,509.4
+S1,ngram,False,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,131.0
+S1,ngram,False,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,39,,False,False,8,696.3
+S1,ngram,False,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,30.0
+S1,ngram,False,239,Cenazeye benim yerime sen git.,5,25,26,,False,False,5,157.5
+S1,ngram,False,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,166.7
+S1,ngram,False,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,36,,False,False,5,116.7
+S1,ngram,False,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,29,,False,False,4,141.6
+S1,ngram,False,243,Barışmak istediğim biri var.,4,24,23,,False,False,3,62.0
+S1,ngram,False,244,Yaşadıklarımdan pişman değilim.,3,28,23,,False,False,2,39.0
+S1,ngram,False,245,Neşelenmek için komik bir şey izleyelim.,6,34,35,,False,False,6,158.5
+S1,ngram,False,246,Bu kadar ilgiye alışkın değilim.,5,27,22,,False,False,4,393.5
+S1,ngram,False,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,9.4
+S1,ngram,False,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,72.0
+S1,ngram,False,249,Saat kaçta güneş batıyor?,4,21,22,,False,False,4,122.8
+S1,ngram,False,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,132.6
+S1,ngram,False,251,Eniştem hastaneden çıktı mı?,4,24,20,,False,False,2,46.4
+S1,ngram,False,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,110.1
+S1,ngram,False,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,100.3
+S1,ngram,False,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,37,,False,False,7,241.2
+S1,ngram,False,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,4,332.8
+S1,ngram,False,256,"Ailen nasıl, herkes iyi mi?",5,21,19,,False,False,3,38.4
+S1,ngram,False,257,Bu akşamki sohbet çok güzeldi.,5,25,26,,False,False,5,80.3
+S1,ngram,False,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,39,,False,False,6,141.4
+S1,ngram,False,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,30,,False,False,5,124.5
+S1,ngram,False,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,53.4
+S1,ngram,False,261,"Doktor bana sorsun, sana değil.",5,25,22,,False,False,4,84.3
+S1,ngram,False,262,Bunu torunlarıma anlatmayı unutma.,4,30,26,,False,False,3,234.9
+S1,ngram,False,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,43.4
+S1,ngram,False,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,31,,False,False,5,131.6
+S1,ngram,False,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,40,,False,False,5,101.2
+S1,ngram,False,266,Kaymaz çoraplarımı giydir.,3,23,19,,False,False,2,27.8
+S1,ngram,False,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,31,,False,False,4,55.9
+S1,ngram,False,268,Yastık kılıfını değiştirir misin?,4,29,26,,False,False,3,44.7
+S1,ngram,False,269,Kollarımı battaniyenin altına sok.,4,30,31,,False,False,4,258.9
+S1,ngram,False,270,Kulaklığın sesi çok yüksek.,4,23,17,,False,False,2,49.1
+S1,ngram,False,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,31,,False,False,6,94.0
+S1,ngram,False,272,Çorbanın tuzu tam olmuş.,4,20,17,,False,False,3,28.7
+S1,ngram,False,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,4,64.2
+S1,ngram,False,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,42.5
+S1,ngram,False,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,66.6
+S1,ngram,False,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,35,,False,False,5,257.9
+S1,ngram,False,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,52.5
+S1,ngram,False,278,Grip aşısı için randevu alalım.,5,26,27,,False,False,5,63.5
+S1,ngram,False,279,Nemlendiricinin suyunu değiştir.,3,29,23,,False,False,2,24.0
+S1,ngram,False,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,44,,False,False,5,143.4
+S1,ngram,False,281,Montumun fermuarını çenemin altına kadar çek.,6,39,38,,False,False,5,105.9
+S1,ngram,False,282,Göz takip cihazını sabah ilk iş aç.,7,28,25,,False,False,4,302.4
+S1,ngram,False,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,25,,False,False,4,70.6
+S1,ngram,False,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,37.3
+S1,ngram,False,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,102.0
+S1,ngram,False,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,31.6
+S1,ngram,False,287,İçimde hiç kin yok.,4,15,14,,False,False,3,60.1
+S1,ngram,False,288,Herkesi affettim.,2,15,16,,False,False,2,11.2
+S1,ngram,False,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,62.9
+S1,ngram,False,290,Yolculuk kaç saat sürdü?,4,20,21,,False,False,4,62.6
+S1,ngram,False,291,Postacı ne getirdi?,3,16,17,,False,False,3,17.7
+S1,ngram,False,292,Vekâletname vermem gerekiyor mu?,4,28,28,,False,False,3,28.5
+S1,ngram,False,293,Hastane sırası ne zaman bize gelecek?,6,31,32,,False,False,6,297.2
+S1,ngram,False,294,Lafın arasında söylemeyi unuttum.,4,29,30,,False,False,4,30.2
+S1,ngram,False,295,Komposto istiyorum.,2,17,10,,False,False,1,10.7
+S1,ngram,False,296,Kahvaltı istiyorum.,2,17,10,,False,False,1,11.0
+S1,ngram,False,297,Sade olsun.,2,9,6,,False,False,1,7.7
+S1,ngram,False,298,Perdeyi aç.,2,9,9,,False,False,1,9.4
+S1,ngram,False,299,Telefonu şarja tak.,3,16,11,,False,False,1,16.2
+S1,ngram,False,300,Telefonu getir.,2,13,10,,False,False,1,11.6
+S1,ngram,False,301,Gazete getir.,2,11,8,,False,False,1,11.9
+S1,ngram,False,302,Acil durum.,2,9,10,,False,False,2,11.7
+S1,ngram,False,303,Kötü hissediyorum.,2,16,6,,False,False,1,11.4
+S1,ngram,False,304,Kötüyüm.,1,7,8,,False,False,1,7.0
+S1,ngram,False,305,Hiç iyi değilim.,3,13,8,,False,False,2,20.2
+S1,ngram,False,306,Sonda rahatsız ediyor.,3,19,8,,False,False,1,14.4
+S1,ngram,False,307,Beni çevir.,2,9,6,,False,False,1,9.3
+S1,ngram,False,308,Sola çevir.,2,9,6,,False,False,1,8.2
+S1,ngram,False,309,Biraz sola.,2,9,3,5,False,True,0,14.2
+S1,ngram,False,310,Elimi tut.,2,8,9,,False,False,2,8.3
+S1,ngram,False,311,Biraz kalkmak istiyorum.,3,21,14,,False,False,2,27.7
+S1,ngram,False,312,Çorabımı çıkar.,2,13,14,,False,False,2,5.4
+S1,ngram,False,313,Tırnaklarımı kes.,2,15,16,,False,False,2,16.4
+S1,ngram,False,314,Üzülme.,1,6,7,,False,False,1,0.5
+S1,ngram,False,315,Nereye gittin?,2,12,13,,False,False,2,8.2
+S1,ngram,False,316,Neden gelmedin?,2,13,14,,False,False,2,8.4
+S1,ngram,False,317,Yemek hazır mı?,3,12,12,,False,False,2,15.4
+S1,ngram,False,318,Beni anlıyor musun?,3,16,17,,False,False,3,22.6
+S1,ngram,False,319,İyi misin?,2,8,5,,False,False,1,5.7
+S1,ngram,False,320,Yanlış.,1,6,7,,False,False,1,4.4
+S1,ngram,False,321,Var.,1,3,2,1,True,True,0,0.9
+S1,ngram,False,322,Gidebilirsin.,1,12,13,,False,False,1,4.0
+S1,ngram,False,323,Sonra gel.,2,8,9,,False,False,2,13.2
+S1,ngram,False,324,İyi uykular.,2,10,11,,False,False,2,4.0
+S1,ngram,True,0,Acıktım.,1,7,8,,False,False,1,4.5
+S1,ngram,True,1,Kahve içebilir miyim?,3,18,15,,False,False,2,17.8
+S1,ngram,True,2,Ilık su istiyorum.,3,15,7,,False,False,1,15.5
+S1,ngram,True,3,"Doydum, teşekkürler.",2,17,8,,False,False,1,9.5
+S1,ngram,True,4,Biraz daha yemek istiyorum.,4,23,5,1,True,True,0,23.8
+S1,ngram,True,5,Dışarı çıkmak istiyorum.,3,21,14,,False,False,2,15.2
+S1,ngram,True,6,Biraz temiz hava almak istiyorum.,5,28,21,,False,False,4,60.1
+S1,ngram,True,7,Bahçeye çıkmak istiyorum.,3,22,15,,False,False,2,17.2
+S1,ngram,True,8,Nefes almakta zorlanıyorum.,3,24,14,,False,False,2,11.0
+S1,ngram,True,9,Nefesim daralıyor.,2,16,17,,False,False,2,7.9
+S1,ngram,True,10,Midem bulanıyor.,2,14,15,,False,False,2,11.6
+S1,ngram,True,11,Kusacak gibiyim.,2,14,15,,False,False,2,16.3
+S1,ngram,True,12,Ateşim var gibi.,3,13,14,,False,False,3,20.3
+S1,ngram,True,13,Kulağım ağrıyor.,2,14,9,,False,False,1,15.1
+S1,ngram,True,14,Oturmak istiyorum.,2,16,9,,False,False,1,5.6
+S1,ngram,True,15,Kolumu düzeltir misin?,3,19,16,,False,False,2,22.3
+S1,ngram,True,16,Bacağımı biraz oynatır mısın?,4,25,22,,False,False,3,34.1
+S1,ngram,True,17,Kafamı sağa çevirir misin?,4,22,19,,False,False,3,34.7
+S1,ngram,True,18,Yüzümü kurular mısın?,3,18,15,,False,False,2,27.4
+S1,ngram,True,19,Tıraş olmak istiyorum.,3,19,12,,False,False,2,14.1
+S1,ngram,True,20,Sakalımı tıraş eder misin?,4,22,16,,False,False,2,29.1
+S1,ngram,True,21,Sakalım uzadı.,2,12,13,,False,False,2,6.1
+S1,ngram,True,22,Yatak ıslandı.,2,12,7,,False,False,1,5.2
+S1,ngram,True,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,3,56.9
+S1,ngram,True,24,Yanımda kalır mısın?,3,17,14,,False,False,2,218.3
+S1,ngram,True,25,Bana kızgın mısın?,3,15,12,,False,False,2,28.3
+S1,ngram,True,26,Kızgın mısın?,2,11,8,,False,False,1,10.9
+S1,ngram,True,27,Nereye gidiyorsun?,2,16,17,,False,False,2,8.6
+S1,ngram,True,28,Haberlerde ne var?,3,15,13,,False,False,1,6.4
+S1,ngram,True,29,Neden geç kaldın?,3,14,15,,False,False,3,36.5
+S1,ngram,True,30,Ne oldu?,2,6,3,2,False,True,0,4.0
+S1,ngram,True,31,Bir sorun mu var?,4,13,12,,False,False,3,25.5
+S1,ngram,True,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,59.2
+S1,ngram,True,33,Bayramda kim gelecek?,3,18,11,,False,False,1,35.0
+S1,ngram,True,34,Hoş geldin.,2,9,10,,False,False,2,10.2
+S1,ngram,True,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,29.0
+S1,ngram,True,36,Çok güzel olmuş.,3,13,4,5,False,True,0,12.3
+S1,ngram,True,37,Çok komiksin.,2,11,12,,False,False,2,17.4
+S1,ngram,True,38,Yine gel.,2,7,8,,False,False,2,12.4
+S1,ngram,True,39,Yine bekleriz.,2,12,13,,False,False,2,14.0
+S1,ngram,True,40,Çay demlendi mi?,3,13,13,,False,False,2,16.1
+S1,ngram,True,41,Çayım soğudu.,2,11,12,,False,False,2,10.9
+S1,ngram,True,42,Çayımı tazeler misin?,3,18,15,,False,False,2,15.0
+S1,ngram,True,43,Pipet bitmiş.,2,11,12,,False,False,2,208.3
+S1,ngram,True,44,Peynir ve zeytin istiyorum.,4,23,16,,False,False,3,16.5
+S1,ngram,True,45,Karpuz keser misin?,3,16,13,,False,False,2,27.9
+S1,ngram,True,46,Şekersiz olsun.,2,13,10,,False,False,1,4.0
+S1,ngram,True,47,Ellerim kurudu.,2,13,14,,False,False,2,15.8
+S1,ngram,True,48,Kulaklarımı temizler misin?,3,24,21,,False,False,2,23.4
+S1,ngram,True,49,Ojemi sürer misin?,3,15,12,,False,False,2,17.5
+S1,ngram,True,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,21.5
+S1,ngram,True,51,Tenime pudra sürer misin?,4,21,18,,False,False,3,33.1
+S1,ngram,True,52,Kaloriferi açar mısın?,3,19,13,,False,False,1,23.8
+S1,ngram,True,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,22.3
+S1,ngram,True,54,Çiçekleri sulamayı unutma.,3,23,19,,False,False,2,28.7
+S1,ngram,True,55,Çiçekleri pencerenin önüne koy.,4,27,26,,False,False,3,51.2
+S1,ngram,True,56,Yazılar çok küçük.,3,15,16,,False,False,3,39.8
+S1,ngram,True,57,Bunu kaldırır mısın?,3,17,14,,False,False,2,29.0
+S1,ngram,True,58,Yardıma ihtiyacım var.,3,19,18,,False,False,2,11.8
+S1,ngram,True,59,Ne istediğimi tahmin edebilir misin?,5,31,28,,False,False,4,44.3
+S1,ngram,True,60,Su içerken başımı tutar mısın?,5,25,22,,False,False,4,61.7
+S1,ngram,True,61,Sıcak bir çorba iyi gelir.,5,21,22,,False,False,5,68.9
+S1,ngram,True,62,Simit alır mısın?,3,14,11,,False,False,2,20.2
+S1,ngram,True,63,Kuru fasulye yemek istiyorum.,4,25,14,,False,False,2,35.6
+S1,ngram,True,64,Salata yapar mısın?,3,16,13,,False,False,2,20.9
+S1,ngram,True,65,Salatayı ince doğrar mısın?,4,23,20,,False,False,3,32.4
+S1,ngram,True,66,Çekirdeksiz üzüm istiyorum.,3,24,17,,False,False,2,10.4
+S1,ngram,True,67,Kaşlarımı alır mısın?,3,18,15,,False,False,2,214.0
+S1,ngram,True,68,Tıraş makinesini getirir misin?,4,27,9,,False,False,1,28.5
+S1,ngram,True,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,82.6
+S1,ngram,True,70,Kedimi sevmek istiyorum.,3,21,14,,False,False,2,25.8
+S1,ngram,True,71,Çöpü boşaltır mısın?,3,17,14,,False,False,2,19.9
+S1,ngram,True,72,Takvimi göreceğim yere koy.,4,23,22,,False,False,3,70.8
+S1,ngram,True,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,112.2
+S1,ngram,True,74,Bilgisayarda oyun oynamak istiyorum.,4,32,25,,False,False,3,35.6
+S1,ngram,True,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,32.3
+S1,ngram,True,76,Ağrı gece artıyor.,3,15,16,,False,False,3,225.2
+S1,ngram,True,77,Zonklayan bir ağrı var.,4,19,13,,False,False,1,31.7
+S1,ngram,True,78,Dünden beri ağrım var.,4,18,13,,False,False,2,34.5
+S1,ngram,True,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,94.0
+S1,ngram,True,80,Bu ilaçtan sonra başım dönüyor.,5,26,21,,False,False,4,87.0
+S1,ngram,True,81,İlacım bitmek üzere.,3,17,9,,False,False,1,13.6
+S1,ngram,True,82,Bu ilacın adı ne?,4,13,13,,False,False,3,29.9
+S1,ngram,True,83,Bu ilaç ne için?,4,12,10,,False,False,3,22.5
+S1,ngram,True,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,58.0
+S1,ngram,True,85,Sonuçlarımı doktora gösterdin mi?,4,29,29,,False,False,3,36.8
+S1,ngram,True,86,Kan verirken acıdı.,3,16,17,,False,False,3,27.3
+S1,ngram,True,87,Film çekilecek mi?,3,15,15,,False,False,2,11.9
+S1,ngram,True,88,Raporumu yeniletmemiz gerekiyor.,3,29,30,,False,False,3,24.4
+S1,ngram,True,89,Hastanede kalmak istemiyorum.,3,26,12,,False,False,1,218.4
+S1,ngram,True,90,Kararı ben vermek istiyorum.,4,24,17,,False,False,3,30.6
+S1,ngram,True,91,Biraz düşünmem lazım.,3,18,15,,False,False,2,15.2
+S1,ngram,True,92,Öksürmekte zorlanıyorum.,2,22,12,,False,False,1,2.1
+S1,ngram,True,93,Hıçkırık tuttu.,2,13,14,,False,False,2,8.6
+S1,ngram,True,94,Hapşırık geliyor.,2,15,16,,False,False,2,15.1
+S1,ngram,True,95,Ağzımda yara var.,3,14,13,,False,False,2,29.6
+S1,ngram,True,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,48.4
+S1,ngram,True,97,Ayaklarım şişti.,2,14,15,,False,False,2,6.1
+S1,ngram,True,98,Kaslarım seğiriyor.,2,17,18,,False,False,2,16.0
+S1,ngram,True,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,28.1
+S1,ngram,True,100,Uyuyunca geçer.,2,13,14,,False,False,2,8.9
+S1,ngram,True,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,13.8
+S1,ngram,True,102,Düşeceğim gibi hissediyorum.,3,25,15,,False,False,2,19.4
+S1,ngram,True,103,Biraz daha sağa.,3,13,14,,False,False,3,31.3
+S1,ngram,True,104,Biraz daha aşağı.,3,14,15,,False,False,3,30.6
+S1,ngram,True,105,Yatak hareket etmiyor.,3,19,14,,False,False,2,19.3
+S1,ngram,True,106,Askıyı düzgün tak.,3,15,16,,False,False,3,23.1
+S1,ngram,True,107,Askı beni sıkıyor.,3,15,16,,False,False,3,32.6
+S1,ngram,True,108,Kaldırırken korkuyorum.,2,21,22,,False,False,2,20.4
+S1,ngram,True,109,Masaya yanaşmak istiyorum.,3,23,16,,False,False,2,17.6
+S1,ngram,True,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,35.9
+S1,ngram,True,111,Kapıdan geçerken dikkat et.,4,23,23,,False,False,3,40.5
+S1,ngram,True,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,36.4
+S1,ngram,True,113,Başımı biraz öne eğer misin?,5,23,20,,False,False,4,49.3
+S1,ngram,True,114,Battaniye çok ağır.,3,16,12,,False,False,1,28.0
+S1,ngram,True,115,Kıyafetimi düzeltir misin?,3,23,20,,False,False,2,21.3
+S1,ngram,True,116,Kolyemi takar mısın?,3,17,14,,False,False,2,217.9
+S1,ngram,True,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,50.2
+S1,ngram,True,118,Göz merhemimi sürer misin?,4,22,19,,False,False,3,35.5
+S1,ngram,True,119,Dişlerimi diş ipiyle temizler misin?,5,31,28,,False,False,4,49.2
+S1,ngram,True,120,Kameranın önünde bir şey var.,5,24,19,,False,False,2,35.9
+S1,ngram,True,121,Masayı yatağın üstüne getir.,4,24,21,,False,False,3,32.9
+S1,ngram,True,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,3,91.2
+S1,ngram,True,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,86.3
+S1,ngram,True,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,37,,False,False,5,31.0
+S1,ngram,True,125,Yürüyemediğim için üzülüyorum.,3,27,28,,False,False,3,10.5
+S1,ngram,True,126,Kırgınım.,1,8,9,,False,False,1,7.0
+S1,ngram,True,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,36.1
+S1,ngram,True,128,Bazen çok yalnız hissediyorum.,4,26,16,,False,False,3,40.9
+S1,ngram,True,129,Hiçbir şey yapmak istemiyorum.,4,26,17,,False,False,3,31.8
+S1,ngram,True,130,Kafam çok karışık.,3,15,16,,False,False,3,40.3
+S1,ngram,True,131,Kendime kızıyorum.,2,16,17,,False,False,2,21.7
+S1,ngram,True,132,Sesini duymayı özledim.,3,20,15,,False,False,2,15.3
+S1,ngram,True,133,Saçımı okşar mısın?,3,16,13,,False,False,2,15.2
+S1,ngram,True,134,Kendimi suçlu hissediyorum.,3,24,14,,False,False,2,23.8
+S1,ngram,True,135,Allah'a şükür.,3,11,12,,False,False,3,18.2
+S1,ngram,True,136,Cihazla konuşabildiğim için mutluyum.,4,33,34,,False,False,4,229.7
+S1,ngram,True,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,49.0
+S1,ngram,True,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,30.2
+S1,ngram,True,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,36,,False,False,6,95.5
+S1,ngram,True,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,9.2
+S1,ngram,True,141,Askerlik anılarımı anlatayım.,3,26,27,,False,False,3,29.4
+S1,ngram,True,142,Bayram hangi gün?,3,14,13,,False,False,2,24.4
+S1,ngram,True,143,Saatler ileri mi alındı?,4,20,21,,False,False,4,40.9
+S1,ngram,True,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,66.6
+S1,ngram,True,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,31,,False,False,6,361.7
+S1,ngram,True,146,Dinlenebildin mi?,2,15,15,,False,False,1,6.9
+S1,ngram,True,147,Bir şey ister misin?,4,16,13,,False,False,3,24.5
+S1,ngram,True,148,Ocağı kapattın mı?,3,15,15,,False,False,2,22.7
+S1,ngram,True,149,Cihazın ayarları doğru mu?,4,22,18,,False,False,2,33.2
+S1,ngram,True,150,Hafta sonu kim burada?,4,18,19,,False,False,4,78.2
+S1,ngram,True,151,Benim fikrimi sordunuz mu?,4,22,22,,False,False,3,70.4
+S1,ngram,True,152,Ne yapmamı istersin?,3,17,18,,False,False,3,34.4
+S1,ngram,True,153,Ne izliyorsun?,2,12,13,,False,False,2,8.9
+S1,ngram,True,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,26.5
+S1,ngram,True,155,Bunu nereden duydun?,3,17,18,,False,False,3,39.2
+S1,ngram,True,156,Ekranı görebiliyor musun?,3,22,23,,False,False,3,31.6
+S1,ngram,True,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,92.6
+S1,ngram,True,158,Videoyu tekrar açar mısın?,4,22,16,,False,False,2,58.7
+S1,ngram,True,159,Yeni bir uygulama yükleyebilir misin?,5,32,29,,False,False,4,104.9
+S1,ngram,True,160,Ne zaman?,2,7,3,1,True,True,0,2.5
+S1,ngram,True,161,Olur mu?,2,6,6,,False,False,1,10.2
+S1,ngram,True,162,Bekler misin?,2,11,8,,False,False,1,17.3
+S1,ngram,True,163,Hoşça kal.,2,8,9,,False,False,2,31.1
+S1,ngram,True,164,Rahat uyu.,2,8,9,,False,False,2,7.0
+S1,ngram,True,165,Haklısın.,1,8,9,,False,False,1,6.7
+S1,ngram,True,166,Şimdi olmaz.,2,10,11,,False,False,2,10.1
+S1,ngram,True,167,Lütfen yavaş.,2,11,12,,False,False,2,22.1
+S1,ngram,True,168,Dert etme.,2,8,9,,False,False,2,16.5
+S1,ngram,True,169,Olur böyle şeyler.,3,15,16,,False,False,3,27.3
+S1,ngram,True,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,7.6
+S1,ngram,True,171,Allah kabul etsin.,3,15,16,,False,False,3,52.0
+S1,ngram,True,172,Ağzına sağlık.,2,12,13,,False,False,2,23.9
+S1,ngram,True,173,Buna sevindim.,2,12,13,,False,False,2,28.0
+S1,ngram,True,174,Dinliyorum.,1,10,11,,False,False,1,7.0
+S1,ngram,True,175,Ona merak etmemesini söyle.,4,23,24,,False,False,4,317.1
+S1,ngram,True,176,Telefonu sessize al.,3,17,17,,False,False,2,57.2
+S1,ngram,True,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,5,134.8
+S1,ngram,True,178,Yaşlandık artık.,2,14,11,,False,False,1,25.9
+S1,ngram,True,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,118.5
+S1,ngram,True,180,Bu da geçer.,3,9,10,,False,False,3,55.3
+S1,ngram,True,181,Suyumu her saat başı hatırlatır mısın?,6,32,29,,False,False,5,181.9
+S1,ngram,True,182,Gece uyanırsam yanımda su olsun.,5,27,24,,False,False,4,125.6
+S1,ngram,True,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,34,,False,False,6,175.2
+S1,ngram,True,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,26,,False,False,3,88.6
+S1,ngram,True,185,Markete gidersen bana yoğurt ve muz al.,7,32,32,,False,False,6,497.1
+S1,ngram,True,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,168.5
+S1,ngram,True,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,91.7
+S1,ngram,True,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,36,,False,False,4,114.6
+S1,ngram,True,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,32,,False,False,5,268.6
+S1,ngram,True,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,40,,False,False,7,624.5
+S1,ngram,True,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,36,,False,False,6,532.5
+S1,ngram,True,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,41,,False,False,7,249.0
+S1,ngram,True,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,39,,False,False,7,164.1
+S1,ngram,True,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,36,,False,False,6,257.0
+S1,ngram,True,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,34,,False,False,4,72.6
+S1,ngram,True,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,37,,False,False,7,173.4
+S1,ngram,True,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,28,,False,False,5,110.7
+S1,ngram,True,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,35,,False,False,6,135.5
+S1,ngram,True,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,45,,False,False,7,458.4
+S1,ngram,True,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,35,,False,False,4,85.6
+S1,ngram,True,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,32,,False,False,4,342.4
+S1,ngram,True,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,77.2
+S1,ngram,True,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,33,,False,False,5,430.1
+S1,ngram,True,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,50,,False,False,7,158.3
+S1,ngram,True,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,193.6
+S1,ngram,True,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,46,,False,False,6,320.3
+S1,ngram,True,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,38,,False,False,5,127.9
+S1,ngram,True,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,39,,False,False,7,143.0
+S1,ngram,True,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,397.4
+S1,ngram,True,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,39,,False,False,5,83.6
+S1,ngram,True,211,Gelirken bana gazete getirmeyi unutma.,5,33,29,,False,False,4,57.7
+S1,ngram,True,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,32,,False,False,4,59.2
+S1,ngram,True,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,36.9
+S1,ngram,True,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,64.0
+S1,ngram,True,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,57.2
+S1,ngram,True,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,36,,False,False,7,137.5
+S1,ngram,True,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,232.2
+S1,ngram,True,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,34.1
+S1,ngram,True,219,Eski mektuplarımı okumak istiyorum.,4,31,24,,False,False,3,30.0
+S1,ngram,True,220,Balıkların yemini verdin mi?,4,24,24,,False,False,3,37.2
+S1,ngram,True,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,34,,False,False,4,83.0
+S1,ngram,True,222,Evden yemek getirebilir misin?,4,26,23,,False,False,3,38.0
+S1,ngram,True,223,Ne zaman taburcu olacağımı sordun mu?,6,31,31,,False,False,5,77.1
+S1,ngram,True,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,24.4
+S1,ngram,True,225,Ağzımın içinde aft çıktı.,4,21,18,,False,False,3,34.4
+S1,ngram,True,226,Diş etlerim şişti.,3,15,16,,False,False,3,10.7
+S1,ngram,True,227,Ayak parmaklarım uyuşuyor.,3,23,17,,False,False,2,9.7
+S1,ngram,True,228,Dudağımın kenarı çatladı.,3,22,23,,False,False,3,24.5
+S1,ngram,True,229,Parmaklarımı tek tek açıp kapat.,5,27,24,,False,False,4,96.1
+S1,ngram,True,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,282.8
+S1,ngram,True,231,Ekranın açısını biraz aşağı indir.,5,29,22,,False,False,3,70.6
+S1,ngram,True,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,38,,False,False,6,107.7
+S1,ngram,True,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,37,,False,False,6,158.2
+S1,ngram,True,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,34,,False,False,5,74.5
+S1,ngram,True,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,33,,False,False,7,346.0
+S1,ngram,True,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,75.5
+S1,ngram,True,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,39,,False,False,8,239.6
+S1,ngram,True,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,16.2
+S1,ngram,True,239,Cenazeye benim yerime sen git.,5,25,26,,False,False,5,300.2
+S1,ngram,True,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,96.2
+S1,ngram,True,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,36,,False,False,5,58.0
+S1,ngram,True,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,29,,False,False,4,72.8
+S1,ngram,True,243,Barışmak istediğim biri var.,4,24,23,,False,False,3,34.4
+S1,ngram,True,244,Yaşadıklarımdan pişman değilim.,3,28,23,,False,False,2,20.8
+S1,ngram,True,245,Neşelenmek için komik bir şey izleyelim.,6,34,35,,False,False,6,90.3
+S1,ngram,True,246,Bu kadar ilgiye alışkın değilim.,5,27,22,,False,False,4,278.4
+S1,ngram,True,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,4.2
+S1,ngram,True,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,35.4
+S1,ngram,True,249,Saat kaçta güneş batıyor?,4,21,22,,False,False,4,62.5
+S1,ngram,True,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,61.1
+S1,ngram,True,251,Eniştem hastaneden çıktı mı?,4,24,20,,False,False,2,23.5
+S1,ngram,True,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,57.5
+S1,ngram,True,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,55.0
+S1,ngram,True,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,37,,False,False,7,341.8
+S1,ngram,True,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,4,53.5
+S1,ngram,True,256,"Ailen nasıl, herkes iyi mi?",5,21,19,,False,False,3,38.8
+S1,ngram,True,257,Bu akşamki sohbet çok güzeldi.,5,25,26,,False,False,5,76.6
+S1,ngram,True,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,39,,False,False,6,116.6
+S1,ngram,True,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,30,,False,False,5,123.0
+S1,ngram,True,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,253.7
+S1,ngram,True,261,"Doktor bana sorsun, sana değil.",5,25,22,,False,False,4,109.7
+S1,ngram,True,262,Bunu torunlarıma anlatmayı unutma.,4,30,26,,False,False,3,36.1
+S1,ngram,True,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,42.4
+S1,ngram,True,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,31,,False,False,5,131.1
+S1,ngram,True,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,40,,False,False,5,105.0
+S1,ngram,True,266,Kaymaz çoraplarımı giydir.,3,23,19,,False,False,2,26.4
+S1,ngram,True,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,31,,False,False,4,248.5
+S1,ngram,True,268,Yastık kılıfını değiştirir misin?,4,29,26,,False,False,3,41.9
+S1,ngram,True,269,Kollarımı battaniyenin altına sok.,4,30,31,,False,False,4,59.4
+S1,ngram,True,270,Kulaklığın sesi çok yüksek.,4,23,17,,False,False,2,51.3
+S1,ngram,True,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,31,,False,False,6,99.9
+S1,ngram,True,272,Çorbanın tuzu tam olmuş.,4,20,17,,False,False,3,29.4
+S1,ngram,True,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,4,60.0
+S1,ngram,True,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,47.6
+S1,ngram,True,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,291.3
+S1,ngram,True,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,35,,False,False,5,89.9
+S1,ngram,True,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,99.2
+S1,ngram,True,278,Grip aşısı için randevu alalım.,5,26,27,,False,False,5,98.0
+S1,ngram,True,279,Nemlendiricinin suyunu değiştir.,3,29,23,,False,False,2,47.0
+S1,ngram,True,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,44,,False,False,5,233.2
+S1,ngram,True,281,Montumun fermuarını çenemin altına kadar çek.,6,39,38,,False,False,5,515.5
+S1,ngram,True,282,Göz takip cihazını sabah ilk iş aç.,7,28,25,,False,False,4,213.6
+S1,ngram,True,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,25,,False,False,4,130.8
+S1,ngram,True,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,73.6
+S1,ngram,True,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,189.4
+S1,ngram,True,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,62.9
+S1,ngram,True,287,İçimde hiç kin yok.,4,15,14,,False,False,3,380.6
+S1,ngram,True,288,Herkesi affettim.,2,15,16,,False,False,2,20.1
+S1,ngram,True,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,113.1
+S1,ngram,True,290,Yolculuk kaç saat sürdü?,4,20,21,,False,False,4,112.7
+S1,ngram,True,291,Postacı ne getirdi?,3,16,17,,False,False,3,34.2
+S1,ngram,True,292,Vekâletname vermem gerekiyor mu?,4,28,28,,False,False,3,49.8
+S1,ngram,True,293,Hastane sırası ne zaman bize gelecek?,6,31,32,,False,False,6,176.3
+S1,ngram,True,294,Lafın arasında söylemeyi unuttum.,4,29,30,,False,False,4,58.4
+S1,ngram,True,295,Komposto istiyorum.,2,17,10,,False,False,1,22.0
+S1,ngram,True,296,Kahvaltı istiyorum.,2,17,10,,False,False,1,20.7
+S1,ngram,True,297,Sade olsun.,2,9,6,,False,False,1,15.1
+S1,ngram,True,298,Perdeyi aç.,2,9,9,,False,False,1,19.6
+S1,ngram,True,299,Telefonu şarja tak.,3,16,11,,False,False,1,27.0
+S1,ngram,True,300,Telefonu getir.,2,13,10,,False,False,1,20.2
+S1,ngram,True,301,Gazete getir.,2,11,8,,False,False,1,22.1
+S1,ngram,True,302,Acil durum.,2,9,10,,False,False,2,21.9
+S1,ngram,True,303,Kötü hissediyorum.,2,16,6,,False,False,1,22.7
+S1,ngram,True,304,Kötüyüm.,1,7,8,,False,False,1,14.9
+S1,ngram,True,305,Hiç iyi değilim.,3,13,8,,False,False,2,44.9
+S1,ngram,True,306,Sonda rahatsız ediyor.,3,19,8,,False,False,1,35.4
+S1,ngram,True,307,Beni çevir.,2,9,6,,False,False,1,18.0
+S1,ngram,True,308,Sola çevir.,2,9,6,,False,False,1,16.6
+S1,ngram,True,309,Biraz sola.,2,9,3,5,False,True,0,28.5
+S1,ngram,True,310,Elimi tut.,2,8,9,,False,False,2,15.8
+S1,ngram,True,311,Biraz kalkmak istiyorum.,3,21,14,,False,False,2,57.3
+S1,ngram,True,312,Çorabımı çıkar.,2,13,14,,False,False,2,11.3
+S1,ngram,True,313,Tırnaklarımı kes.,2,15,16,,False,False,2,31.7
+S1,ngram,True,314,Üzülme.,1,6,7,,False,False,1,1.0
+S1,ngram,True,315,Nereye gittin?,2,12,13,,False,False,2,16.9
+S1,ngram,True,316,Neden gelmedin?,2,13,14,,False,False,2,15.5
+S1,ngram,True,317,Yemek hazır mı?,3,12,12,,False,False,2,30.6
+S1,ngram,True,318,Beni anlıyor musun?,3,16,17,,False,False,3,41.8
+S1,ngram,True,319,İyi misin?,2,8,5,,False,False,1,258.5
+S1,ngram,True,320,Yanlış.,1,6,7,,False,False,1,10.3
+S1,ngram,True,321,Var.,1,3,2,1,True,True,0,1.6
+S1,ngram,True,322,Gidebilirsin.,1,12,13,,False,False,1,8.3
+S1,ngram,True,323,Sonra gel.,2,8,9,,False,False,2,24.3
+S1,ngram,True,324,İyi uykular.,2,10,11,,False,False,2,7.4
+S2,ngram,False,0,Acıktım.,1,7,8,,False,False,1,0.7
+S2,ngram,False,1,Kahve içebilir miyim?,3,18,10,,False,False,1,8.5
+S2,ngram,False,2,Ilık su istiyorum.,3,15,7,1,True,True,0,1.4
+S2,ngram,False,3,"Doydum, teşekkürler.",2,17,9,,False,False,1,3.7
+S2,ngram,False,4,Biraz daha yemek istiyorum.,4,23,9,1,True,True,0,5.9
+S2,ngram,False,5,Dışarı çıkmak istiyorum.,3,21,15,,False,False,2,3.6
+S2,ngram,False,6,Biraz temiz hava almak istiyorum.,5,28,19,,False,False,3,27.0
+S2,ngram,False,7,Bahçeye çıkmak istiyorum.,3,22,16,,False,False,2,8.0
+S2,ngram,False,8,Nefes almakta zorlanıyorum.,3,24,15,,False,False,2,3.5
+S2,ngram,False,9,Nefesim daralıyor.,2,16,17,,False,False,2,2.4
+S2,ngram,False,10,Midem bulanıyor.,2,14,15,,False,False,2,3.0
+S2,ngram,False,11,Kusacak gibiyim.,2,14,15,,False,False,2,4.3
+S2,ngram,False,12,Ateşim var gibi.,3,13,11,,False,False,1,4.0
+S2,ngram,False,13,Kulağım ağrıyor.,2,14,10,,False,False,1,3.6
+S2,ngram,False,14,Oturmak istiyorum.,2,16,5,1,True,True,0,1.0
+S2,ngram,False,15,Kolumu düzeltir misin?,3,19,7,1,True,True,0,5.6
+S2,ngram,False,16,Bacağımı biraz oynatır mısın?,4,25,23,,False,False,3,9.2
+S2,ngram,False,17,Kafamı sağa çevirir misin?,4,22,15,,False,False,2,14.8
+S2,ngram,False,18,Yüzümü kurular mısın?,3,18,16,,False,False,2,4.1
+S2,ngram,False,19,Tıraş olmak istiyorum.,3,19,13,,False,False,2,4.3
+S2,ngram,False,20,Sakalımı tıraş eder misin?,4,22,18,,False,False,2,7.2
+S2,ngram,False,21,Sakalım uzadı.,2,12,10,,False,False,1,3.7
+S2,ngram,False,22,Yatak ıslandı.,2,12,8,,False,False,1,5.9
+S2,ngram,False,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,2,5.9
+S2,ngram,False,24,Yanımda kalır mısın?,3,17,15,,False,False,2,16.6
+S2,ngram,False,25,Bana kızgın mısın?,3,15,13,,False,False,2,8.8
+S2,ngram,False,26,Kızgın mısın?,2,11,9,,False,False,1,2.6
+S2,ngram,False,27,Nereye gidiyorsun?,2,16,17,,False,False,2,3.0
+S2,ngram,False,28,Haberlerde ne var?,3,15,15,,False,False,1,5.0
+S2,ngram,False,29,Neden geç kaldın?,3,14,15,,False,False,3,26.3
+S2,ngram,False,30,Ne oldu?,2,6,5,2,False,True,0,2.2
+S2,ngram,False,31,Bir sorun mu var?,4,13,14,,False,False,,8.6
+S2,ngram,False,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,44.5
+S2,ngram,False,33,Bayramda kim gelecek?,3,18,13,,False,False,1,14.5
+S2,ngram,False,34,Hoş geldin.,2,9,10,,False,False,2,2.0
+S2,ngram,False,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,6.8
+S2,ngram,False,36,Çok güzel olmuş.,3,13,7,5,False,True,0,5.0
+S2,ngram,False,37,Çok komiksin.,2,11,12,,False,False,2,5.8
+S2,ngram,False,38,Yine gel.,2,7,8,,False,False,2,3.1
+S2,ngram,False,39,Yine bekleriz.,2,12,13,,False,False,2,2.2
+S2,ngram,False,40,Çay demlendi mi?,3,13,14,,False,False,2,6.9
+S2,ngram,False,41,Çayım soğudu.,2,11,12,,False,False,2,4.0
+S2,ngram,False,42,Çayımı tazeler misin?,3,18,16,,False,False,2,7.5
+S2,ngram,False,43,Pipet bitmiş.,2,11,12,,False,False,2,2.7
+S2,ngram,False,44,Peynir ve zeytin istiyorum.,4,23,24,,False,False,,7.3
+S2,ngram,False,45,Karpuz keser misin?,3,16,14,,False,False,2,9.1
+S2,ngram,False,46,Şekersiz olsun.,2,13,11,,False,False,1,2.6
+S2,ngram,False,47,Ellerim kurudu.,2,13,10,,False,False,1,3.6
+S2,ngram,False,48,Kulaklarımı temizler misin?,3,24,22,,False,False,2,6.2
+S2,ngram,False,49,Ojemi sürer misin?,3,15,10,,False,False,1,1.0
+S2,ngram,False,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,10.4
+S2,ngram,False,51,Tenime pudra sürer misin?,4,21,16,,False,False,2,4.5
+S2,ngram,False,52,Kaloriferi açar mısın?,3,19,15,,False,False,1,5.0
+S2,ngram,False,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,6.2
+S2,ngram,False,54,Çiçekleri sulamayı unutma.,3,23,20,,False,False,2,2.0
+S2,ngram,False,55,Çiçekleri pencerenin önüne koy.,4,27,24,,False,False,2,13.8
+S2,ngram,False,56,Yazılar çok küçük.,3,15,12,,False,False,1,6.6
+S2,ngram,False,57,Bunu kaldırır mısın?,3,17,15,,False,False,2,16.0
+S2,ngram,False,58,Yardıma ihtiyacım var.,3,19,12,,False,False,1,6.1
+S2,ngram,False,59,Ne istediğimi tahmin edebilir misin?,5,31,29,,False,False,4,28.9
+S2,ngram,False,60,Su içerken başımı tutar mısın?,5,25,20,,False,False,3,29.6
+S2,ngram,False,61,Sıcak bir çorba iyi gelir.,5,21,19,,False,False,4,24.8
+S2,ngram,False,62,Simit alır mısın?,3,14,10,,False,False,1,4.1
+S2,ngram,False,63,Kuru fasulye yemek istiyorum.,4,25,16,,False,False,2,9.7
+S2,ngram,False,64,Salata yapar mısın?,3,16,14,,False,False,2,12.7
+S2,ngram,False,65,Salatayı ince doğrar mısın?,4,23,21,,False,False,3,8.2
+S2,ngram,False,66,Çekirdeksiz üzüm istiyorum.,3,24,18,,False,False,2,3.4
+S2,ngram,False,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,7.8
+S2,ngram,False,68,Tıraş makinesini getirir misin?,4,27,12,,False,False,1,10.5
+S2,ngram,False,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,14.3
+S2,ngram,False,70,Kedimi sevmek istiyorum.,3,21,15,,False,False,2,6.5
+S2,ngram,False,71,Çöpü boşaltır mısın?,3,17,9,,False,False,1,1.4
+S2,ngram,False,72,Takvimi göreceğim yere koy.,4,23,23,,False,False,3,24.4
+S2,ngram,False,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,72.1
+S2,ngram,False,74,Bilgisayarda oyun oynamak istiyorum.,4,32,21,,False,False,2,5.3
+S2,ngram,False,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,5.7
+S2,ngram,False,76,Ağrı gece artıyor.,3,15,11,,False,False,2,12.3
+S2,ngram,False,77,Zonklayan bir ağrı var.,4,19,16,,False,False,1,5.3
+S2,ngram,False,78,Dünden beri ağrım var.,4,18,15,,False,False,2,9.4
+S2,ngram,False,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,73.8
+S2,ngram,False,80,Bu ilaçtan sonra başım dönüyor.,5,26,19,,False,False,3,45.8
+S2,ngram,False,81,İlacım bitmek üzere.,3,17,11,,False,False,1,4.2
+S2,ngram,False,82,Bu ilacın adı ne?,4,13,13,,False,False,2,9.3
+S2,ngram,False,83,Bu ilaç ne için?,4,12,13,,False,False,4,19.2
+S2,ngram,False,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,29.0
+S2,ngram,False,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,13.4
+S2,ngram,False,86,Kan verirken acıdı.,3,16,17,,False,False,3,8.7
+S2,ngram,False,87,Film çekilecek mi?,3,15,16,,False,False,2,3.0
+S2,ngram,False,88,Raporumu yeniletmemiz gerekiyor.,3,29,30,,False,False,3,13.2
+S2,ngram,False,89,Hastanede kalmak istemiyorum.,3,26,14,,False,False,1,15.3
+S2,ngram,False,90,Kararı ben vermek istiyorum.,4,24,18,,False,False,3,15.4
+S2,ngram,False,91,Biraz düşünmem lazım.,3,18,16,,False,False,2,5.5
+S2,ngram,False,92,Öksürmekte zorlanıyorum.,2,22,13,,False,False,1,0.7
+S2,ngram,False,93,Hıçkırık tuttu.,2,13,14,,False,False,2,1.2
+S2,ngram,False,94,Hapşırık geliyor.,2,15,11,,False,False,1,7.8
+S2,ngram,False,95,Ağzımda yara var.,3,14,14,,False,False,2,12.2
+S2,ngram,False,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,9.8
+S2,ngram,False,97,Ayaklarım şişti.,2,14,12,,False,False,1,1.0
+S2,ngram,False,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,4.3
+S2,ngram,False,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,6.4
+S2,ngram,False,100,Uyuyunca geçer.,2,13,14,,False,False,2,3.2
+S2,ngram,False,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,5.6
+S2,ngram,False,102,Düşeceğim gibi hissediyorum.,3,25,14,,False,False,1,2.3
+S2,ngram,False,103,Biraz daha sağa.,3,13,14,,False,False,3,6.5
+S2,ngram,False,104,Biraz daha aşağı.,3,14,7,3,False,True,0,1.6
+S2,ngram,False,105,Yatak hareket etmiyor.,3,19,15,,False,False,2,7.6
+S2,ngram,False,106,Askıyı düzgün tak.,3,15,15,,False,False,2,5.1
+S2,ngram,False,107,Askı beni sıkıyor.,3,15,11,,False,False,2,3.2
+S2,ngram,False,108,Kaldırırken korkuyorum.,2,21,14,,False,False,1,5.2
+S2,ngram,False,109,Masaya yanaşmak istiyorum.,3,23,17,,False,False,2,6.9
+S2,ngram,False,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,12.4
+S2,ngram,False,111,Kapıdan geçerken dikkat et.,4,23,24,,False,False,3,14.5
+S2,ngram,False,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,10.8
+S2,ngram,False,113,Başımı biraz öne eğer misin?,5,23,15,,False,False,1,5.8
+S2,ngram,False,114,Battaniye çok ağır.,3,16,14,,False,False,1,5.0
+S2,ngram,False,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,3.2
+S2,ngram,False,116,Kolyemi takar mısın?,3,17,15,,False,False,2,4.3
+S2,ngram,False,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,13.5
+S2,ngram,False,118,Göz merhemimi sürer misin?,4,22,17,,False,False,2,4.5
+S2,ngram,False,119,Dişlerimi diş ipiyle temizler misin?,5,31,29,,False,False,4,6.3
+S2,ngram,False,120,Kameranın önünde bir şey var.,5,24,22,,False,False,2,7.2
+S2,ngram,False,121,Masayı yatağın üstüne getir.,4,24,22,,False,False,3,14.0
+S2,ngram,False,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,2,17.4
+S2,ngram,False,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,14.5
+S2,ngram,False,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,29,,False,False,4,6.4
+S2,ngram,False,125,Yürüyemediğim için üzülüyorum.,3,27,20,,False,False,2,1.6
+S2,ngram,False,126,Kırgınım.,1,8,9,,False,False,1,1.1
+S2,ngram,False,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,5.0
+S2,ngram,False,128,Bazen çok yalnız hissediyorum.,4,26,17,,False,False,3,13.6
+S2,ngram,False,129,Hiçbir şey yapmak istemiyorum.,4,26,18,,False,False,3,11.5
+S2,ngram,False,130,Kafam çok karışık.,3,15,16,,False,False,3,14.4
+S2,ngram,False,131,Kendime kızıyorum.,2,16,17,,False,False,2,2.5
+S2,ngram,False,132,Sesini duymayı özledim.,3,20,16,,False,False,2,2.5
+S2,ngram,False,133,Saçımı okşar mısın?,3,16,14,,False,False,2,2.5
+S2,ngram,False,134,Kendimi suçlu hissediyorum.,3,24,15,,False,False,2,1.5
+S2,ngram,False,135,Allah'a şükür.,3,11,12,,False,False,3,1.1
+S2,ngram,False,136,Cihazla konuşabildiğim için mutluyum.,4,33,26,,False,False,2,5.0
+S2,ngram,False,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,10.2
+S2,ngram,False,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,12.5
+S2,ngram,False,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,23,,False,False,4,35.4
+S2,ngram,False,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,1.7
+S2,ngram,False,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,3.4
+S2,ngram,False,142,Bayram hangi gün?,3,14,11,,False,False,1,7.6
+S2,ngram,False,143,Saatler ileri mi alındı?,4,20,21,,False,False,,7.1
+S2,ngram,False,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,23.3
+S2,ngram,False,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,32,,False,False,6,38.6
+S2,ngram,False,146,Dinlenebildin mi?,2,15,16,,False,False,1,1.1
+S2,ngram,False,147,Bir şey ister misin?,4,16,14,,False,False,3,3.8
+S2,ngram,False,148,Ocağı kapattın mı?,3,15,16,,False,False,2,1.2
+S2,ngram,False,149,Cihazın ayarları doğru mu?,4,22,20,,False,False,2,4.3
+S2,ngram,False,150,Hafta sonu kim burada?,4,18,19,,False,False,4,8.3
+S2,ngram,False,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,4.9
+S2,ngram,False,152,Ne yapmamı istersin?,3,17,18,,False,False,3,9.8
+S2,ngram,False,153,Ne izliyorsun?,2,12,13,,False,False,2,1.5
+S2,ngram,False,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,7.4
+S2,ngram,False,155,Bunu nereden duydun?,3,17,18,,False,False,3,3.4
+S2,ngram,False,156,Ekranı görebiliyor musun?,3,22,20,,False,False,2,2.8
+S2,ngram,False,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,43.5
+S2,ngram,False,158,Videoyu tekrar açar mısın?,4,22,18,,False,False,2,2.2
+S2,ngram,False,159,Yeni bir uygulama yükleyebilir misin?,5,32,30,,False,False,4,6.8
+S2,ngram,False,160,Ne zaman?,2,7,5,1,True,True,0,0.7
+S2,ngram,False,161,Olur mu?,2,6,5,1,True,True,0,1.2
+S2,ngram,False,162,Bekler misin?,2,11,9,,False,False,1,1.5
+S2,ngram,False,163,Hoşça kal.,2,8,9,,False,False,2,1.9
+S2,ngram,False,164,Rahat uyu.,2,8,9,,False,False,2,1.3
+S2,ngram,False,165,Haklısın.,1,8,9,,False,False,1,1.6
+S2,ngram,False,166,Şimdi olmaz.,2,10,11,,False,False,2,1.3
+S2,ngram,False,167,Lütfen yavaş.,2,11,12,,False,False,2,0.9
+S2,ngram,False,168,Dert etme.,2,8,7,,False,False,1,2.1
+S2,ngram,False,169,Olur böyle şeyler.,3,15,16,,False,False,3,2.0
+S2,ngram,False,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,2.7
+S2,ngram,False,171,Allah kabul etsin.,3,15,16,,False,False,3,8.4
+S2,ngram,False,172,Ağzına sağlık.,2,12,13,,False,False,2,3.3
+S2,ngram,False,173,Buna sevindim.,2,12,7,,False,False,1,2.4
+S2,ngram,False,174,Dinliyorum.,1,10,11,,False,False,1,0.6
+S2,ngram,False,175,Ona merak etmemesini söyle.,4,23,21,,False,False,3,4.7
+S2,ngram,False,176,Telefonu sessize al.,3,17,18,,False,False,2,5.1
+S2,ngram,False,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,,17.3
+S2,ngram,False,178,Yaşlandık artık.,2,14,12,,False,False,1,4.0
+S2,ngram,False,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,15.1
+S2,ngram,False,180,Bu da geçer.,3,9,10,,False,False,,12.6
+S2,ngram,False,181,Suyumu her saat başı hatırlatır mısın?,6,32,30,,False,False,5,28.1
+S2,ngram,False,182,Gece uyanırsam yanımda su olsun.,5,27,28,,False,False,,17.5
+S2,ngram,False,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,36,,False,False,7,21.5
+S2,ngram,False,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,28,,False,False,3,5.5
+S2,ngram,False,185,Markete gidersen bana yoğurt ve muz al.,7,32,33,,False,False,,28.3
+S2,ngram,False,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,13.5
+S2,ngram,False,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,6.1
+S2,ngram,False,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,37,,False,False,4,5.7
+S2,ngram,False,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,34,,False,False,5,29.0
+S2,ngram,False,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,30,,False,False,4,21.3
+S2,ngram,False,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,36,,False,False,6,30.6
+S2,ngram,False,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,41,,False,False,7,56.5
+S2,ngram,False,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,39,,False,False,7,27.7
+S2,ngram,False,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,36,,False,False,6,15.5
+S2,ngram,False,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,35,,False,False,4,18.5
+S2,ngram,False,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,37,,False,False,,41.3
+S2,ngram,False,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,29,,False,False,5,13.1
+S2,ngram,False,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,36,,False,False,6,45.7
+S2,ngram,False,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,46,,False,False,7,58.2
+S2,ngram,False,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,36,,False,False,4,27.2
+S2,ngram,False,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,34,,False,False,4,32.9
+S2,ngram,False,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,10.3
+S2,ngram,False,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,37,,False,False,5,40.2
+S2,ngram,False,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,42,,False,False,5,35.4
+S2,ngram,False,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,25.3
+S2,ngram,False,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,42,,False,False,5,19.2
+S2,ngram,False,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,40,,False,False,5,42.3
+S2,ngram,False,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,39,,False,False,,23.1
+S2,ngram,False,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,33.3
+S2,ngram,False,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,40,,False,False,5,27.4
+S2,ngram,False,211,Gelirken bana gazete getirmeyi unutma.,5,33,30,,False,False,4,13.0
+S2,ngram,False,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,32,,False,False,4,14.1
+S2,ngram,False,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,6.2
+S2,ngram,False,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,14.7
+S2,ngram,False,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,7.1
+S2,ngram,False,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,33,,False,False,6,43.5
+S2,ngram,False,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,14.8
+S2,ngram,False,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,6.8
+S2,ngram,False,219,Eski mektuplarımı okumak istiyorum.,4,31,21,,False,False,2,3.7
+S2,ngram,False,220,Balıkların yemini verdin mi?,4,24,21,,False,False,2,6.4
+S2,ngram,False,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,35,,False,False,4,11.1
+S2,ngram,False,222,Evden yemek getirebilir misin?,4,26,24,,False,False,3,7.9
+S2,ngram,False,223,Ne zaman taburcu olacağımı sordun mu?,6,31,32,,False,False,5,21.8
+S2,ngram,False,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,6.3
+S2,ngram,False,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,3.5
+S2,ngram,False,226,Diş etlerim şişti.,3,15,13,,False,False,2,2.4
+S2,ngram,False,227,Ayak parmaklarım uyuşuyor.,3,23,18,,False,False,2,3.0
+S2,ngram,False,228,Dudağımın kenarı çatladı.,3,22,23,,False,False,3,4.7
+S2,ngram,False,229,Parmaklarımı tek tek açıp kapat.,5,27,25,,False,False,4,24.2
+S2,ngram,False,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,15.3
+S2,ngram,False,231,Ekranın açısını biraz aşağı indir.,5,29,21,,False,False,2,4.5
+S2,ngram,False,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,25.0
+S2,ngram,False,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,38,,False,False,6,57.0
+S2,ngram,False,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,35,,False,False,5,16.9
+S2,ngram,False,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,33,,False,False,,32.5
+S2,ngram,False,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,31.1
+S2,ngram,False,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,17,2,False,True,0,10.6
+S2,ngram,False,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,4.3
+S2,ngram,False,239,Cenazeye benim yerime sen git.,5,25,26,,False,False,5,12.8
+S2,ngram,False,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,18.6
+S2,ngram,False,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,37,,False,False,5,7.8
+S2,ngram,False,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,30,,False,False,4,13.8
+S2,ngram,False,243,Barışmak istediğim biri var.,4,24,24,,False,False,3,6.1
+S2,ngram,False,244,Yaşadıklarımdan pişman değilim.,3,28,24,,False,False,2,6.2
+S2,ngram,False,245,Neşelenmek için komik bir şey izleyelim.,6,34,26,,False,False,3,13.0
+S2,ngram,False,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,28.0
+S2,ngram,False,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,1.6
+S2,ngram,False,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,6.2
+S2,ngram,False,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,20.1
+S2,ngram,False,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,29.0
+S2,ngram,False,251,Eniştem hastaneden çıktı mı?,4,24,22,,False,False,2,3.6
+S2,ngram,False,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,5.8
+S2,ngram,False,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,18.0
+S2,ngram,False,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,37,,False,False,7,60.6
+S2,ngram,False,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,,13.5
+S2,ngram,False,256,"Ailen nasıl, herkes iyi mi?",5,21,21,,False,False,3,3.7
+S2,ngram,False,257,Bu akşamki sohbet çok güzeldi.,5,25,26,,False,False,5,17.6
+S2,ngram,False,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,39,,False,False,6,21.7
+S2,ngram,False,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,32,,False,False,5,26.6
+S2,ngram,False,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,10.9
+S2,ngram,False,261,"Doktor bana sorsun, sana değil.",5,25,23,,False,False,4,20.2
+S2,ngram,False,262,Bunu torunlarıma anlatmayı unutma.,4,30,27,,False,False,3,4.9
+S2,ngram,False,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,7.0
+S2,ngram,False,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,14.0
+S2,ngram,False,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,41,,False,False,5,26.2
+S2,ngram,False,266,Kaymaz çoraplarımı giydir.,3,23,20,,False,False,2,6.3
+S2,ngram,False,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,26,,False,False,3,11.0
+S2,ngram,False,268,Yastık kılıfını değiştirir misin?,4,29,27,,False,False,3,9.4
+S2,ngram,False,269,Kollarımı battaniyenin altına sok.,4,30,30,,False,False,3,11.4
+S2,ngram,False,270,Kulaklığın sesi çok yüksek.,4,23,19,,False,False,2,5.3
+S2,ngram,False,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,32,,False,False,6,18.4
+S2,ngram,False,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,9.1
+S2,ngram,False,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,3,6.9
+S2,ngram,False,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,15.6
+S2,ngram,False,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,234.1
+S2,ngram,False,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,35,,False,False,5,14.3
+S2,ngram,False,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,12.1
+S2,ngram,False,278,Grip aşısı için randevu alalım.,5,26,23,,False,False,4,8.4
+S2,ngram,False,279,Nemlendiricinin suyunu değiştir.,3,29,24,,False,False,2,3.2
+S2,ngram,False,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,44,,False,False,5,25.6
+S2,ngram,False,281,Montumun fermuarını çenemin altına kadar çek.,6,39,39,,False,False,5,29.7
+S2,ngram,False,282,Göz takip cihazını sabah ilk iş aç.,7,28,28,,False,False,4,19.1
+S2,ngram,False,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,28,,False,False,5,12.7
+S2,ngram,False,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,8.7
+S2,ngram,False,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,21.7
+S2,ngram,False,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,5.4
+S2,ngram,False,287,İçimde hiç kin yok.,4,15,15,,False,False,3,5.4
+S2,ngram,False,288,Herkesi affettim.,2,15,16,,False,False,2,1.1
+S2,ngram,False,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,24.0
+S2,ngram,False,290,Yolculuk kaç saat sürdü?,4,20,18,,False,False,3,13.4
+S2,ngram,False,291,Postacı ne getirdi?,3,16,17,,False,False,,8.5
+S2,ngram,False,292,Vekâletname vermem gerekiyor mu?,4,28,29,,False,False,3,9.1
+S2,ngram,False,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,29.0
+S2,ngram,False,294,Lafın arasında söylemeyi unuttum.,4,29,25,,False,False,3,3.8
+S2,ngram,False,295,Komposto istiyorum.,2,17,11,,False,False,1,2.1
+S2,ngram,False,296,Kahvaltı istiyorum.,2,17,11,,False,False,1,3.7
+S2,ngram,False,297,Sade olsun.,2,9,7,,False,False,1,2.8
+S2,ngram,False,298,Perdeyi aç.,2,9,10,,False,False,1,0.8
+S2,ngram,False,299,Telefonu şarja tak.,3,16,13,,False,False,1,5.0
+S2,ngram,False,300,Telefonu getir.,2,13,11,,False,False,1,3.6
+S2,ngram,False,301,Gazete getir.,2,11,9,,False,False,1,1.3
+S2,ngram,False,302,Acil durum.,2,9,10,,False,False,2,1.0
+S2,ngram,False,303,Kötü hissediyorum.,2,16,5,1,True,True,0,0.3
+S2,ngram,False,304,Kötüyüm.,1,7,8,,False,False,1,0.3
+S2,ngram,False,305,Hiç iyi değilim.,3,13,9,,False,False,2,2.7
+S2,ngram,False,306,Sonda rahatsız ediyor.,3,19,10,,False,False,1,2.6
+S2,ngram,False,307,Beni çevir.,2,9,5,1,True,True,0,2.0
+S2,ngram,False,308,Sola çevir.,2,9,7,,False,False,1,1.8
+S2,ngram,False,309,Biraz sola.,2,9,5,2,False,True,0,2.1
+S2,ngram,False,310,Elimi tut.,2,8,8,,False,False,1,1.2
+S2,ngram,False,311,Biraz kalkmak istiyorum.,3,21,15,,False,False,2,8.1
+S2,ngram,False,312,Çorabımı çıkar.,2,13,11,,False,False,1,1.3
+S2,ngram,False,313,Tırnaklarımı kes.,2,15,16,,False,False,2,1.1
+S2,ngram,False,314,Üzülme.,1,6,7,,False,False,1,0.3
+S2,ngram,False,315,Nereye gittin?,2,12,13,,False,False,2,1.6
+S2,ngram,False,316,Neden gelmedin?,2,13,14,,False,False,2,2.6
+S2,ngram,False,317,Yemek hazır mı?,3,12,10,,False,False,1,4.4
+S2,ngram,False,318,Beni anlıyor musun?,3,16,14,,False,False,2,3.5
+S2,ngram,False,319,İyi misin?,2,8,5,2,False,True,0,0.3
+S2,ngram,False,320,Yanlış.,1,6,7,,False,False,1,2.6
+S2,ngram,False,321,Var.,1,3,3,1,True,True,0,0.2
+S2,ngram,False,322,Gidebilirsin.,1,12,13,,False,False,1,0.8
+S2,ngram,False,323,Sonra gel.,2,8,9,,False,False,2,3.7
+S2,ngram,False,324,İyi uykular.,2,10,11,,False,False,2,0.6
+S2,ngram,True,0,Acıktım.,1,7,8,,False,False,1,0.3
+S2,ngram,True,1,Kahve içebilir miyim?,3,18,10,,False,False,1,4.4
+S2,ngram,True,2,Ilık su istiyorum.,3,15,7,1,True,True,0,0.7
+S2,ngram,True,3,"Doydum, teşekkürler.",2,17,9,,False,False,1,2.0
+S2,ngram,True,4,Biraz daha yemek istiyorum.,4,23,9,1,True,True,0,3.2
+S2,ngram,True,5,Dışarı çıkmak istiyorum.,3,21,15,,False,False,2,1.7
+S2,ngram,True,6,Biraz temiz hava almak istiyorum.,5,28,19,,False,False,3,14.2
+S2,ngram,True,7,Bahçeye çıkmak istiyorum.,3,22,16,,False,False,2,4.2
+S2,ngram,True,8,Nefes almakta zorlanıyorum.,3,24,15,,False,False,2,2.0
+S2,ngram,True,9,Nefesim daralıyor.,2,16,17,,False,False,2,1.1
+S2,ngram,True,10,Midem bulanıyor.,2,14,15,,False,False,2,1.4
+S2,ngram,True,11,Kusacak gibiyim.,2,14,15,,False,False,2,2.3
+S2,ngram,True,12,Ateşim var gibi.,3,13,11,,False,False,1,1.9
+S2,ngram,True,13,Kulağım ağrıyor.,2,14,10,,False,False,1,2.1
+S2,ngram,True,14,Oturmak istiyorum.,2,16,5,1,True,True,0,0.6
+S2,ngram,True,15,Kolumu düzeltir misin?,3,19,7,1,True,True,0,2.6
+S2,ngram,True,16,Bacağımı biraz oynatır mısın?,4,25,23,,False,False,3,4.7
+S2,ngram,True,17,Kafamı sağa çevirir misin?,4,22,15,,False,False,2,7.8
+S2,ngram,True,18,Yüzümü kurular mısın?,3,18,16,,False,False,2,2.2
+S2,ngram,True,19,Tıraş olmak istiyorum.,3,19,13,,False,False,2,2.4
+S2,ngram,True,20,Sakalımı tıraş eder misin?,4,22,18,,False,False,2,3.6
+S2,ngram,True,21,Sakalım uzadı.,2,12,10,,False,False,1,1.9
+S2,ngram,True,22,Yatak ıslandı.,2,12,8,,False,False,1,2.8
+S2,ngram,True,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,2,4.2
+S2,ngram,True,24,Yanımda kalır mısın?,3,17,15,,False,False,2,9.1
+S2,ngram,True,25,Bana kızgın mısın?,3,15,13,,False,False,2,4.4
+S2,ngram,True,26,Kızgın mısın?,2,11,9,,False,False,1,1.4
+S2,ngram,True,27,Nereye gidiyorsun?,2,16,17,,False,False,2,1.7
+S2,ngram,True,28,Haberlerde ne var?,3,15,15,,False,False,1,2.7
+S2,ngram,True,29,Neden geç kaldın?,3,14,15,,False,False,3,12.9
+S2,ngram,True,30,Ne oldu?,2,6,5,2,False,True,0,1.2
+S2,ngram,True,31,Bir sorun mu var?,4,13,14,,False,False,,4.5
+S2,ngram,True,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,29.0
+S2,ngram,True,33,Bayramda kim gelecek?,3,18,13,,False,False,1,7.5
+S2,ngram,True,34,Hoş geldin.,2,9,10,,False,False,2,1.1
+S2,ngram,True,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,3.5
+S2,ngram,True,36,Çok güzel olmuş.,3,13,7,5,False,True,0,2.5
+S2,ngram,True,37,Çok komiksin.,2,11,12,,False,False,2,3.3
+S2,ngram,True,38,Yine gel.,2,7,8,,False,False,2,1.7
+S2,ngram,True,39,Yine bekleriz.,2,12,13,,False,False,2,1.3
+S2,ngram,True,40,Çay demlendi mi?,3,13,14,,False,False,2,3.7
+S2,ngram,True,41,Çayım soğudu.,2,11,12,,False,False,2,2.2
+S2,ngram,True,42,Çayımı tazeler misin?,3,18,16,,False,False,2,4.0
+S2,ngram,True,43,Pipet bitmiş.,2,11,12,,False,False,2,1.4
+S2,ngram,True,44,Peynir ve zeytin istiyorum.,4,23,24,,False,False,,4.1
+S2,ngram,True,45,Karpuz keser misin?,3,16,14,,False,False,2,5.0
+S2,ngram,True,46,Şekersiz olsun.,2,13,11,,False,False,1,1.4
+S2,ngram,True,47,Ellerim kurudu.,2,13,10,,False,False,1,2.0
+S2,ngram,True,48,Kulaklarımı temizler misin?,3,24,22,,False,False,2,3.1
+S2,ngram,True,49,Ojemi sürer misin?,3,15,10,,False,False,1,0.6
+S2,ngram,True,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,5.8
+S2,ngram,True,51,Tenime pudra sürer misin?,4,21,16,,False,False,2,3.0
+S2,ngram,True,52,Kaloriferi açar mısın?,3,19,15,,False,False,1,3.6
+S2,ngram,True,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,3.4
+S2,ngram,True,54,Çiçekleri sulamayı unutma.,3,23,20,,False,False,2,1.2
+S2,ngram,True,55,Çiçekleri pencerenin önüne koy.,4,27,24,,False,False,2,8.6
+S2,ngram,True,56,Yazılar çok küçük.,3,15,12,,False,False,1,4.2
+S2,ngram,True,57,Bunu kaldırır mısın?,3,17,15,,False,False,2,6.6
+S2,ngram,True,58,Yardıma ihtiyacım var.,3,19,12,,False,False,1,3.3
+S2,ngram,True,59,Ne istediğimi tahmin edebilir misin?,5,31,29,,False,False,4,12.0
+S2,ngram,True,60,Su içerken başımı tutar mısın?,5,25,20,,False,False,3,12.9
+S2,ngram,True,61,Sıcak bir çorba iyi gelir.,5,21,19,,False,False,4,19.1
+S2,ngram,True,62,Simit alır mısın?,3,14,10,,False,False,1,3.5
+S2,ngram,True,63,Kuru fasulye yemek istiyorum.,4,25,16,,False,False,2,4.8
+S2,ngram,True,64,Salata yapar mısın?,3,16,14,,False,False,2,6.9
+S2,ngram,True,65,Salatayı ince doğrar mısın?,4,23,21,,False,False,3,4.6
+S2,ngram,True,66,Çekirdeksiz üzüm istiyorum.,3,24,18,,False,False,2,1.7
+S2,ngram,True,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,4.4
+S2,ngram,True,68,Tıraş makinesini getirir misin?,4,27,12,,False,False,1,5.9
+S2,ngram,True,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,8.7
+S2,ngram,True,70,Kedimi sevmek istiyorum.,3,21,15,,False,False,2,3.7
+S2,ngram,True,71,Çöpü boşaltır mısın?,3,17,9,,False,False,1,0.8
+S2,ngram,True,72,Takvimi göreceğim yere koy.,4,23,23,,False,False,3,13.1
+S2,ngram,True,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,38.8
+S2,ngram,True,74,Bilgisayarda oyun oynamak istiyorum.,4,32,21,,False,False,2,2.9
+S2,ngram,True,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,3.2
+S2,ngram,True,76,Ağrı gece artıyor.,3,15,11,,False,False,2,5.9
+S2,ngram,True,77,Zonklayan bir ağrı var.,4,19,16,,False,False,1,3.0
+S2,ngram,True,78,Dünden beri ağrım var.,4,18,15,,False,False,2,5.0
+S2,ngram,True,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,41.5
+S2,ngram,True,80,Bu ilaçtan sonra başım dönüyor.,5,26,19,,False,False,3,24.7
+S2,ngram,True,81,İlacım bitmek üzere.,3,17,11,,False,False,1,2.2
+S2,ngram,True,82,Bu ilacın adı ne?,4,13,13,,False,False,2,5.4
+S2,ngram,True,83,Bu ilaç ne için?,4,12,13,,False,False,4,10.3
+S2,ngram,True,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,15.6
+S2,ngram,True,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,7.6
+S2,ngram,True,86,Kan verirken acıdı.,3,16,17,,False,False,3,5.1
+S2,ngram,True,87,Film çekilecek mi?,3,15,16,,False,False,2,1.9
+S2,ngram,True,88,Raporumu yeniletmemiz gerekiyor.,3,29,30,,False,False,3,7.5
+S2,ngram,True,89,Hastanede kalmak istemiyorum.,3,26,14,,False,False,1,8.4
+S2,ngram,True,90,Kararı ben vermek istiyorum.,4,24,18,,False,False,3,8.8
+S2,ngram,True,91,Biraz düşünmem lazım.,3,18,16,,False,False,2,3.1
+S2,ngram,True,92,Öksürmekte zorlanıyorum.,2,22,13,,False,False,1,0.4
+S2,ngram,True,93,Hıçkırık tuttu.,2,13,14,,False,False,2,0.5
+S2,ngram,True,94,Hapşırık geliyor.,2,15,11,,False,False,1,5.0
+S2,ngram,True,95,Ağzımda yara var.,3,14,14,,False,False,2,6.8
+S2,ngram,True,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,6.7
+S2,ngram,True,97,Ayaklarım şişti.,2,14,12,,False,False,1,1.1
+S2,ngram,True,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,4.1
+S2,ngram,True,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,6.6
+S2,ngram,True,100,Uyuyunca geçer.,2,13,14,,False,False,2,3.2
+S2,ngram,True,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,4.7
+S2,ngram,True,102,Düşeceğim gibi hissediyorum.,3,25,14,,False,False,1,2.3
+S2,ngram,True,103,Biraz daha sağa.,3,13,14,,False,False,3,6.6
+S2,ngram,True,104,Biraz daha aşağı.,3,14,7,3,False,True,0,1.5
+S2,ngram,True,105,Yatak hareket etmiyor.,3,19,15,,False,False,2,7.7
+S2,ngram,True,106,Askıyı düzgün tak.,3,15,15,,False,False,2,5.2
+S2,ngram,True,107,Askı beni sıkıyor.,3,15,11,,False,False,2,3.5
+S2,ngram,True,108,Kaldırırken korkuyorum.,2,21,14,,False,False,1,9.3
+S2,ngram,True,109,Masaya yanaşmak istiyorum.,3,23,17,,False,False,2,12.6
+S2,ngram,True,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,16.6
+S2,ngram,True,111,Kapıdan geçerken dikkat et.,4,23,24,,False,False,3,10.2
+S2,ngram,True,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,9.3
+S2,ngram,True,113,Başımı biraz öne eğer misin?,5,23,15,,False,False,1,5.4
+S2,ngram,True,114,Battaniye çok ağır.,3,16,14,,False,False,1,5.1
+S2,ngram,True,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,2.8
+S2,ngram,True,116,Kolyemi takar mısın?,3,17,15,,False,False,2,4.1
+S2,ngram,True,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,13.8
+S2,ngram,True,118,Göz merhemimi sürer misin?,4,22,17,,False,False,2,4.4
+S2,ngram,True,119,Dişlerimi diş ipiyle temizler misin?,5,31,29,,False,False,4,6.5
+S2,ngram,True,120,Kameranın önünde bir şey var.,5,24,22,,False,False,2,7.4
+S2,ngram,True,121,Masayı yatağın üstüne getir.,4,24,22,,False,False,3,12.7
+S2,ngram,True,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,2,17.1
+S2,ngram,True,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,15.0
+S2,ngram,True,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,29,,False,False,4,7.5
+S2,ngram,True,125,Yürüyemediğim için üzülüyorum.,3,27,20,,False,False,2,1.8
+S2,ngram,True,126,Kırgınım.,1,8,9,,False,False,1,1.1
+S2,ngram,True,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,5.1
+S2,ngram,True,128,Bazen çok yalnız hissediyorum.,4,26,17,,False,False,3,14.2
+S2,ngram,True,129,Hiçbir şey yapmak istemiyorum.,4,26,18,,False,False,3,11.2
+S2,ngram,True,130,Kafam çok karışık.,3,15,16,,False,False,3,15.0
+S2,ngram,True,131,Kendime kızıyorum.,2,16,17,,False,False,2,2.5
+S2,ngram,True,132,Sesini duymayı özledim.,3,20,16,,False,False,2,2.6
+S2,ngram,True,133,Saçımı okşar mısın?,3,16,14,,False,False,2,2.6
+S2,ngram,True,134,Kendimi suçlu hissediyorum.,3,24,15,,False,False,2,1.6
+S2,ngram,True,135,Allah'a şükür.,3,11,12,,False,False,3,1.2
+S2,ngram,True,136,Cihazla konuşabildiğim için mutluyum.,4,33,26,,False,False,2,5.3
+S2,ngram,True,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,10.0
+S2,ngram,True,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,12.7
+S2,ngram,True,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,23,,False,False,4,37.8
+S2,ngram,True,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,1.7
+S2,ngram,True,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,3.6
+S2,ngram,True,142,Bayram hangi gün?,3,14,11,,False,False,1,7.6
+S2,ngram,True,143,Saatler ileri mi alındı?,4,20,21,,False,False,,7.5
+S2,ngram,True,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,23.9
+S2,ngram,True,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,32,,False,False,6,37.2
+S2,ngram,True,146,Dinlenebildin mi?,2,15,16,,False,False,1,1.1
+S2,ngram,True,147,Bir şey ister misin?,4,16,14,,False,False,3,3.9
+S2,ngram,True,148,Ocağı kapattın mı?,3,15,16,,False,False,2,1.4
+S2,ngram,True,149,Cihazın ayarları doğru mu?,4,22,20,,False,False,2,4.7
+S2,ngram,True,150,Hafta sonu kim burada?,4,18,19,,False,False,4,8.5
+S2,ngram,True,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,5.3
+S2,ngram,True,152,Ne yapmamı istersin?,3,17,18,,False,False,3,10.4
+S2,ngram,True,153,Ne izliyorsun?,2,12,13,,False,False,2,1.6
+S2,ngram,True,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,7.7
+S2,ngram,True,155,Bunu nereden duydun?,3,17,18,,False,False,3,3.1
+S2,ngram,True,156,Ekranı görebiliyor musun?,3,22,20,,False,False,2,3.2
+S2,ngram,True,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,25.9
+S2,ngram,True,158,Videoyu tekrar açar mısın?,4,22,18,,False,False,2,3.2
+S2,ngram,True,159,Yeni bir uygulama yükleyebilir misin?,5,32,30,,False,False,4,7.3
+S2,ngram,True,160,Ne zaman?,2,7,5,1,True,True,0,0.7
+S2,ngram,True,161,Olur mu?,2,6,5,1,True,True,0,1.3
+S2,ngram,True,162,Bekler misin?,2,11,9,,False,False,1,1.5
+S2,ngram,True,163,Hoşça kal.,2,8,9,,False,False,2,1.9
+S2,ngram,True,164,Rahat uyu.,2,8,9,,False,False,2,1.4
+S2,ngram,True,165,Haklısın.,1,8,9,,False,False,1,1.8
+S2,ngram,True,166,Şimdi olmaz.,2,10,11,,False,False,2,1.3
+S2,ngram,True,167,Lütfen yavaş.,2,11,12,,False,False,2,1.0
+S2,ngram,True,168,Dert etme.,2,8,7,,False,False,1,2.1
+S2,ngram,True,169,Olur böyle şeyler.,3,15,16,,False,False,3,1.9
+S2,ngram,True,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,2.6
+S2,ngram,True,171,Allah kabul etsin.,3,15,16,,False,False,3,8.3
+S2,ngram,True,172,Ağzına sağlık.,2,12,13,,False,False,2,3.8
+S2,ngram,True,173,Buna sevindim.,2,12,7,,False,False,1,3.0
+S2,ngram,True,174,Dinliyorum.,1,10,11,,False,False,1,1.0
+S2,ngram,True,175,Ona merak etmemesini söyle.,4,23,21,,False,False,3,6.8
+S2,ngram,True,176,Telefonu sessize al.,3,17,18,,False,False,2,6.6
+S2,ngram,True,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,,17.8
+S2,ngram,True,178,Yaşlandık artık.,2,14,12,,False,False,1,4.3
+S2,ngram,True,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,15.3
+S2,ngram,True,180,Bu da geçer.,3,9,10,,False,False,,12.3
+S2,ngram,True,181,Suyumu her saat başı hatırlatır mısın?,6,32,30,,False,False,5,29.9
+S2,ngram,True,182,Gece uyanırsam yanımda su olsun.,5,27,28,,False,False,,20.0
+S2,ngram,True,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,36,,False,False,7,21.4
+S2,ngram,True,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,28,,False,False,3,5.9
+S2,ngram,True,185,Markete gidersen bana yoğurt ve muz al.,7,32,33,,False,False,,30.9
+S2,ngram,True,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,14.6
+S2,ngram,True,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,6.0
+S2,ngram,True,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,37,,False,False,4,5.7
+S2,ngram,True,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,34,,False,False,5,30.4
+S2,ngram,True,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,30,,False,False,4,21.7
+S2,ngram,True,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,36,,False,False,6,29.2
+S2,ngram,True,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,41,,False,False,7,59.3
+S2,ngram,True,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,39,,False,False,7,27.6
+S2,ngram,True,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,36,,False,False,6,16.0
+S2,ngram,True,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,35,,False,False,4,19.0
+S2,ngram,True,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,37,,False,False,,39.1
+S2,ngram,True,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,29,,False,False,5,13.0
+S2,ngram,True,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,36,,False,False,6,45.6
+S2,ngram,True,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,46,,False,False,7,69.9
+S2,ngram,True,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,36,,False,False,4,29.6
+S2,ngram,True,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,34,,False,False,4,32.6
+S2,ngram,True,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,10.7
+S2,ngram,True,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,37,,False,False,5,41.3
+S2,ngram,True,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,42,,False,False,5,35.4
+S2,ngram,True,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,27.7
+S2,ngram,True,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,42,,False,False,5,20.7
+S2,ngram,True,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,40,,False,False,5,43.1
+S2,ngram,True,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,39,,False,False,,23.0
+S2,ngram,True,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,32.4
+S2,ngram,True,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,40,,False,False,5,26.5
+S2,ngram,True,211,Gelirken bana gazete getirmeyi unutma.,5,33,30,,False,False,4,13.0
+S2,ngram,True,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,32,,False,False,4,13.4
+S2,ngram,True,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,5.8
+S2,ngram,True,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,16.0
+S2,ngram,True,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,6.9
+S2,ngram,True,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,33,,False,False,6,32.9
+S2,ngram,True,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,14.5
+S2,ngram,True,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,6.8
+S2,ngram,True,219,Eski mektuplarımı okumak istiyorum.,4,31,21,,False,False,2,3.5
+S2,ngram,True,220,Balıkların yemini verdin mi?,4,24,21,,False,False,2,6.4
+S2,ngram,True,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,35,,False,False,4,11.2
+S2,ngram,True,222,Evden yemek getirebilir misin?,4,26,24,,False,False,3,7.8
+S2,ngram,True,223,Ne zaman taburcu olacağımı sordun mu?,6,31,32,,False,False,5,20.9
+S2,ngram,True,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,6.5
+S2,ngram,True,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,3.2
+S2,ngram,True,226,Diş etlerim şişti.,3,15,13,,False,False,2,2.4
+S2,ngram,True,227,Ayak parmaklarım uyuşuyor.,3,23,18,,False,False,2,3.1
+S2,ngram,True,228,Dudağımın kenarı çatladı.,3,22,23,,False,False,3,5.0
+S2,ngram,True,229,Parmaklarımı tek tek açıp kapat.,5,27,25,,False,False,4,26.7
+S2,ngram,True,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,15.3
+S2,ngram,True,231,Ekranın açısını biraz aşağı indir.,5,29,21,,False,False,2,4.7
+S2,ngram,True,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,24.8
+S2,ngram,True,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,38,,False,False,6,58.9
+S2,ngram,True,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,35,,False,False,5,17.0
+S2,ngram,True,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,33,,False,False,,32.2
+S2,ngram,True,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,31.7
+S2,ngram,True,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,17,2,False,True,0,12.2
+S2,ngram,True,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,4.7
+S2,ngram,True,239,Cenazeye benim yerime sen git.,5,25,26,,False,False,5,13.3
+S2,ngram,True,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,20.0
+S2,ngram,True,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,37,,False,False,5,7.8
+S2,ngram,True,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,30,,False,False,4,14.0
+S2,ngram,True,243,Barışmak istediğim biri var.,4,24,24,,False,False,3,6.8
+S2,ngram,True,244,Yaşadıklarımdan pişman değilim.,3,28,24,,False,False,2,6.5
+S2,ngram,True,245,Neşelenmek için komik bir şey izleyelim.,6,34,26,,False,False,3,13.4
+S2,ngram,True,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,29.0
+S2,ngram,True,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,1.6
+S2,ngram,True,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,5.5
+S2,ngram,True,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,20.4
+S2,ngram,True,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,28.4
+S2,ngram,True,251,Eniştem hastaneden çıktı mı?,4,24,22,,False,False,2,3.3
+S2,ngram,True,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,5.9
+S2,ngram,True,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,19.3
+S2,ngram,True,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,37,,False,False,7,78.3
+S2,ngram,True,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,,14.9
+S2,ngram,True,256,"Ailen nasıl, herkes iyi mi?",5,21,21,,False,False,3,3.8
+S2,ngram,True,257,Bu akşamki sohbet çok güzeldi.,5,25,26,,False,False,5,18.8
+S2,ngram,True,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,39,,False,False,6,23.1
+S2,ngram,True,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,32,,False,False,5,28.5
+S2,ngram,True,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,11.7
+S2,ngram,True,261,"Doktor bana sorsun, sana değil.",5,25,23,,False,False,4,22.7
+S2,ngram,True,262,Bunu torunlarıma anlatmayı unutma.,4,30,27,,False,False,3,5.9
+S2,ngram,True,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,8.1
+S2,ngram,True,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,16.0
+S2,ngram,True,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,41,,False,False,5,27.5
+S2,ngram,True,266,Kaymaz çoraplarımı giydir.,3,23,20,,False,False,2,6.2
+S2,ngram,True,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,26,,False,False,3,12.0
+S2,ngram,True,268,Yastık kılıfını değiştirir misin?,4,29,27,,False,False,3,9.0
+S2,ngram,True,269,Kollarımı battaniyenin altına sok.,4,30,30,,False,False,3,209.9
+S2,ngram,True,270,Kulaklığın sesi çok yüksek.,4,23,19,,False,False,2,5.6
+S2,ngram,True,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,32,,False,False,6,18.3
+S2,ngram,True,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,9.6
+S2,ngram,True,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,3,7.7
+S2,ngram,True,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,17.1
+S2,ngram,True,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,27.9
+S2,ngram,True,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,35,,False,False,5,15.5
+S2,ngram,True,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,13.7
+S2,ngram,True,278,Grip aşısı için randevu alalım.,5,26,23,,False,False,4,9.3
+S2,ngram,True,279,Nemlendiricinin suyunu değiştir.,3,29,24,,False,False,2,3.7
+S2,ngram,True,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,44,,False,False,5,28.0
+S2,ngram,True,281,Montumun fermuarını çenemin altına kadar çek.,6,39,39,,False,False,5,30.3
+S2,ngram,True,282,Göz takip cihazını sabah ilk iş aç.,7,28,28,,False,False,4,18.3
+S2,ngram,True,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,28,,False,False,5,12.1
+S2,ngram,True,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,8.7
+S2,ngram,True,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,21.7
+S2,ngram,True,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,5.2
+S2,ngram,True,287,İçimde hiç kin yok.,4,15,15,,False,False,3,5.2
+S2,ngram,True,288,Herkesi affettim.,2,15,16,,False,False,2,1.0
+S2,ngram,True,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,22.9
+S2,ngram,True,290,Yolculuk kaç saat sürdü?,4,20,18,,False,False,3,13.5
+S2,ngram,True,291,Postacı ne getirdi?,3,16,17,,False,False,,7.5
+S2,ngram,True,292,Vekâletname vermem gerekiyor mu?,4,28,29,,False,False,3,9.0
+S2,ngram,True,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,30.7
+S2,ngram,True,294,Lafın arasında söylemeyi unuttum.,4,29,25,,False,False,3,4.1
+S2,ngram,True,295,Komposto istiyorum.,2,17,11,,False,False,1,2.3
+S2,ngram,True,296,Kahvaltı istiyorum.,2,17,11,,False,False,1,3.8
+S2,ngram,True,297,Sade olsun.,2,9,7,,False,False,1,2.9
+S2,ngram,True,298,Perdeyi aç.,2,9,10,,False,False,1,0.9
+S2,ngram,True,299,Telefonu şarja tak.,3,16,13,,False,False,1,5.4
+S2,ngram,True,300,Telefonu getir.,2,13,11,,False,False,1,3.7
+S2,ngram,True,301,Gazete getir.,2,11,9,,False,False,1,1.5
+S2,ngram,True,302,Acil durum.,2,9,10,,False,False,2,1.2
+S2,ngram,True,303,Kötü hissediyorum.,2,16,5,1,True,True,0,0.3
+S2,ngram,True,304,Kötüyüm.,1,7,8,,False,False,1,0.3
+S2,ngram,True,305,Hiç iyi değilim.,3,13,9,,False,False,2,2.9
+S2,ngram,True,306,Sonda rahatsız ediyor.,3,19,10,,False,False,1,2.7
+S2,ngram,True,307,Beni çevir.,2,9,5,1,True,True,0,1.6
+S2,ngram,True,308,Sola çevir.,2,9,7,,False,False,1,1.6
+S2,ngram,True,309,Biraz sola.,2,9,5,2,False,True,0,1.9
+S2,ngram,True,310,Elimi tut.,2,8,8,,False,False,1,1.2
+S2,ngram,True,311,Biraz kalkmak istiyorum.,3,21,15,,False,False,2,8.0
+S2,ngram,True,312,Çorabımı çıkar.,2,13,11,,False,False,1,1.3
+S2,ngram,True,313,Tırnaklarımı kes.,2,15,16,,False,False,2,1.2
+S2,ngram,True,314,Üzülme.,1,6,7,,False,False,1,0.3
+S2,ngram,True,315,Nereye gittin?,2,12,13,,False,False,2,1.8
+S2,ngram,True,316,Neden gelmedin?,2,13,14,,False,False,2,2.9
+S2,ngram,True,317,Yemek hazır mı?,3,12,10,,False,False,1,4.1
+S2,ngram,True,318,Beni anlıyor musun?,3,16,14,,False,False,2,3.7
+S2,ngram,True,319,İyi misin?,2,8,5,2,False,True,0,0.3
+S2,ngram,True,320,Yanlış.,1,6,7,,False,False,1,2.9
+S2,ngram,True,321,Var.,1,3,3,1,True,True,0,0.2
+S2,ngram,True,322,Gidebilirsin.,1,12,13,,False,False,1,1.3
+S2,ngram,True,323,Sonra gel.,2,8,9,,False,False,2,6.1
+S2,ngram,True,324,İyi uykular.,2,10,11,,False,False,2,1.2
+S3,ngram,False,0,Acıktım.,1,7,8,,False,False,1,1.5
+S3,ngram,False,1,Kahve içebilir miyim?,3,18,10,,False,False,1,3.0
+S3,ngram,False,2,Ilık su istiyorum.,3,15,9,,False,False,1,2.4
+S3,ngram,False,3,"Doydum, teşekkürler.",2,17,9,,False,False,1,2.5
+S3,ngram,False,4,Biraz daha yemek istiyorum.,4,23,9,1,True,True,0,3.2
+S3,ngram,False,5,Dışarı çıkmak istiyorum.,3,21,15,,False,False,2,2.1
+S3,ngram,False,6,Biraz temiz hava almak istiyorum.,5,28,19,,False,False,3,5.8
+S3,ngram,False,7,Bahçeye çıkmak istiyorum.,3,22,16,,False,False,2,2.3
+S3,ngram,False,8,Nefes almakta zorlanıyorum.,3,24,15,,False,False,2,0.5
+S3,ngram,False,9,Nefesim daralıyor.,2,16,17,,False,False,2,0.6
+S3,ngram,False,10,Midem bulanıyor.,2,14,15,,False,False,2,1.0
+S3,ngram,False,11,Kusacak gibiyim.,2,14,15,,False,False,2,1.8
+S3,ngram,False,12,Ateşim var gibi.,3,13,11,,False,False,1,2.1
+S3,ngram,False,13,Kulağım ağrıyor.,2,14,10,,False,False,1,2.2
+S3,ngram,False,14,Oturmak istiyorum.,2,16,5,2,False,True,0,0.7
+S3,ngram,False,15,Kolumu düzeltir misin?,3,19,7,1,True,True,0,2.1
+S3,ngram,False,16,Bacağımı biraz oynatır mısın?,4,25,23,,False,False,3,3.1
+S3,ngram,False,17,Kafamı sağa çevirir misin?,4,22,15,,False,False,2,4.9
+S3,ngram,False,18,Yüzümü kurular mısın?,3,18,16,,False,False,2,1.6
+S3,ngram,False,19,Tıraş olmak istiyorum.,3,19,7,1,True,True,0,0.6
+S3,ngram,False,20,Sakalımı tıraş eder misin?,4,22,15,,False,False,1,2.0
+S3,ngram,False,21,Sakalım uzadı.,2,12,10,,False,False,1,1.2
+S3,ngram,False,22,Yatak ıslandı.,2,12,5,3,False,True,0,0.7
+S3,ngram,False,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,2,5.2
+S3,ngram,False,24,Yanımda kalır mısın?,3,17,15,,False,False,2,3.2
+S3,ngram,False,25,Bana kızgın mısın?,3,15,13,,False,False,2,4.6
+S3,ngram,False,26,Kızgın mısın?,2,11,9,,False,False,1,2.0
+S3,ngram,False,27,Nereye gidiyorsun?,2,16,17,,False,False,2,1.2
+S3,ngram,False,28,Haberlerde ne var?,3,15,15,,False,False,1,1.0
+S3,ngram,False,29,Neden geç kaldın?,3,14,7,4,False,True,0,1.6
+S3,ngram,False,30,Ne oldu?,2,6,5,1,True,True,0,0.4
+S3,ngram,False,31,Bir sorun mu var?,4,13,14,,False,False,,3.6
+S3,ngram,False,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,7.8
+S3,ngram,False,33,Bayramda kim gelecek?,3,18,13,,False,False,1,4.8
+S3,ngram,False,34,Hoş geldin.,2,9,5,2,False,True,0,0.4
+S3,ngram,False,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,3.7
+S3,ngram,False,36,Çok güzel olmuş.,3,13,7,1,True,True,0,0.4
+S3,ngram,False,37,Çok komiksin.,2,11,12,,False,False,2,1.8
+S3,ngram,False,38,Yine gel.,2,7,7,,False,False,1,0.5
+S3,ngram,False,39,Yine bekleriz.,2,12,13,,False,False,2,0.8
+S3,ngram,False,40,Çay demlendi mi?,3,13,14,,False,False,2,1.4
+S3,ngram,False,41,Çayım soğudu.,2,11,12,,False,False,2,0.9
+S3,ngram,False,42,Çayımı tazeler misin?,3,18,16,,False,False,2,2.2
+S3,ngram,False,43,Pipet bitmiş.,2,11,8,,False,False,1,0.3
+S3,ngram,False,44,Peynir ve zeytin istiyorum.,4,23,24,,False,False,,3.2
+S3,ngram,False,45,Karpuz keser misin?,3,16,14,,False,False,2,2.6
+S3,ngram,False,46,Şekersiz olsun.,2,13,5,1,True,True,0,0.2
+S3,ngram,False,47,Ellerim kurudu.,2,13,5,1,True,True,0,1.1
+S3,ngram,False,48,Kulaklarımı temizler misin?,3,24,16,,False,False,1,2.7
+S3,ngram,False,49,Ojemi sürer misin?,3,15,10,,False,False,1,1.7
+S3,ngram,False,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,2.3
+S3,ngram,False,51,Tenime pudra sürer misin?,4,21,16,,False,False,2,4.0
+S3,ngram,False,52,Kaloriferi açar mısın?,3,19,15,,False,False,1,2.8
+S3,ngram,False,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,1.0
+S3,ngram,False,54,Çiçekleri sulamayı unutma.,3,23,20,,False,False,2,1.3
+S3,ngram,False,55,Çiçekleri pencerenin önüne koy.,4,27,24,,False,False,2,1.4
+S3,ngram,False,56,Yazılar çok küçük.,3,15,12,,False,False,1,2.2
+S3,ngram,False,57,Bunu kaldırır mısın?,3,17,9,,False,False,1,2.4
+S3,ngram,False,58,Yardıma ihtiyacım var.,3,19,12,,False,False,1,3.5
+S3,ngram,False,59,Ne istediğimi tahmin edebilir misin?,5,31,29,,False,False,4,13.0
+S3,ngram,False,60,Su içerken başımı tutar mısın?,5,25,20,,False,False,3,13.5
+S3,ngram,False,61,Sıcak bir çorba iyi gelir.,5,21,19,,False,False,4,11.0
+S3,ngram,False,62,Simit alır mısın?,3,14,10,,False,False,1,2.0
+S3,ngram,False,63,Kuru fasulye yemek istiyorum.,4,25,16,,False,False,2,4.0
+S3,ngram,False,64,Salata yapar mısın?,3,16,11,,False,False,1,2.8
+S3,ngram,False,65,Salatayı ince doğrar mısın?,4,23,21,,False,False,3,5.5
+S3,ngram,False,66,Çekirdeksiz üzüm istiyorum.,3,24,18,,False,False,2,1.2
+S3,ngram,False,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,3.1
+S3,ngram,False,68,Tıraş makinesini getirir misin?,4,27,9,1,True,True,0,1.3
+S3,ngram,False,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,3.1
+S3,ngram,False,70,Kedimi sevmek istiyorum.,3,21,15,,False,False,2,2.8
+S3,ngram,False,71,Çöpü boşaltır mısın?,3,17,15,,False,False,2,1.7
+S3,ngram,False,72,Takvimi göreceğim yere koy.,4,23,21,,False,False,2,3.0
+S3,ngram,False,73,"Sesi kapat, sadece görüntü kalsın.",5,28,25,,False,False,4,11.5
+S3,ngram,False,74,Bilgisayarda oyun oynamak istiyorum.,4,32,21,,False,False,2,4.3
+S3,ngram,False,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,2.3
+S3,ngram,False,76,Ağrı gece artıyor.,3,15,11,,False,False,2,4.0
+S3,ngram,False,77,Zonklayan bir ağrı var.,4,19,16,,False,False,1,4.7
+S3,ngram,False,78,Dünden beri ağrım var.,4,18,15,,False,False,2,5.1
+S3,ngram,False,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,14.3
+S3,ngram,False,80,Bu ilaçtan sonra başım dönüyor.,5,26,19,,False,False,3,13.3
+S3,ngram,False,81,İlacım bitmek üzere.,3,17,11,,False,False,1,2.2
+S3,ngram,False,82,Bu ilacın adı ne?,4,13,14,,False,False,3,7.3
+S3,ngram,False,83,Bu ilaç ne için?,4,12,13,,False,False,4,5.3
+S3,ngram,False,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,6.4
+S3,ngram,False,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,6.0
+S3,ngram,False,86,Kan verirken acıdı.,3,16,17,,False,False,3,4.4
+S3,ngram,False,87,Film çekilecek mi?,3,15,16,,False,False,2,1.1
+S3,ngram,False,88,Raporumu yeniletmemiz gerekiyor.,3,29,23,,False,False,2,2.3
+S3,ngram,False,89,Hastanede kalmak istemiyorum.,3,26,14,,False,False,1,2.5
+S3,ngram,False,90,Kararı ben vermek istiyorum.,4,24,18,,False,False,3,4.8
+S3,ngram,False,91,Biraz düşünmem lazım.,3,18,16,,False,False,2,1.1
+S3,ngram,False,92,Öksürmekte zorlanıyorum.,2,22,13,,False,False,1,0.4
+S3,ngram,False,93,Hıçkırık tuttu.,2,13,14,,False,False,2,0.7
+S3,ngram,False,94,Hapşırık geliyor.,2,15,11,,False,False,1,0.9
+S3,ngram,False,95,Ağzımda yara var.,3,14,14,,False,False,2,2.5
+S3,ngram,False,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,2.7
+S3,ngram,False,97,Ayaklarım şişti.,2,14,12,,False,False,1,1.1
+S3,ngram,False,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,2.4
+S3,ngram,False,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,3.0
+S3,ngram,False,100,Uyuyunca geçer.,2,13,14,,False,False,2,0.9
+S3,ngram,False,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,0.6
+S3,ngram,False,102,Düşeceğim gibi hissediyorum.,3,25,14,,False,False,1,2.9
+S3,ngram,False,103,Biraz daha sağa.,3,13,14,,False,False,3,2.7
+S3,ngram,False,104,Biraz daha aşağı.,3,14,15,,False,False,3,4.7
+S3,ngram,False,105,Yatak hareket etmiyor.,3,19,7,4,False,True,0,1.0
+S3,ngram,False,106,Askıyı düzgün tak.,3,15,15,,False,False,2,3.6
+S3,ngram,False,107,Askı beni sıkıyor.,3,15,11,,False,False,2,4.6
+S3,ngram,False,108,Kaldırırken korkuyorum.,2,21,14,,False,False,1,3.5
+S3,ngram,False,109,Masaya yanaşmak istiyorum.,3,23,17,,False,False,2,2.6
+S3,ngram,False,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,4.6
+S3,ngram,False,111,Kapıdan geçerken dikkat et.,4,23,20,,False,False,2,3.8
+S3,ngram,False,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,5.8
+S3,ngram,False,113,Başımı biraz öne eğer misin?,5,23,15,,False,False,1,3.3
+S3,ngram,False,114,Battaniye çok ağır.,3,16,14,,False,False,1,2.2
+S3,ngram,False,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,3.1
+S3,ngram,False,116,Kolyemi takar mısın?,3,17,12,,False,False,1,2.5
+S3,ngram,False,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,6.3
+S3,ngram,False,118,Göz merhemimi sürer misin?,4,22,17,,False,False,2,4.3
+S3,ngram,False,119,Dişlerimi diş ipiyle temizler misin?,5,31,23,,False,False,3,5.2
+S3,ngram,False,120,Kameranın önünde bir şey var.,5,24,22,,False,False,2,4.3
+S3,ngram,False,121,Masayı yatağın üstüne getir.,4,24,22,,False,False,3,5.1
+S3,ngram,False,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,2,7.7
+S3,ngram,False,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,8.3
+S3,ngram,False,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,29,,False,False,4,5.6
+S3,ngram,False,125,Yürüyemediğim için üzülüyorum.,3,27,20,,False,False,2,2.4
+S3,ngram,False,126,Kırgınım.,1,8,9,,False,False,1,1.2
+S3,ngram,False,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,3.6
+S3,ngram,False,128,Bazen çok yalnız hissediyorum.,4,26,12,,False,False,1,3.2
+S3,ngram,False,129,Hiçbir şey yapmak istemiyorum.,4,26,18,,False,False,3,3.6
+S3,ngram,False,130,Kafam çok karışık.,3,15,16,,False,False,3,3.5
+S3,ngram,False,131,Kendime kızıyorum.,2,16,17,,False,False,2,2.5
+S3,ngram,False,132,Sesini duymayı özledim.,3,20,16,,False,False,2,1.5
+S3,ngram,False,133,Saçımı okşar mısın?,3,16,14,,False,False,2,1.9
+S3,ngram,False,134,Kendimi suçlu hissediyorum.,3,24,15,,False,False,2,2.1
+S3,ngram,False,135,Allah'a şükür.,3,11,12,,False,False,3,0.6
+S3,ngram,False,136,Cihazla konuşabildiğim için mutluyum.,4,33,26,,False,False,2,3.6
+S3,ngram,False,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,5.6
+S3,ngram,False,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,2.9
+S3,ngram,False,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,23,,False,False,4,14.3
+S3,ngram,False,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,0.6
+S3,ngram,False,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,4.5
+S3,ngram,False,142,Bayram hangi gün?,3,14,11,,False,False,1,4.3
+S3,ngram,False,143,Saatler ileri mi alındı?,4,20,21,,False,False,,8.1
+S3,ngram,False,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,7.5
+S3,ngram,False,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,32,,False,False,6,22.1
+S3,ngram,False,146,Dinlenebildin mi?,2,15,16,,False,False,1,1.5
+S3,ngram,False,147,Bir şey ister misin?,4,16,14,,False,False,3,3.0
+S3,ngram,False,148,Ocağı kapattın mı?,3,15,16,,False,False,2,2.4
+S3,ngram,False,149,Cihazın ayarları doğru mu?,4,22,20,,False,False,2,1.8
+S3,ngram,False,150,Hafta sonu kim burada?,4,18,19,,False,False,4,7.2
+S3,ngram,False,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,2.0
+S3,ngram,False,152,Ne yapmamı istersin?,3,17,12,,False,False,2,3.1
+S3,ngram,False,153,Ne izliyorsun?,2,12,13,,False,False,2,1.2
+S3,ngram,False,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,3.0
+S3,ngram,False,155,Bunu nereden duydun?,3,17,9,,False,False,1,1.9
+S3,ngram,False,156,Ekranı görebiliyor musun?,3,22,20,,False,False,2,2.1
+S3,ngram,False,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,7.6
+S3,ngram,False,158,Videoyu tekrar açar mısın?,4,22,18,,False,False,2,3.5
+S3,ngram,False,159,Yeni bir uygulama yükleyebilir misin?,5,32,30,,False,False,4,6.6
+S3,ngram,False,160,Ne zaman?,2,7,5,1,True,True,0,0.3
+S3,ngram,False,161,Olur mu?,2,6,5,1,True,True,0,0.4
+S3,ngram,False,162,Bekler misin?,2,11,9,,False,False,1,1.4
+S3,ngram,False,163,Hoşça kal.,2,8,8,,False,False,1,0.8
+S3,ngram,False,164,Rahat uyu.,2,8,9,,False,False,2,0.4
+S3,ngram,False,165,Haklısın.,1,8,9,,False,False,1,0.4
+S3,ngram,False,166,Şimdi olmaz.,2,10,5,1,True,True,0,0.3
+S3,ngram,False,167,Lütfen yavaş.,2,11,5,4,False,True,0,0.3
+S3,ngram,False,168,Dert etme.,2,8,7,,False,False,1,0.5
+S3,ngram,False,169,Olur böyle şeyler.,3,15,12,,False,False,2,1.2
+S3,ngram,False,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,0.8
+S3,ngram,False,171,Allah kabul etsin.,3,15,13,,False,False,2,1.0
+S3,ngram,False,172,Ağzına sağlık.,2,12,9,,False,False,1,1.4
+S3,ngram,False,173,Buna sevindim.,2,12,7,,False,False,1,2.2
+S3,ngram,False,174,Dinliyorum.,1,10,11,,False,False,1,0.7
+S3,ngram,False,175,Ona merak etmemesini söyle.,4,23,21,,False,False,3,4.2
+S3,ngram,False,176,Telefonu sessize al.,3,17,18,,False,False,2,1.4
+S3,ngram,False,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,,10.5
+S3,ngram,False,178,Yaşlandık artık.,2,14,12,,False,False,1,1.4
+S3,ngram,False,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,9.8
+S3,ngram,False,180,Bu da geçer.,3,9,10,,False,False,,5.8
+S3,ngram,False,181,Suyumu her saat başı hatırlatır mısın?,6,32,30,,False,False,5,10.2
+S3,ngram,False,182,Gece uyanırsam yanımda su olsun.,5,27,28,,False,False,,8.1
+S3,ngram,False,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,36,,False,False,,9.5
+S3,ngram,False,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,28,,False,False,3,7.2
+S3,ngram,False,185,Markete gidersen bana yoğurt ve muz al.,7,32,33,,False,False,,6.7
+S3,ngram,False,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,7.4
+S3,ngram,False,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,4.8
+S3,ngram,False,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,37,,False,False,4,6.8
+S3,ngram,False,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,34,,False,False,5,15.9
+S3,ngram,False,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,30,,False,False,4,15.7
+S3,ngram,False,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,29,,False,False,4,13.1
+S3,ngram,False,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,41,,False,False,7,15.0
+S3,ngram,False,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,32,,False,False,6,16.1
+S3,ngram,False,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,36,,False,False,6,7.7
+S3,ngram,False,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,35,,False,False,4,8.2
+S3,ngram,False,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,30,,False,False,6,13.9
+S3,ngram,False,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,29,,False,False,5,10.0
+S3,ngram,False,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,32,,False,False,4,12.3
+S3,ngram,False,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,46,,False,False,7,30.1
+S3,ngram,False,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,36,,False,False,4,11.6
+S3,ngram,False,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,34,,False,False,4,20.0
+S3,ngram,False,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,6.8
+S3,ngram,False,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,37,,False,False,5,25.6
+S3,ngram,False,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,42,,False,False,5,22.8
+S3,ngram,False,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,26.4
+S3,ngram,False,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,42,,False,False,5,9.9
+S3,ngram,False,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,30,,False,False,3,11.8
+S3,ngram,False,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,39,,False,False,,13.9
+S3,ngram,False,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,22.8
+S3,ngram,False,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,37,,False,False,4,10.6
+S3,ngram,False,211,Gelirken bana gazete getirmeyi unutma.,5,33,30,,False,False,4,7.7
+S3,ngram,False,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,27,,False,False,3,8.0
+S3,ngram,False,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,5.0
+S3,ngram,False,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,8.6
+S3,ngram,False,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,8.1
+S3,ngram,False,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,33,,False,False,6,17.8
+S3,ngram,False,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,4.5
+S3,ngram,False,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,4.5
+S3,ngram,False,219,Eski mektuplarımı okumak istiyorum.,4,31,21,,False,False,2,3.7
+S3,ngram,False,220,Balıkların yemini verdin mi?,4,24,21,,False,False,2,3.3
+S3,ngram,False,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,35,,False,False,4,7.0
+S3,ngram,False,222,Evden yemek getirebilir misin?,4,26,24,,False,False,3,5.9
+S3,ngram,False,223,Ne zaman taburcu olacağımı sordun mu?,6,31,32,,False,False,5,9.5
+S3,ngram,False,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,3.9
+S3,ngram,False,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,5.3
+S3,ngram,False,226,Diş etlerim şişti.,3,15,13,,False,False,2,2.3
+S3,ngram,False,227,Ayak parmaklarım uyuşuyor.,3,23,7,5,False,True,0,1.4
+S3,ngram,False,228,Dudağımın kenarı çatladı.,3,22,18,,False,False,2,7.2
+S3,ngram,False,229,Parmaklarımı tek tek açıp kapat.,5,27,25,,False,False,4,4.5
+S3,ngram,False,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,13.3
+S3,ngram,False,231,Ekranın açısını biraz aşağı indir.,5,29,21,,False,False,2,10.0
+S3,ngram,False,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,17.9
+S3,ngram,False,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,38,,False,False,6,17.3
+S3,ngram,False,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,32,,False,False,4,9.8
+S3,ngram,False,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,33,,False,False,,16.0
+S3,ngram,False,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,7.3
+S3,ngram,False,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,39,,False,False,8,23.6
+S3,ngram,False,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,2.1
+S3,ngram,False,239,Cenazeye benim yerime sen git.,5,25,25,,False,False,4,5.1
+S3,ngram,False,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,13.9
+S3,ngram,False,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,37,,False,False,5,6.4
+S3,ngram,False,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,30,,False,False,4,7.8
+S3,ngram,False,243,Barışmak istediğim biri var.,4,24,24,,False,False,3,4.3
+S3,ngram,False,244,Yaşadıklarımdan pişman değilim.,3,28,24,,False,False,2,3.1
+S3,ngram,False,245,Neşelenmek için komik bir şey izleyelim.,6,34,26,,False,False,3,9.1
+S3,ngram,False,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,13.0
+S3,ngram,False,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,0.9
+S3,ngram,False,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,4.1
+S3,ngram,False,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,3.3
+S3,ngram,False,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,7.0
+S3,ngram,False,251,Eniştem hastaneden çıktı mı?,4,24,22,,False,False,2,3.2
+S3,ngram,False,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,7.3
+S3,ngram,False,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,4.7
+S3,ngram,False,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,30,,False,False,6,20.6
+S3,ngram,False,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,,3.8
+S3,ngram,False,256,"Ailen nasıl, herkes iyi mi?",5,21,21,,False,False,3,2.2
+S3,ngram,False,257,Bu akşamki sohbet çok güzeldi.,5,25,20,,False,False,3,6.7
+S3,ngram,False,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,26,,False,False,2,11.3
+S3,ngram,False,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,32,,False,False,5,12.6
+S3,ngram,False,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,4.8
+S3,ngram,False,261,"Doktor bana sorsun, sana değil.",5,25,23,,False,False,4,7.3
+S3,ngram,False,262,Bunu torunlarıma anlatmayı unutma.,4,30,27,,False,False,3,5.4
+S3,ngram,False,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,7.2
+S3,ngram,False,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,15.0
+S3,ngram,False,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,41,,False,False,5,17.6
+S3,ngram,False,266,Kaymaz çoraplarımı giydir.,3,23,20,,False,False,2,4.1
+S3,ngram,False,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,26,,False,False,3,7.9
+S3,ngram,False,268,Yastık kılıfını değiştirir misin?,4,29,27,,False,False,3,6.6
+S3,ngram,False,269,Kollarımı battaniyenin altına sok.,4,30,30,,False,False,3,6.8
+S3,ngram,False,270,Kulaklığın sesi çok yüksek.,4,23,19,,False,False,2,5.1
+S3,ngram,False,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,32,,False,False,6,7.5
+S3,ngram,False,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,2.7
+S3,ngram,False,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,3,3.7
+S3,ngram,False,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,7.0
+S3,ngram,False,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,6.7
+S3,ngram,False,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,31,,False,False,4,4.2
+S3,ngram,False,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,,7.7
+S3,ngram,False,278,Grip aşısı için randevu alalım.,5,26,23,,False,False,4,7.0
+S3,ngram,False,279,Nemlendiricinin suyunu değiştir.,3,29,24,,False,False,2,2.1
+S3,ngram,False,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,44,,False,False,5,15.4
+S3,ngram,False,281,Montumun fermuarını çenemin altına kadar çek.,6,39,39,,False,False,5,11.3
+S3,ngram,False,282,Göz takip cihazını sabah ilk iş aç.,7,28,15,3,False,True,0,1.0
+S3,ngram,False,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,27,,False,False,4,10.3
+S3,ngram,False,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,5.8
+S3,ngram,False,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,6.8
+S3,ngram,False,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,4.6
+S3,ngram,False,287,İçimde hiç kin yok.,4,15,15,,False,False,3,6.1
+S3,ngram,False,288,Herkesi affettim.,2,15,16,,False,False,2,1.7
+S3,ngram,False,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,6.5
+S3,ngram,False,290,Yolculuk kaç saat sürdü?,4,20,18,,False,False,3,1.8
+S3,ngram,False,291,Postacı ne getirdi?,3,16,17,,False,False,,2.7
+S3,ngram,False,292,Vekâletname vermem gerekiyor mu?,4,28,18,,False,False,1,2.2
+S3,ngram,False,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,9.8
+S3,ngram,False,294,Lafın arasında söylemeyi unuttum.,4,29,25,,False,False,3,4.5
+S3,ngram,False,295,Komposto istiyorum.,2,17,11,,False,False,1,0.4
+S3,ngram,False,296,Kahvaltı istiyorum.,2,17,11,,False,False,1,2.1
+S3,ngram,False,297,Sade olsun.,2,9,7,,False,False,1,1.3
+S3,ngram,False,298,Perdeyi aç.,2,9,5,3,False,True,0,0.3
+S3,ngram,False,299,Telefonu şarja tak.,3,16,7,2,False,True,0,0.7
+S3,ngram,False,300,Telefonu getir.,2,13,11,,False,False,1,1.2
+S3,ngram,False,301,Gazete getir.,2,11,9,,False,False,1,1.7
+S3,ngram,False,302,Acil durum.,2,9,10,,False,False,2,0.5
+S3,ngram,False,303,Kötü hissediyorum.,2,16,5,1,True,True,0,0.2
+S3,ngram,False,304,Kötüyüm.,1,7,8,,False,False,1,1.3
+S3,ngram,False,305,Hiç iyi değilim.,3,13,9,,False,False,2,2.3
+S3,ngram,False,306,Sonda rahatsız ediyor.,3,19,10,,False,False,1,1.1
+S3,ngram,False,307,Beni çevir.,2,9,5,1,True,True,0,1.3
+S3,ngram,False,308,Sola çevir.,2,9,7,,False,False,1,1.2
+S3,ngram,False,309,Biraz sola.,2,9,5,2,False,True,0,0.7
+S3,ngram,False,310,Elimi tut.,2,8,5,2,False,True,0,0.7
+S3,ngram,False,311,Biraz kalkmak istiyorum.,3,21,15,,False,False,2,2.9
+S3,ngram,False,312,Çorabımı çıkar.,2,13,11,,False,False,1,1.1
+S3,ngram,False,313,Tırnaklarımı kes.,2,15,15,,False,False,1,0.7
+S3,ngram,False,314,Üzülme.,1,6,7,,False,False,1,0.3
+S3,ngram,False,315,Nereye gittin?,2,12,13,,False,False,2,1.0
+S3,ngram,False,316,Neden gelmedin?,2,13,14,,False,False,2,0.9
+S3,ngram,False,317,Yemek hazır mı?,3,12,7,1,True,True,0,1.4
+S3,ngram,False,318,Beni anlıyor musun?,3,16,14,,False,False,2,3.2
+S3,ngram,False,319,İyi misin?,2,8,5,2,False,True,0,0.9
+S3,ngram,False,320,Yanlış.,1,6,3,5,False,True,0,0.2
+S3,ngram,False,321,Var.,1,3,3,1,True,True,0,0.2
+S3,ngram,False,322,Gidebilirsin.,1,12,13,,False,False,1,0.9
+S3,ngram,False,323,Sonra gel.,2,8,8,,False,False,1,0.8
+S3,ngram,False,324,İyi uykular.,2,10,11,,False,False,2,0.9
+S3,ngram,True,0,Acıktım.,1,7,8,,False,False,1,0.8
+S3,ngram,True,1,Kahve içebilir miyim?,3,18,10,,False,False,1,1.6
+S3,ngram,True,2,Ilık su istiyorum.,3,15,9,,False,False,1,1.3
+S3,ngram,True,3,"Doydum, teşekkürler.",2,17,9,,False,False,1,1.3
+S3,ngram,True,4,Biraz daha yemek istiyorum.,4,23,9,1,True,True,0,2.2
+S3,ngram,True,5,Dışarı çıkmak istiyorum.,3,21,15,,False,False,2,1.8
+S3,ngram,True,6,Biraz temiz hava almak istiyorum.,5,28,19,,False,False,3,6.2
+S3,ngram,True,7,Bahçeye çıkmak istiyorum.,3,22,16,,False,False,2,2.4
+S3,ngram,True,8,Nefes almakta zorlanıyorum.,3,24,15,,False,False,2,0.5
+S3,ngram,True,9,Nefesim daralıyor.,2,16,17,,False,False,2,0.6
+S3,ngram,True,10,Midem bulanıyor.,2,14,15,,False,False,2,1.1
+S3,ngram,True,11,Kusacak gibiyim.,2,14,15,,False,False,2,1.6
+S3,ngram,True,12,Ateşim var gibi.,3,13,11,,False,False,1,2.3
+S3,ngram,True,13,Kulağım ağrıyor.,2,14,10,,False,False,1,2.3
+S3,ngram,True,14,Oturmak istiyorum.,2,16,5,2,False,True,0,0.7
+S3,ngram,True,15,Kolumu düzeltir misin?,3,19,7,1,True,True,0,1.9
+S3,ngram,True,16,Bacağımı biraz oynatır mısın?,4,25,23,,False,False,3,3.2
+S3,ngram,True,17,Kafamı sağa çevirir misin?,4,22,15,,False,False,2,5.2
+S3,ngram,True,18,Yüzümü kurular mısın?,3,18,16,,False,False,2,1.8
+S3,ngram,True,19,Tıraş olmak istiyorum.,3,19,7,1,True,True,0,0.6
+S3,ngram,True,20,Sakalımı tıraş eder misin?,4,22,15,,False,False,1,2.0
+S3,ngram,True,21,Sakalım uzadı.,2,12,10,,False,False,1,1.5
+S3,ngram,True,22,Yatak ıslandı.,2,12,5,3,False,True,0,0.8
+S3,ngram,True,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,2,5.2
+S3,ngram,True,24,Yanımda kalır mısın?,3,17,15,,False,False,2,3.6
+S3,ngram,True,25,Bana kızgın mısın?,3,15,13,,False,False,2,4.8
+S3,ngram,True,26,Kızgın mısın?,2,11,9,,False,False,1,2.0
+S3,ngram,True,27,Nereye gidiyorsun?,2,16,17,,False,False,2,1.1
+S3,ngram,True,28,Haberlerde ne var?,3,15,15,,False,False,1,1.0
+S3,ngram,True,29,Neden geç kaldın?,3,14,7,4,False,True,0,1.7
+S3,ngram,True,30,Ne oldu?,2,6,5,1,True,True,0,0.3
+S3,ngram,True,31,Bir sorun mu var?,4,13,14,,False,False,,3.4
+S3,ngram,True,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,7.8
+S3,ngram,True,33,Bayramda kim gelecek?,3,18,13,,False,False,1,4.4
+S3,ngram,True,34,Hoş geldin.,2,9,5,2,False,True,0,0.4
+S3,ngram,True,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,3.7
+S3,ngram,True,36,Çok güzel olmuş.,3,13,7,1,True,True,0,0.4
+S3,ngram,True,37,Çok komiksin.,2,11,12,,False,False,2,1.7
+S3,ngram,True,38,Yine gel.,2,7,7,,False,False,1,0.5
+S3,ngram,True,39,Yine bekleriz.,2,12,13,,False,False,2,0.9
+S3,ngram,True,40,Çay demlendi mi?,3,13,14,,False,False,2,1.3
+S3,ngram,True,41,Çayım soğudu.,2,11,12,,False,False,2,1.3
+S3,ngram,True,42,Çayımı tazeler misin?,3,18,16,,False,False,2,2.2
+S3,ngram,True,43,Pipet bitmiş.,2,11,8,,False,False,1,0.3
+S3,ngram,True,44,Peynir ve zeytin istiyorum.,4,23,24,,False,False,,3.2
+S3,ngram,True,45,Karpuz keser misin?,3,16,14,,False,False,2,2.2
+S3,ngram,True,46,Şekersiz olsun.,2,13,5,1,True,True,0,0.2
+S3,ngram,True,47,Ellerim kurudu.,2,13,5,1,True,True,0,1.1
+S3,ngram,True,48,Kulaklarımı temizler misin?,3,24,16,,False,False,1,2.7
+S3,ngram,True,49,Ojemi sürer misin?,3,15,10,,False,False,1,1.6
+S3,ngram,True,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,2.3
+S3,ngram,True,51,Tenime pudra sürer misin?,4,21,16,,False,False,2,4.6
+S3,ngram,True,52,Kaloriferi açar mısın?,3,19,15,,False,False,1,3.0
+S3,ngram,True,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,1.0
+S3,ngram,True,54,Çiçekleri sulamayı unutma.,3,23,20,,False,False,2,1.4
+S3,ngram,True,55,Çiçekleri pencerenin önüne koy.,4,27,24,,False,False,2,1.5
+S3,ngram,True,56,Yazılar çok küçük.,3,15,12,,False,False,1,2.5
+S3,ngram,True,57,Bunu kaldırır mısın?,3,17,9,,False,False,1,2.1
+S3,ngram,True,58,Yardıma ihtiyacım var.,3,19,12,,False,False,1,2.0
+S3,ngram,True,59,Ne istediğimi tahmin edebilir misin?,5,31,29,,False,False,4,7.6
+S3,ngram,True,60,Su içerken başımı tutar mısın?,5,25,20,,False,False,3,7.2
+S3,ngram,True,61,Sıcak bir çorba iyi gelir.,5,21,19,,False,False,4,8.1
+S3,ngram,True,62,Simit alır mısın?,3,14,10,,False,False,1,1.8
+S3,ngram,True,63,Kuru fasulye yemek istiyorum.,4,25,16,,False,False,2,4.0
+S3,ngram,True,64,Salata yapar mısın?,3,16,11,,False,False,1,2.9
+S3,ngram,True,65,Salatayı ince doğrar mısın?,4,23,21,,False,False,3,5.8
+S3,ngram,True,66,Çekirdeksiz üzüm istiyorum.,3,24,18,,False,False,2,1.6
+S3,ngram,True,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,4.1
+S3,ngram,True,68,Tıraş makinesini getirir misin?,4,27,9,1,True,True,0,1.5
+S3,ngram,True,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,3.2
+S3,ngram,True,70,Kedimi sevmek istiyorum.,3,21,15,,False,False,2,3.0
+S3,ngram,True,71,Çöpü boşaltır mısın?,3,17,15,,False,False,2,2.1
+S3,ngram,True,72,Takvimi göreceğim yere koy.,4,23,21,,False,False,2,3.0
+S3,ngram,True,73,"Sesi kapat, sadece görüntü kalsın.",5,28,25,,False,False,4,12.1
+S3,ngram,True,74,Bilgisayarda oyun oynamak istiyorum.,4,32,21,,False,False,2,4.2
+S3,ngram,True,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,2.1
+S3,ngram,True,76,Ağrı gece artıyor.,3,15,11,,False,False,2,4.4
+S3,ngram,True,77,Zonklayan bir ağrı var.,4,19,16,,False,False,1,4.3
+S3,ngram,True,78,Dünden beri ağrım var.,4,18,15,,False,False,2,4.8
+S3,ngram,True,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,13.9
+S3,ngram,True,80,Bu ilaçtan sonra başım dönüyor.,5,26,19,,False,False,3,12.2
+S3,ngram,True,81,İlacım bitmek üzere.,3,17,11,,False,False,1,1.9
+S3,ngram,True,82,Bu ilacın adı ne?,4,13,14,,False,False,3,7.6
+S3,ngram,True,83,Bu ilaç ne için?,4,12,13,,False,False,4,5.3
+S3,ngram,True,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,6.6
+S3,ngram,True,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,5.8
+S3,ngram,True,86,Kan verirken acıdı.,3,16,17,,False,False,3,4.4
+S3,ngram,True,87,Film çekilecek mi?,3,15,16,,False,False,2,1.1
+S3,ngram,True,88,Raporumu yeniletmemiz gerekiyor.,3,29,23,,False,False,2,2.3
+S3,ngram,True,89,Hastanede kalmak istemiyorum.,3,26,14,,False,False,1,2.4
+S3,ngram,True,90,Kararı ben vermek istiyorum.,4,24,18,,False,False,3,5.1
+S3,ngram,True,91,Biraz düşünmem lazım.,3,18,16,,False,False,2,1.2
+S3,ngram,True,92,Öksürmekte zorlanıyorum.,2,22,13,,False,False,1,0.4
+S3,ngram,True,93,Hıçkırık tuttu.,2,13,14,,False,False,2,0.7
+S3,ngram,True,94,Hapşırık geliyor.,2,15,11,,False,False,1,0.9
+S3,ngram,True,95,Ağzımda yara var.,3,14,14,,False,False,2,2.5
+S3,ngram,True,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,2.8
+S3,ngram,True,97,Ayaklarım şişti.,2,14,12,,False,False,1,1.1
+S3,ngram,True,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,2.3
+S3,ngram,True,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,3.3
+S3,ngram,True,100,Uyuyunca geçer.,2,13,14,,False,False,2,1.0
+S3,ngram,True,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,0.5
+S3,ngram,True,102,Düşeceğim gibi hissediyorum.,3,25,14,,False,False,1,2.8
+S3,ngram,True,103,Biraz daha sağa.,3,13,14,,False,False,3,2.7
+S3,ngram,True,104,Biraz daha aşağı.,3,14,15,,False,False,3,4.5
+S3,ngram,True,105,Yatak hareket etmiyor.,3,19,7,4,False,True,0,1.1
+S3,ngram,True,106,Askıyı düzgün tak.,3,15,15,,False,False,2,3.0
+S3,ngram,True,107,Askı beni sıkıyor.,3,15,11,,False,False,2,4.7
+S3,ngram,True,108,Kaldırırken korkuyorum.,2,21,14,,False,False,1,3.4
+S3,ngram,True,109,Masaya yanaşmak istiyorum.,3,23,17,,False,False,2,2.6
+S3,ngram,True,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,4.2
+S3,ngram,True,111,Kapıdan geçerken dikkat et.,4,23,20,,False,False,2,3.7
+S3,ngram,True,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,5.8
+S3,ngram,True,113,Başımı biraz öne eğer misin?,5,23,15,,False,False,1,3.2
+S3,ngram,True,114,Battaniye çok ağır.,3,16,14,,False,False,1,2.1
+S3,ngram,True,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,3.0
+S3,ngram,True,116,Kolyemi takar mısın?,3,17,12,,False,False,1,2.2
+S3,ngram,True,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,6.0
+S3,ngram,True,118,Göz merhemimi sürer misin?,4,22,17,,False,False,2,4.4
+S3,ngram,True,119,Dişlerimi diş ipiyle temizler misin?,5,31,23,,False,False,3,5.0
+S3,ngram,True,120,Kameranın önünde bir şey var.,5,24,22,,False,False,2,3.8
+S3,ngram,True,121,Masayı yatağın üstüne getir.,4,24,22,,False,False,3,4.6
+S3,ngram,True,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,2,7.4
+S3,ngram,True,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,7.2
+S3,ngram,True,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,29,,False,False,4,5.2
+S3,ngram,True,125,Yürüyemediğim için üzülüyorum.,3,27,20,,False,False,2,2.4
+S3,ngram,True,126,Kırgınım.,1,8,9,,False,False,1,1.3
+S3,ngram,True,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,3.5
+S3,ngram,True,128,Bazen çok yalnız hissediyorum.,4,26,12,,False,False,1,3.1
+S3,ngram,True,129,Hiçbir şey yapmak istemiyorum.,4,26,18,,False,False,3,3.8
+S3,ngram,True,130,Kafam çok karışık.,3,15,16,,False,False,3,3.1
+S3,ngram,True,131,Kendime kızıyorum.,2,16,17,,False,False,2,2.6
+S3,ngram,True,132,Sesini duymayı özledim.,3,20,16,,False,False,2,1.5
+S3,ngram,True,133,Saçımı okşar mısın?,3,16,14,,False,False,2,2.0
+S3,ngram,True,134,Kendimi suçlu hissediyorum.,3,24,15,,False,False,2,1.9
+S3,ngram,True,135,Allah'a şükür.,3,11,12,,False,False,3,0.5
+S3,ngram,True,136,Cihazla konuşabildiğim için mutluyum.,4,33,26,,False,False,2,3.5
+S3,ngram,True,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,5.3
+S3,ngram,True,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,3.1
+S3,ngram,True,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,23,,False,False,4,23.9
+S3,ngram,True,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,1.0
+S3,ngram,True,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,7.9
+S3,ngram,True,142,Bayram hangi gün?,3,14,11,,False,False,1,6.4
+S3,ngram,True,143,Saatler ileri mi alındı?,4,20,21,,False,False,,8.6
+S3,ngram,True,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,7.1
+S3,ngram,True,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,32,,False,False,6,18.1
+S3,ngram,True,146,Dinlenebildin mi?,2,15,16,,False,False,1,1.3
+S3,ngram,True,147,Bir şey ister misin?,4,16,14,,False,False,3,2.9
+S3,ngram,True,148,Ocağı kapattın mı?,3,15,16,,False,False,2,2.6
+S3,ngram,True,149,Cihazın ayarları doğru mu?,4,22,20,,False,False,2,2.0
+S3,ngram,True,150,Hafta sonu kim burada?,4,18,19,,False,False,4,7.0
+S3,ngram,True,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,2.1
+S3,ngram,True,152,Ne yapmamı istersin?,3,17,12,,False,False,2,3.3
+S3,ngram,True,153,Ne izliyorsun?,2,12,13,,False,False,2,1.3
+S3,ngram,True,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,3.0
+S3,ngram,True,155,Bunu nereden duydun?,3,17,9,,False,False,1,2.2
+S3,ngram,True,156,Ekranı görebiliyor musun?,3,22,20,,False,False,2,1.9
+S3,ngram,True,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,8.0
+S3,ngram,True,158,Videoyu tekrar açar mısın?,4,22,18,,False,False,2,3.6
+S3,ngram,True,159,Yeni bir uygulama yükleyebilir misin?,5,32,30,,False,False,4,7.0
+S3,ngram,True,160,Ne zaman?,2,7,5,1,True,True,0,0.3
+S3,ngram,True,161,Olur mu?,2,6,5,1,True,True,0,0.4
+S3,ngram,True,162,Bekler misin?,2,11,9,,False,False,1,1.3
+S3,ngram,True,163,Hoşça kal.,2,8,8,,False,False,1,0.8
+S3,ngram,True,164,Rahat uyu.,2,8,9,,False,False,2,0.4
+S3,ngram,True,165,Haklısın.,1,8,9,,False,False,1,0.4
+S3,ngram,True,166,Şimdi olmaz.,2,10,5,1,True,True,0,0.3
+S3,ngram,True,167,Lütfen yavaş.,2,11,5,4,False,True,0,0.3
+S3,ngram,True,168,Dert etme.,2,8,7,,False,False,1,0.5
+S3,ngram,True,169,Olur böyle şeyler.,3,15,12,,False,False,2,1.1
+S3,ngram,True,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,0.9
+S3,ngram,True,171,Allah kabul etsin.,3,15,13,,False,False,2,1.0
+S3,ngram,True,172,Ağzına sağlık.,2,12,9,,False,False,1,1.4
+S3,ngram,True,173,Buna sevindim.,2,12,7,,False,False,1,2.3
+S3,ngram,True,174,Dinliyorum.,1,10,11,,False,False,1,0.8
+S3,ngram,True,175,Ona merak etmemesini söyle.,4,23,21,,False,False,3,4.4
+S3,ngram,True,176,Telefonu sessize al.,3,17,18,,False,False,2,1.3
+S3,ngram,True,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,,10.8
+S3,ngram,True,178,Yaşlandık artık.,2,14,12,,False,False,1,1.5
+S3,ngram,True,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,9.6
+S3,ngram,True,180,Bu da geçer.,3,9,10,,False,False,,5.6
+S3,ngram,True,181,Suyumu her saat başı hatırlatır mısın?,6,32,30,,False,False,5,7.6
+S3,ngram,True,182,Gece uyanırsam yanımda su olsun.,5,27,28,,False,False,,7.4
+S3,ngram,True,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,36,,False,False,,8.8
+S3,ngram,True,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,28,,False,False,3,6.9
+S3,ngram,True,185,Markete gidersen bana yoğurt ve muz al.,7,32,33,,False,False,,6.0
+S3,ngram,True,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,7.5
+S3,ngram,True,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,4.9
+S3,ngram,True,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,37,,False,False,4,6.7
+S3,ngram,True,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,34,,False,False,5,15.7
+S3,ngram,True,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,30,,False,False,4,15.9
+S3,ngram,True,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,29,,False,False,4,12.4
+S3,ngram,True,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,41,,False,False,7,16.1
+S3,ngram,True,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,32,,False,False,6,15.5
+S3,ngram,True,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,36,,False,False,6,9.8
+S3,ngram,True,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,35,,False,False,4,10.5
+S3,ngram,True,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,30,,False,False,6,14.0
+S3,ngram,True,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,29,,False,False,5,9.5
+S3,ngram,True,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,32,,False,False,4,12.0
+S3,ngram,True,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,46,,False,False,7,29.0
+S3,ngram,True,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,36,,False,False,4,10.6
+S3,ngram,True,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,34,,False,False,4,19.8
+S3,ngram,True,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,6.4
+S3,ngram,True,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,37,,False,False,5,25.1
+S3,ngram,True,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,42,,False,False,5,22.6
+S3,ngram,True,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,26.5
+S3,ngram,True,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,42,,False,False,5,10.5
+S3,ngram,True,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,30,,False,False,3,11.4
+S3,ngram,True,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,39,,False,False,,13.4
+S3,ngram,True,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,22.4
+S3,ngram,True,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,37,,False,False,4,10.7
+S3,ngram,True,211,Gelirken bana gazete getirmeyi unutma.,5,33,30,,False,False,4,7.6
+S3,ngram,True,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,27,,False,False,3,8.0
+S3,ngram,True,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,5.4
+S3,ngram,True,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,8.9
+S3,ngram,True,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,7.9
+S3,ngram,True,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,33,,False,False,6,21.2
+S3,ngram,True,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,7.1
+S3,ngram,True,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,4.5
+S3,ngram,True,219,Eski mektuplarımı okumak istiyorum.,4,31,21,,False,False,2,3.8
+S3,ngram,True,220,Balıkların yemini verdin mi?,4,24,21,,False,False,2,3.5
+S3,ngram,True,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,35,,False,False,4,6.6
+S3,ngram,True,222,Evden yemek getirebilir misin?,4,26,24,,False,False,3,6.0
+S3,ngram,True,223,Ne zaman taburcu olacağımı sordun mu?,6,31,32,,False,False,5,8.8
+S3,ngram,True,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,3.6
+S3,ngram,True,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,3.7
+S3,ngram,True,226,Diş etlerim şişti.,3,15,13,,False,False,2,1.2
+S3,ngram,True,227,Ayak parmaklarım uyuşuyor.,3,23,7,5,False,True,0,0.8
+S3,ngram,True,228,Dudağımın kenarı çatladı.,3,22,18,,False,False,2,4.3
+S3,ngram,True,229,Parmaklarımı tek tek açıp kapat.,5,27,25,,False,False,4,2.2
+S3,ngram,True,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,7.0
+S3,ngram,True,231,Ekranın açısını biraz aşağı indir.,5,29,21,,False,False,2,10.3
+S3,ngram,True,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,18.7
+S3,ngram,True,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,38,,False,False,6,17.2
+S3,ngram,True,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,32,,False,False,4,9.6
+S3,ngram,True,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,33,,False,False,,15.5
+S3,ngram,True,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,7.6
+S3,ngram,True,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,39,,False,False,8,24.2
+S3,ngram,True,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,2.2
+S3,ngram,True,239,Cenazeye benim yerime sen git.,5,25,25,,False,False,4,5.1
+S3,ngram,True,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,14.1
+S3,ngram,True,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,37,,False,False,5,6.2
+S3,ngram,True,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,30,,False,False,4,7.8
+S3,ngram,True,243,Barışmak istediğim biri var.,4,24,24,,False,False,3,4.7
+S3,ngram,True,244,Yaşadıklarımdan pişman değilim.,3,28,24,,False,False,2,3.1
+S3,ngram,True,245,Neşelenmek için komik bir şey izleyelim.,6,34,26,,False,False,3,8.5
+S3,ngram,True,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,12.9
+S3,ngram,True,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,1.0
+S3,ngram,True,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,4.4
+S3,ngram,True,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,3.2
+S3,ngram,True,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,7.3
+S3,ngram,True,251,Eniştem hastaneden çıktı mı?,4,24,22,,False,False,2,3.4
+S3,ngram,True,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,7.4
+S3,ngram,True,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,4.6
+S3,ngram,True,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,30,,False,False,6,19.1
+S3,ngram,True,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,,3.5
+S3,ngram,True,256,"Ailen nasıl, herkes iyi mi?",5,21,21,,False,False,3,2.3
+S3,ngram,True,257,Bu akşamki sohbet çok güzeldi.,5,25,20,,False,False,3,6.8
+S3,ngram,True,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,26,,False,False,2,11.1
+S3,ngram,True,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,32,,False,False,5,11.9
+S3,ngram,True,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,4.7
+S3,ngram,True,261,"Doktor bana sorsun, sana değil.",5,25,23,,False,False,4,7.3
+S3,ngram,True,262,Bunu torunlarıma anlatmayı unutma.,4,30,27,,False,False,3,6.4
+S3,ngram,True,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,7.6
+S3,ngram,True,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,16.5
+S3,ngram,True,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,41,,False,False,5,24.5
+S3,ngram,True,266,Kaymaz çoraplarımı giydir.,3,23,20,,False,False,2,5.7
+S3,ngram,True,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,26,,False,False,3,10.1
+S3,ngram,True,268,Yastık kılıfını değiştirir misin?,4,29,27,,False,False,3,7.0
+S3,ngram,True,269,Kollarımı battaniyenin altına sok.,4,30,30,,False,False,3,6.5
+S3,ngram,True,270,Kulaklığın sesi çok yüksek.,4,23,19,,False,False,2,5.2
+S3,ngram,True,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,32,,False,False,6,7.4
+S3,ngram,True,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,2.5
+S3,ngram,True,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,3,3.9
+S3,ngram,True,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,7.3
+S3,ngram,True,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,7.4
+S3,ngram,True,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,31,,False,False,4,4.1
+S3,ngram,True,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,,8.0
+S3,ngram,True,278,Grip aşısı için randevu alalım.,5,26,23,,False,False,4,7.0
+S3,ngram,True,279,Nemlendiricinin suyunu değiştir.,3,29,24,,False,False,2,2.2
+S3,ngram,True,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,44,,False,False,5,16.2
+S3,ngram,True,281,Montumun fermuarını çenemin altına kadar çek.,6,39,39,,False,False,5,11.1
+S3,ngram,True,282,Göz takip cihazını sabah ilk iş aç.,7,28,15,3,False,True,0,1.0
+S3,ngram,True,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,27,,False,False,4,8.0
+S3,ngram,True,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,5.8
+S3,ngram,True,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,6.4
+S3,ngram,True,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,3.5
+S3,ngram,True,287,İçimde hiç kin yok.,4,15,15,,False,False,3,5.9
+S3,ngram,True,288,Herkesi affettim.,2,15,16,,False,False,2,1.7
+S3,ngram,True,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,6.4
+S3,ngram,True,290,Yolculuk kaç saat sürdü?,4,20,18,,False,False,3,1.8
+S3,ngram,True,291,Postacı ne getirdi?,3,16,17,,False,False,,2.5
+S3,ngram,True,292,Vekâletname vermem gerekiyor mu?,4,28,18,,False,False,1,2.3
+S3,ngram,True,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,9.6
+S3,ngram,True,294,Lafın arasında söylemeyi unuttum.,4,29,25,,False,False,3,4.6
+S3,ngram,True,295,Komposto istiyorum.,2,17,11,,False,False,1,0.5
+S3,ngram,True,296,Kahvaltı istiyorum.,2,17,11,,False,False,1,1.9
+S3,ngram,True,297,Sade olsun.,2,9,7,,False,False,1,1.2
+S3,ngram,True,298,Perdeyi aç.,2,9,5,3,False,True,0,0.3
+S3,ngram,True,299,Telefonu şarja tak.,3,16,7,2,False,True,0,1.0
+S3,ngram,True,300,Telefonu getir.,2,13,11,,False,False,1,2.3
+S3,ngram,True,301,Gazete getir.,2,11,9,,False,False,1,3.3
+S3,ngram,True,302,Acil durum.,2,9,10,,False,False,2,1.1
+S3,ngram,True,303,Kötü hissediyorum.,2,16,5,1,True,True,0,0.4
+S3,ngram,True,304,Kötüyüm.,1,7,8,,False,False,1,2.1
+S3,ngram,True,305,Hiç iyi değilim.,3,13,9,,False,False,2,6.0
+S3,ngram,True,306,Sonda rahatsız ediyor.,3,19,10,,False,False,1,1.9
+S3,ngram,True,307,Beni çevir.,2,9,5,1,True,True,0,2.2
+S3,ngram,True,308,Sola çevir.,2,9,7,,False,False,1,2.7
+S3,ngram,True,309,Biraz sola.,2,9,5,2,False,True,0,1.3
+S3,ngram,True,310,Elimi tut.,2,8,5,2,False,True,0,1.2
+S3,ngram,True,311,Biraz kalkmak istiyorum.,3,21,15,,False,False,2,4.8
+S3,ngram,True,312,Çorabımı çıkar.,2,13,11,,False,False,1,2.0
+S3,ngram,True,313,Tırnaklarımı kes.,2,15,15,,False,False,1,1.4
+S3,ngram,True,314,Üzülme.,1,6,7,,False,False,1,0.6
+S3,ngram,True,315,Nereye gittin?,2,12,13,,False,False,2,2.6
+S3,ngram,True,316,Neden gelmedin?,2,13,14,,False,False,2,1.9
+S3,ngram,True,317,Yemek hazır mı?,3,12,7,1,True,True,0,2.3
+S3,ngram,True,318,Beni anlıyor musun?,3,16,14,,False,False,2,5.4
+S3,ngram,True,319,İyi misin?,2,8,5,2,False,True,0,1.4
+S3,ngram,True,320,Yanlış.,1,6,3,5,False,True,0,0.5
+S3,ngram,True,321,Var.,1,3,3,1,True,True,0,0.4
+S3,ngram,True,322,Gidebilirsin.,1,12,13,,False,False,1,1.7
+S3,ngram,True,323,Sonra gel.,2,8,8,,False,False,1,1.3
+S3,ngram,True,324,İyi uykular.,2,10,11,,False,False,2,0.9
+S4,ngram,False,0,Acıktım.,1,7,8,,False,False,1,12.7
+S4,ngram,False,1,Kahve içebilir miyim?,3,18,17,,False,False,2,234.9
+S4,ngram,False,2,Ilık su istiyorum.,3,15,9,,False,False,1,68.9
+S4,ngram,False,3,"Doydum, teşekkürler.",2,17,6,1,True,True,0,119.8
+S4,ngram,False,4,Biraz daha yemek istiyorum.,4,23,7,1,True,True,0,144.7
+S4,ngram,False,5,Dışarı çıkmak istiyorum.,3,21,16,,False,False,2,207.5
+S4,ngram,False,6,Biraz temiz hava almak istiyorum.,5,28,23,,False,False,4,894.1
+S4,ngram,False,7,Bahçeye çıkmak istiyorum.,3,22,17,,False,False,2,159.1
+S4,ngram,False,8,Nefes almakta zorlanıyorum.,3,24,16,,False,False,2,326.1
+S4,ngram,False,9,Nefesim daralıyor.,2,16,17,,False,False,2,98.7
+S4,ngram,False,10,Midem bulanıyor.,2,14,15,,False,False,2,40.3
+S4,ngram,False,11,Kusacak gibiyim.,2,14,15,,False,False,2,89.0
+S4,ngram,False,12,Ateşim var gibi.,3,13,9,,False,False,1,137.4
+S4,ngram,False,13,Kulağım ağrıyor.,2,14,10,,False,False,1,64.5
+S4,ngram,False,14,Oturmak istiyorum.,2,16,11,,False,False,1,75.7
+S4,ngram,False,15,Kolumu düzeltir misin?,3,19,11,,False,False,1,403.9
+S4,ngram,False,16,Bacağımı biraz oynatır mısın?,4,25,24,,False,False,3,499.2
+S4,ngram,False,17,Kafamı sağa çevirir misin?,4,22,15,,False,False,2,502.7
+S4,ngram,False,18,Yüzümü kurular mısın?,3,18,17,,False,False,2,276.5
+S4,ngram,False,19,Tıraş olmak istiyorum.,3,19,14,,False,False,2,93.1
+S4,ngram,False,20,Sakalımı tıraş eder misin?,4,22,18,,False,False,2,276.2
+S4,ngram,False,21,Sakalım uzadı.,2,12,10,,False,False,1,47.9
+S4,ngram,False,22,Yatak ıslandı.,2,12,8,,False,False,1,44.1
+S4,ngram,False,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,2,175.4
+S4,ngram,False,24,Yanımda kalır mısın?,3,17,16,,False,False,2,88.1
+S4,ngram,False,25,Bana kızgın mısın?,3,15,14,,False,False,2,159.0
+S4,ngram,False,26,Kızgın mısın?,2,11,10,,False,False,1,46.2
+S4,ngram,False,27,Nereye gidiyorsun?,2,16,10,,False,False,1,58.6
+S4,ngram,False,28,Haberlerde ne var?,3,15,13,,False,False,1,94.5
+S4,ngram,False,29,Neden geç kaldın?,3,14,12,,False,False,2,407.4
+S4,ngram,False,30,Ne oldu?,2,6,4,1,True,True,0,39.8
+S4,ngram,False,31,Bir sorun mu var?,4,13,12,,False,False,3,341.8
+S4,ngram,False,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,491.0
+S4,ngram,False,33,Bayramda kim gelecek?,3,18,12,,False,False,1,136.3
+S4,ngram,False,34,Hoş geldin.,2,9,7,,False,False,1,47.8
+S4,ngram,False,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,96.5
+S4,ngram,False,36,Çok güzel olmuş.,3,13,5,2,False,True,0,53.3
+S4,ngram,False,37,Çok komiksin.,2,11,12,,False,False,2,80.0
+S4,ngram,False,38,Yine gel.,2,7,6,,False,False,1,66.0
+S4,ngram,False,39,Yine bekleriz.,2,12,13,,False,False,2,65.6
+S4,ngram,False,40,Çay demlendi mi?,3,13,14,,False,False,2,96.5
+S4,ngram,False,41,Çayım soğudu.,2,11,12,,False,False,2,55.0
+S4,ngram,False,42,Çayımı tazeler misin?,3,18,17,,False,False,2,91.2
+S4,ngram,False,43,Pipet bitmiş.,2,11,8,,False,False,1,36.3
+S4,ngram,False,44,Peynir ve zeytin istiyorum.,4,23,18,,False,False,3,120.5
+S4,ngram,False,45,Karpuz keser misin?,3,16,15,,False,False,2,117.7
+S4,ngram,False,46,Şekersiz olsun.,2,13,10,,False,False,1,63.8
+S4,ngram,False,47,Ellerim kurudu.,2,13,10,,False,False,1,46.5
+S4,ngram,False,48,Kulaklarımı temizler misin?,3,24,23,,False,False,2,109.9
+S4,ngram,False,49,Ojemi sürer misin?,3,15,14,,False,False,2,83.9
+S4,ngram,False,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,111.5
+S4,ngram,False,51,Tenime pudra sürer misin?,4,21,20,,False,False,3,236.5
+S4,ngram,False,52,Kaloriferi açar mısın?,3,19,15,,False,False,1,96.6
+S4,ngram,False,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,232.7
+S4,ngram,False,54,Çiçekleri sulamayı unutma.,3,23,20,,False,False,2,282.6
+S4,ngram,False,55,Çiçekleri pencerenin önüne koy.,4,27,26,,False,False,3,603.8
+S4,ngram,False,56,Yazılar çok küçük.,3,15,16,,False,False,3,452.7
+S4,ngram,False,57,Bunu kaldırır mısın?,3,17,16,,False,False,2,171.6
+S4,ngram,False,58,Yardıma ihtiyacım var.,3,19,11,,False,False,1,120.5
+S4,ngram,False,59,Ne istediğimi tahmin edebilir misin?,5,31,30,,False,False,4,500.6
+S4,ngram,False,60,Su içerken başımı tutar mısın?,5,25,24,,False,False,4,205.4
+S4,ngram,False,61,Sıcak bir çorba iyi gelir.,5,21,18,,False,False,4,904.1
+S4,ngram,False,62,Simit alır mısın?,3,14,10,,False,False,1,87.7
+S4,ngram,False,63,Kuru fasulye yemek istiyorum.,4,25,16,,False,False,2,294.0
+S4,ngram,False,64,Salata yapar mısın?,3,16,15,,False,False,2,144.7
+S4,ngram,False,65,Salatayı ince doğrar mısın?,4,23,22,,False,False,3,374.6
+S4,ngram,False,66,Çekirdeksiz üzüm istiyorum.,3,24,19,,False,False,2,308.2
+S4,ngram,False,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,126.0
+S4,ngram,False,68,Tıraş makinesini getirir misin?,4,27,11,,False,False,1,265.6
+S4,ngram,False,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,2244.2
+S4,ngram,False,70,Kedimi sevmek istiyorum.,3,21,16,,False,False,2,108.7
+S4,ngram,False,71,Çöpü boşaltır mısın?,3,17,16,,False,False,2,263.0
+S4,ngram,False,72,Takvimi göreceğim yere koy.,4,23,22,,False,False,3,943.9
+S4,ngram,False,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,570.0
+S4,ngram,False,74,Bilgisayarda oyun oynamak istiyorum.,4,32,27,,False,False,3,172.3
+S4,ngram,False,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,115.5
+S4,ngram,False,76,Ağrı gece artıyor.,3,15,11,,False,False,2,158.8
+S4,ngram,False,77,Zonklayan bir ağrı var.,4,19,13,,False,False,1,206.0
+S4,ngram,False,78,Dünden beri ağrım var.,4,18,14,,False,False,2,509.0
+S4,ngram,False,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,60.5
+S4,ngram,False,80,Bu ilaçtan sonra başım dönüyor.,5,26,19,,False,False,3,606.1
+S4,ngram,False,81,İlacım bitmek üzere.,3,17,9,,False,False,1,76.8
+S4,ngram,False,82,Bu ilacın adı ne?,4,13,13,,False,False,3,540.8
+S4,ngram,False,83,Bu ilaç ne için?,4,12,10,,False,False,3,1070.7
+S4,ngram,False,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,690.6
+S4,ngram,False,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,314.8
+S4,ngram,False,86,Kan verirken acıdı.,3,16,17,,False,False,3,130.3
+S4,ngram,False,87,Film çekilecek mi?,3,15,16,,False,False,2,26.9
+S4,ngram,False,88,Raporumu yeniletmemiz gerekiyor.,3,29,23,,False,False,2,142.6
+S4,ngram,False,89,Hastanede kalmak istemiyorum.,3,26,15,,False,False,1,73.5
+S4,ngram,False,90,Kararı ben vermek istiyorum.,4,24,19,,False,False,3,168.1
+S4,ngram,False,91,Biraz düşünmem lazım.,3,18,10,,False,False,1,130.8
+S4,ngram,False,92,Öksürmekte zorlanıyorum.,2,22,14,,False,False,1,50.3
+S4,ngram,False,93,Hıçkırık tuttu.,2,13,14,,False,False,2,60.5
+S4,ngram,False,94,Hapşırık geliyor.,2,15,11,,False,False,1,106.9
+S4,ngram,False,95,Ağzımda yara var.,3,14,13,,False,False,2,125.2
+S4,ngram,False,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,146.5
+S4,ngram,False,97,Ayaklarım şişti.,2,14,6,2,False,True,0,29.2
+S4,ngram,False,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,66.8
+S4,ngram,False,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,12.4
+S4,ngram,False,100,Uyuyunca geçer.,2,13,14,,False,False,2,64.3
+S4,ngram,False,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,67.5
+S4,ngram,False,102,Düşeceğim gibi hissediyorum.,3,25,17,,False,False,2,67.8
+S4,ngram,False,103,Biraz daha sağa.,3,13,14,,False,False,3,57.3
+S4,ngram,False,104,Biraz daha aşağı.,3,14,15,,False,False,3,70.9
+S4,ngram,False,105,Yatak hareket etmiyor.,3,19,16,,False,False,2,106.1
+S4,ngram,False,106,Askıyı düzgün tak.,3,15,16,,False,False,3,193.1
+S4,ngram,False,107,Askı beni sıkıyor.,3,15,11,,False,False,2,196.8
+S4,ngram,False,108,Kaldırırken korkuyorum.,2,21,15,,False,False,1,48.2
+S4,ngram,False,109,Masaya yanaşmak istiyorum.,3,23,18,,False,False,2,91.5
+S4,ngram,False,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,153.4
+S4,ngram,False,111,Kapıdan geçerken dikkat et.,4,23,23,,False,False,3,465.4
+S4,ngram,False,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,307.6
+S4,ngram,False,113,Başımı biraz öne eğer misin?,5,23,22,,False,False,4,280.8
+S4,ngram,False,114,Battaniye çok ağır.,3,16,12,,False,False,1,304.7
+S4,ngram,False,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,193.4
+S4,ngram,False,116,Kolyemi takar mısın?,3,17,16,,False,False,2,174.6
+S4,ngram,False,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,322.7
+S4,ngram,False,118,Göz merhemimi sürer misin?,4,22,21,,False,False,3,365.3
+S4,ngram,False,119,Dişlerimi diş ipiyle temizler misin?,5,31,30,,False,False,4,892.3
+S4,ngram,False,120,Kameranın önünde bir şey var.,5,24,19,,False,False,2,877.3
+S4,ngram,False,121,Masayı yatağın üstüne getir.,4,24,21,,False,False,3,826.3
+S4,ngram,False,122,Sesini duymak bana iyi geldi.,5,24,20,,False,False,3,884.2
+S4,ngram,False,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,463.2
+S4,ngram,False,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,30,,False,False,4,235.6
+S4,ngram,False,125,Yürüyemediğim için üzülüyorum.,3,27,21,,False,False,2,226.1
+S4,ngram,False,126,Kırgınım.,1,8,9,,False,False,1,10.7
+S4,ngram,False,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,97.0
+S4,ngram,False,128,Bazen çok yalnız hissediyorum.,4,26,18,,False,False,3,302.2
+S4,ngram,False,129,Hiçbir şey yapmak istemiyorum.,4,26,20,,False,False,3,147.7
+S4,ngram,False,130,Kafam çok karışık.,3,15,16,,False,False,3,160.8
+S4,ngram,False,131,Kendime kızıyorum.,2,16,17,,False,False,2,43.0
+S4,ngram,False,132,Sesini duymayı özledim.,3,20,17,,False,False,2,230.0
+S4,ngram,False,133,Saçımı okşar mısın?,3,16,15,,False,False,2,58.0
+S4,ngram,False,134,Kendimi suçlu hissediyorum.,3,24,16,,False,False,2,40.3
+S4,ngram,False,135,Allah'a şükür.,3,11,12,,False,False,3,164.2
+S4,ngram,False,136,Cihazla konuşabildiğim için mutluyum.,4,33,25,,False,False,2,253.4
+S4,ngram,False,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,25.5
+S4,ngram,False,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,287.7
+S4,ngram,False,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,23,,False,False,4,563.1
+S4,ngram,False,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,76.0
+S4,ngram,False,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,139.4
+S4,ngram,False,142,Bayram hangi gün?,3,14,9,,False,False,1,316.8
+S4,ngram,False,143,Saatler ileri mi alındı?,4,20,21,,False,False,4,508.4
+S4,ngram,False,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,286.2
+S4,ngram,False,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,33,,False,False,6,2653.4
+S4,ngram,False,146,Dinlenebildin mi?,2,15,16,,False,False,1,41.9
+S4,ngram,False,147,Bir şey ister misin?,4,16,15,,False,False,3,182.7
+S4,ngram,False,148,Ocağı kapattın mı?,3,15,11,,False,False,1,55.7
+S4,ngram,False,149,Cihazın ayarları doğru mu?,4,22,23,,False,False,3,434.7
+S4,ngram,False,150,Hafta sonu kim burada?,4,18,19,,False,False,4,2192.8
+S4,ngram,False,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,503.6
+S4,ngram,False,152,Ne yapmamı istersin?,3,17,12,,False,False,2,433.7
+S4,ngram,False,153,Ne izliyorsun?,2,12,13,,False,False,2,168.8
+S4,ngram,False,154,Bu nasıl çalışıyor?,3,16,10,,False,False,2,270.8
+S4,ngram,False,155,Bunu nereden duydun?,3,17,9,,False,False,1,427.6
+S4,ngram,False,156,Ekranı görebiliyor musun?,3,22,21,,False,False,2,183.8
+S4,ngram,False,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,297.1
+S4,ngram,False,158,Videoyu tekrar açar mısın?,4,22,18,,False,False,2,183.5
+S4,ngram,False,159,Yeni bir uygulama yükleyebilir misin?,5,32,31,,False,False,4,676.0
+S4,ngram,False,160,Ne zaman?,2,7,3,1,True,True,0,68.2
+S4,ngram,False,161,Olur mu?,2,6,7,,False,False,1,66.9
+S4,ngram,False,162,Bekler misin?,2,11,10,,False,False,1,68.2
+S4,ngram,False,163,Hoşça kal.,2,8,9,,False,False,2,82.8
+S4,ngram,False,164,Rahat uyu.,2,8,9,,False,False,2,148.9
+S4,ngram,False,165,Haklısın.,1,8,9,,False,False,1,8.7
+S4,ngram,False,166,Şimdi olmaz.,2,10,4,2,False,True,0,25.9
+S4,ngram,False,167,Lütfen yavaş.,2,11,12,,False,False,2,32.3
+S4,ngram,False,168,Dert etme.,2,8,7,,False,False,1,42.5
+S4,ngram,False,169,Olur böyle şeyler.,3,15,12,,False,False,2,343.5
+S4,ngram,False,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,72.5
+S4,ngram,False,171,Allah kabul etsin.,3,15,16,,False,False,3,168.8
+S4,ngram,False,172,Ağzına sağlık.,2,12,13,,False,False,2,63.5
+S4,ngram,False,173,Buna sevindim.,2,12,8,,False,False,1,80.9
+S4,ngram,False,174,Dinliyorum.,1,10,11,,False,False,1,4.6
+S4,ngram,False,175,Ona merak etmemesini söyle.,4,23,24,,False,False,4,369.7
+S4,ngram,False,176,Telefonu sessize al.,3,17,17,,False,False,2,165.0
+S4,ngram,False,177,Bir dahakine çocukları da getir.,5,27,24,,False,False,4,735.3
+S4,ngram,False,178,Yaşlandık artık.,2,14,11,,False,False,1,165.9
+S4,ngram,False,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,822.7
+S4,ngram,False,180,Bu da geçer.,3,9,10,,False,False,3,127.1
+S4,ngram,False,181,Suyumu her saat başı hatırlatır mısın?,6,32,31,,False,False,5,916.9
+S4,ngram,False,182,Gece uyanırsam yanımda su olsun.,5,27,24,,False,False,4,371.0
+S4,ngram,False,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,34,,False,False,6,1306.3
+S4,ngram,False,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,28,,False,False,3,601.5
+S4,ngram,False,185,Markete gidersen bana yoğurt ve muz al.,7,32,32,,False,False,6,1590.9
+S4,ngram,False,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,1242.0
+S4,ngram,False,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,1136.9
+S4,ngram,False,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,37,,False,False,4,1058.1
+S4,ngram,False,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,34,,False,False,5,913.2
+S4,ngram,False,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,31,,False,False,5,605.1
+S4,ngram,False,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,29,,False,False,4,641.3
+S4,ngram,False,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,36,,False,False,6,775.6
+S4,ngram,False,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,32,,False,False,6,1485.1
+S4,ngram,False,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,24,,False,False,3,384.9
+S4,ngram,False,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,36,,False,False,4,943.2
+S4,ngram,False,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,27,,False,False,5,1076.1
+S4,ngram,False,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,30,,False,False,5,387.7
+S4,ngram,False,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,37,,False,False,6,2687.4
+S4,ngram,False,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,52,,False,False,8,3115.9
+S4,ngram,False,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,36,,False,False,4,1161.7
+S4,ngram,False,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,32,,False,False,4,556.0
+S4,ngram,False,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,454.3
+S4,ngram,False,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,34,,False,False,5,1431.8
+S4,ngram,False,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,41,,False,False,5,639.9
+S4,ngram,False,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,1270.0
+S4,ngram,False,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,42,,False,False,5,2156.4
+S4,ngram,False,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,40,,False,False,5,612.6
+S4,ngram,False,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,34,,False,False,5,1784.2
+S4,ngram,False,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,1854.5
+S4,ngram,False,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,41,,False,False,5,779.9
+S4,ngram,False,211,Gelirken bana gazete getirmeyi unutma.,5,33,30,,False,False,4,532.0
+S4,ngram,False,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,27,,False,False,3,245.2
+S4,ngram,False,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,663.4
+S4,ngram,False,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,573.6
+S4,ngram,False,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,685.3
+S4,ngram,False,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,30,,False,False,5,1104.3
+S4,ngram,False,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,163.6
+S4,ngram,False,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,262.2
+S4,ngram,False,219,Eski mektuplarımı okumak istiyorum.,4,31,26,,False,False,3,133.6
+S4,ngram,False,220,Balıkların yemini verdin mi?,4,24,22,,False,False,2,382.2
+S4,ngram,False,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,36,,False,False,4,426.7
+S4,ngram,False,222,Evden yemek getirebilir misin?,4,26,25,,False,False,3,322.6
+S4,ngram,False,223,Ne zaman taburcu olacağımı sordun mu?,6,31,32,,False,False,5,277.9
+S4,ngram,False,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,154.2
+S4,ngram,False,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,292.0
+S4,ngram,False,226,Diş etlerim şişti.,3,15,13,,False,False,2,121.5
+S4,ngram,False,227,Ayak parmaklarım uyuşuyor.,3,23,10,,False,False,1,70.1
+S4,ngram,False,228,Dudağımın kenarı çatladı.,3,22,18,,False,False,2,166.8
+S4,ngram,False,229,Parmaklarımı tek tek açıp kapat.,5,27,24,,False,False,4,682.9
+S4,ngram,False,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,269.8
+S4,ngram,False,231,Ekranın açısını biraz aşağı indir.,5,29,22,,False,False,3,903.9
+S4,ngram,False,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,710.1
+S4,ngram,False,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,40,,False,False,6,3718.6
+S4,ngram,False,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,36,,False,False,5,864.6
+S4,ngram,False,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,28,,False,False,6,871.5
+S4,ngram,False,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,263.2
+S4,ngram,False,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,39,,False,False,8,746.7
+S4,ngram,False,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,249.8
+S4,ngram,False,239,Cenazeye benim yerime sen git.,5,25,26,,False,False,5,368.6
+S4,ngram,False,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,381.9
+S4,ngram,False,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,38,,False,False,5,512.7
+S4,ngram,False,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,31,,False,False,4,408.4
+S4,ngram,False,243,Barışmak istediğim biri var.,4,24,23,,False,False,3,376.8
+S4,ngram,False,244,Yaşadıklarımdan pişman değilim.,3,28,24,,False,False,2,89.0
+S4,ngram,False,245,Neşelenmek için komik bir şey izleyelim.,6,34,24,,False,False,3,971.7
+S4,ngram,False,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,554.8
+S4,ngram,False,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,2.9
+S4,ngram,False,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,771.9
+S4,ngram,False,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,202.6
+S4,ngram,False,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,181.8
+S4,ngram,False,251,Eniştem hastaneden çıktı mı?,4,24,22,,False,False,2,146.9
+S4,ngram,False,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,525.8
+S4,ngram,False,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,761.4
+S4,ngram,False,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,30,,False,False,6,3250.2
+S4,ngram,False,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,4,453.2
+S4,ngram,False,256,"Ailen nasıl, herkes iyi mi?",5,21,20,,False,False,3,254.8
+S4,ngram,False,257,Bu akşamki sohbet çok güzeldi.,5,25,21,,False,False,4,329.6
+S4,ngram,False,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,25,,False,False,2,711.0
+S4,ngram,False,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,28,,False,False,4,611.7
+S4,ngram,False,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,21.0
+S4,ngram,False,261,"Doktor bana sorsun, sana değil.",5,25,22,,False,False,4,411.7
+S4,ngram,False,262,Bunu torunlarıma anlatmayı unutma.,4,30,27,,False,False,3,312.8
+S4,ngram,False,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,583.2
+S4,ngram,False,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,732.7
+S4,ngram,False,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,40,,False,False,5,1380.7
+S4,ngram,False,266,Kaymaz çoraplarımı giydir.,3,23,19,,False,False,2,140.2
+S4,ngram,False,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,26,,False,False,3,345.8
+S4,ngram,False,268,Yastık kılıfını değiştirir misin?,4,29,28,,False,False,3,862.4
+S4,ngram,False,269,Kollarımı battaniyenin altına sok.,4,30,31,,False,False,4,466.5
+S4,ngram,False,270,Kulaklığın sesi çok yüksek.,4,23,17,,False,False,2,517.5
+S4,ngram,False,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,31,,False,False,6,1328.1
+S4,ngram,False,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,573.3
+S4,ngram,False,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,4,764.9
+S4,ngram,False,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,545.7
+S4,ngram,False,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,454.7
+S4,ngram,False,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,31,,False,False,4,580.1
+S4,ngram,False,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,12.7
+S4,ngram,False,278,Grip aşısı için randevu alalım.,5,26,23,,False,False,4,1064.6
+S4,ngram,False,279,Nemlendiricinin suyunu değiştir.,3,29,23,,False,False,2,438.2
+S4,ngram,False,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,39,,False,False,4,488.3
+S4,ngram,False,281,Montumun fermuarını çenemin altına kadar çek.,6,39,38,,False,False,5,1111.5
+S4,ngram,False,282,Göz takip cihazını sabah ilk iş aç.,7,28,25,,False,False,4,600.4
+S4,ngram,False,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,27,,False,False,4,508.7
+S4,ngram,False,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,299.8
+S4,ngram,False,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,1052.5
+S4,ngram,False,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,137.2
+S4,ngram,False,287,İçimde hiç kin yok.,4,15,14,,False,False,3,529.0
+S4,ngram,False,288,Herkesi affettim.,2,15,16,,False,False,2,44.6
+S4,ngram,False,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,318.8
+S4,ngram,False,290,Yolculuk kaç saat sürdü?,4,20,18,,False,False,3,266.2
+S4,ngram,False,291,Postacı ne getirdi?,3,16,17,,False,False,3,146.0
+S4,ngram,False,292,Vekâletname vermem gerekiyor mu?,4,28,29,,False,False,3,105.5
+S4,ngram,False,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,841.3
+S4,ngram,False,294,Lafın arasında söylemeyi unuttum.,4,29,26,,False,False,3,257.7
+S4,ngram,False,295,Komposto istiyorum.,2,17,12,,False,False,1,23.7
+S4,ngram,False,296,Kahvaltı istiyorum.,2,17,12,,False,False,1,9.7
+S4,ngram,False,297,Sade olsun.,2,9,6,,False,False,1,54.3
+S4,ngram,False,298,Perdeyi aç.,2,9,9,,False,False,1,42.3
+S4,ngram,False,299,Telefonu şarja tak.,3,16,11,,False,False,1,74.4
+S4,ngram,False,300,Telefonu getir.,2,13,10,,False,False,1,61.4
+S4,ngram,False,301,Gazete getir.,2,11,8,,False,False,1,57.2
+S4,ngram,False,302,Acil durum.,2,9,10,,False,False,2,50.3
+S4,ngram,False,303,Kötü hissediyorum.,2,16,8,,False,False,1,46.2
+S4,ngram,False,304,Kötüyüm.,1,7,8,,False,False,1,1.2
+S4,ngram,False,305,Hiç iyi değilim.,3,13,9,,False,False,2,398.3
+S4,ngram,False,306,Sonda rahatsız ediyor.,3,19,9,,False,False,1,77.7
+S4,ngram,False,307,Beni çevir.,2,9,6,,False,False,1,69.9
+S4,ngram,False,308,Sola çevir.,2,9,6,,False,False,1,88.2
+S4,ngram,False,309,Biraz sola.,2,9,3,5,False,True,0,35.3
+S4,ngram,False,310,Elimi tut.,2,8,9,,False,False,2,55.6
+S4,ngram,False,311,Biraz kalkmak istiyorum.,3,21,16,,False,False,2,94.1
+S4,ngram,False,312,Çorabımı çıkar.,2,13,10,,False,False,1,40.7
+S4,ngram,False,313,Tırnaklarımı kes.,2,15,16,,False,False,2,77.3
+S4,ngram,False,314,Üzülme.,1,6,7,,False,False,1,0.1
+S4,ngram,False,315,Nereye gittin?,2,12,13,,False,False,2,77.8
+S4,ngram,False,316,Neden gelmedin?,2,13,14,,False,False,2,1.0
+S4,ngram,False,317,Yemek hazır mı?,3,12,9,,False,False,1,99.6
+S4,ngram,False,318,Beni anlıyor musun?,3,16,15,,False,False,2,101.7
+S4,ngram,False,319,İyi misin?,2,8,5,2,False,True,0,18.8
+S4,ngram,False,320,Yanlış.,1,6,7,,False,False,1,8.4
+S4,ngram,False,321,Var.,1,3,2,1,True,True,0,8.5
+S4,ngram,False,322,Gidebilirsin.,1,12,13,,False,False,1,38.5
+S4,ngram,False,323,Sonra gel.,2,8,7,,False,False,1,124.6
+S4,ngram,False,324,İyi uykular.,2,10,11,,False,False,2,112.3
+S4,ngram,True,0,Acıktım.,1,7,8,,False,False,1,0.6
+S4,ngram,True,1,Kahve içebilir miyim?,3,18,17,,False,False,2,12.9
+S4,ngram,True,2,Ilık su istiyorum.,3,15,9,,False,False,1,6.8
+S4,ngram,True,3,"Doydum, teşekkürler.",2,17,6,1,True,True,0,1.6
+S4,ngram,True,4,Biraz daha yemek istiyorum.,4,23,7,1,True,True,0,25.0
+S4,ngram,True,5,Dışarı çıkmak istiyorum.,3,21,16,,False,False,2,8.6
+S4,ngram,True,6,Biraz temiz hava almak istiyorum.,5,28,23,,False,False,4,51.1
+S4,ngram,True,7,Bahçeye çıkmak istiyorum.,3,22,17,,False,False,2,11.5
+S4,ngram,True,8,Nefes almakta zorlanıyorum.,3,24,16,,False,False,2,10.0
+S4,ngram,True,9,Nefesim daralıyor.,2,16,17,,False,False,2,1.3
+S4,ngram,True,10,Midem bulanıyor.,2,14,15,,False,False,2,1.8
+S4,ngram,True,11,Kusacak gibiyim.,2,14,15,,False,False,2,1.3
+S4,ngram,True,12,Ateşim var gibi.,3,13,9,,False,False,1,15.6
+S4,ngram,True,13,Kulağım ağrıyor.,2,14,10,,False,False,1,3.1
+S4,ngram,True,14,Oturmak istiyorum.,2,16,11,,False,False,1,2.6
+S4,ngram,True,15,Kolumu düzeltir misin?,3,19,11,,False,False,1,20.6
+S4,ngram,True,16,Bacağımı biraz oynatır mısın?,4,25,24,,False,False,3,20.9
+S4,ngram,True,17,Kafamı sağa çevirir misin?,4,22,15,,False,False,2,18.7
+S4,ngram,True,18,Yüzümü kurular mısın?,3,18,17,,False,False,2,5.1
+S4,ngram,True,19,Tıraş olmak istiyorum.,3,19,14,,False,False,2,8.9
+S4,ngram,True,20,Sakalımı tıraş eder misin?,4,22,18,,False,False,2,18.9
+S4,ngram,True,21,Sakalım uzadı.,2,12,10,,False,False,1,2.0
+S4,ngram,True,22,Yatak ıslandı.,2,12,8,,False,False,1,5.7
+S4,ngram,True,23,Bugün kendimi iyi hissediyorum.,4,27,17,,False,False,2,17.2
+S4,ngram,True,24,Yanımda kalır mısın?,3,17,16,,False,False,2,23.5
+S4,ngram,True,25,Bana kızgın mısın?,3,15,14,,False,False,2,29.6
+S4,ngram,True,26,Kızgın mısın?,2,11,10,,False,False,1,8.9
+S4,ngram,True,27,Nereye gidiyorsun?,2,16,10,,False,False,1,2.0
+S4,ngram,True,28,Haberlerde ne var?,3,15,13,,False,False,1,4.6
+S4,ngram,True,29,Neden geç kaldın?,3,14,12,,False,False,2,11.1
+S4,ngram,True,30,Ne oldu?,2,6,4,1,True,True,0,1.4
+S4,ngram,True,31,Bir sorun mu var?,4,13,12,,False,False,3,21.1
+S4,ngram,True,32,Bu ne kadar sürecek?,4,16,17,,False,False,4,38.9
+S4,ngram,True,33,Bayramda kim gelecek?,3,18,12,,False,False,1,24.1
+S4,ngram,True,34,Hoş geldin.,2,9,7,,False,False,1,4.2
+S4,ngram,True,35,"Hoş geldiniz, buyurun.",3,18,19,,False,False,3,6.4
+S4,ngram,True,36,Çok güzel olmuş.,3,13,5,2,False,True,0,9.1
+S4,ngram,True,37,Çok komiksin.,2,11,12,,False,False,2,3.4
+S4,ngram,True,38,Yine gel.,2,7,6,,False,False,1,12.7
+S4,ngram,True,39,Yine bekleriz.,2,12,13,,False,False,2,7.1
+S4,ngram,True,40,Çay demlendi mi?,3,13,14,,False,False,2,3.6
+S4,ngram,True,41,Çayım soğudu.,2,11,12,,False,False,2,1.7
+S4,ngram,True,42,Çayımı tazeler misin?,3,18,17,,False,False,2,3.0
+S4,ngram,True,43,Pipet bitmiş.,2,11,8,,False,False,1,3.2
+S4,ngram,True,44,Peynir ve zeytin istiyorum.,4,23,18,,False,False,3,7.0
+S4,ngram,True,45,Karpuz keser misin?,3,16,15,,False,False,2,25.5
+S4,ngram,True,46,Şekersiz olsun.,2,13,10,,False,False,1,4.9
+S4,ngram,True,47,Ellerim kurudu.,2,13,10,,False,False,1,1.6
+S4,ngram,True,48,Kulaklarımı temizler misin?,3,24,23,,False,False,2,4.5
+S4,ngram,True,49,Ojemi sürer misin?,3,15,14,,False,False,2,6.9
+S4,ngram,True,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,18.7
+S4,ngram,True,51,Tenime pudra sürer misin?,4,21,20,,False,False,3,26.3
+S4,ngram,True,52,Kaloriferi açar mısın?,3,19,15,,False,False,1,17.8
+S4,ngram,True,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,12.3
+S4,ngram,True,54,Çiçekleri sulamayı unutma.,3,23,20,,False,False,2,11.0
+S4,ngram,True,55,Çiçekleri pencerenin önüne koy.,4,27,26,,False,False,3,50.2
+S4,ngram,True,56,Yazılar çok küçük.,3,15,16,,False,False,3,285.4
+S4,ngram,True,57,Bunu kaldırır mısın?,3,17,16,,False,False,2,23.9
+S4,ngram,True,58,Yardıma ihtiyacım var.,3,19,11,,False,False,1,8.6
+S4,ngram,True,59,Ne istediğimi tahmin edebilir misin?,5,31,30,,False,False,4,58.9
+S4,ngram,True,60,Su içerken başımı tutar mısın?,5,25,24,,False,False,4,41.0
+S4,ngram,True,61,Sıcak bir çorba iyi gelir.,5,21,18,,False,False,4,65.4
+S4,ngram,True,62,Simit alır mısın?,3,14,10,,False,False,1,15.5
+S4,ngram,True,63,Kuru fasulye yemek istiyorum.,4,25,16,,False,False,2,31.4
+S4,ngram,True,64,Salata yapar mısın?,3,16,15,,False,False,2,17.1
+S4,ngram,True,65,Salatayı ince doğrar mısın?,4,23,22,,False,False,3,30.1
+S4,ngram,True,66,Çekirdeksiz üzüm istiyorum.,3,24,19,,False,False,2,4.1
+S4,ngram,True,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,4.0
+S4,ngram,True,68,Tıraş makinesini getirir misin?,4,27,11,,False,False,1,24.5
+S4,ngram,True,69,Uyumadan önce biraz kitap okuyalım.,5,30,31,,False,False,5,80.1
+S4,ngram,True,70,Kedimi sevmek istiyorum.,3,21,16,,False,False,2,15.4
+S4,ngram,True,71,Çöpü boşaltır mısın?,3,17,16,,False,False,2,14.3
+S4,ngram,True,72,Takvimi göreceğim yere koy.,4,23,22,,False,False,3,60.4
+S4,ngram,True,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,119.9
+S4,ngram,True,74,Bilgisayarda oyun oynamak istiyorum.,4,32,27,,False,False,3,18.2
+S4,ngram,True,75,Ağrım ondan sekiz.,3,15,16,,False,False,3,24.6
+S4,ngram,True,76,Ağrı gece artıyor.,3,15,11,,False,False,2,14.4
+S4,ngram,True,77,Zonklayan bir ağrı var.,4,19,13,,False,False,1,29.0
+S4,ngram,True,78,Dünden beri ağrım var.,4,18,14,,False,False,2,29.8
+S4,ngram,True,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,29,,False,False,6,112.9
+S4,ngram,True,80,Bu ilaçtan sonra başım dönüyor.,5,26,19,,False,False,3,40.7
+S4,ngram,True,81,İlacım bitmek üzere.,3,17,9,,False,False,1,11.2
+S4,ngram,True,82,Bu ilacın adı ne?,4,13,13,,False,False,3,31.0
+S4,ngram,True,83,Bu ilaç ne için?,4,12,10,,False,False,3,24.7
+S4,ngram,True,84,İlaç kutularını bana göster.,4,24,25,,False,False,4,47.9
+S4,ngram,True,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,6.2
+S4,ngram,True,86,Kan verirken acıdı.,3,16,17,,False,False,3,11.2
+S4,ngram,True,87,Film çekilecek mi?,3,15,16,,False,False,2,2.2
+S4,ngram,True,88,Raporumu yeniletmemiz gerekiyor.,3,29,23,,False,False,2,2.8
+S4,ngram,True,89,Hastanede kalmak istemiyorum.,3,26,15,,False,False,1,19.4
+S4,ngram,True,90,Kararı ben vermek istiyorum.,4,24,19,,False,False,3,22.0
+S4,ngram,True,91,Biraz düşünmem lazım.,3,18,10,,False,False,1,7.5
+S4,ngram,True,92,Öksürmekte zorlanıyorum.,2,22,14,,False,False,1,1.7
+S4,ngram,True,93,Hıçkırık tuttu.,2,13,14,,False,False,2,4.2
+S4,ngram,True,94,Hapşırık geliyor.,2,15,11,,False,False,1,3.8
+S4,ngram,True,95,Ağzımda yara var.,3,14,13,,False,False,2,13.6
+S4,ngram,True,96,Yaram kötü kokuyor.,3,16,17,,False,False,3,17.9
+S4,ngram,True,97,Ayaklarım şişti.,2,14,6,2,False,True,0,0.9
+S4,ngram,True,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,1.4
+S4,ngram,True,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,22.6
+S4,ngram,True,100,Uyuyunca geçer.,2,13,14,,False,False,2,8.4
+S4,ngram,True,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,5.9
+S4,ngram,True,102,Düşeceğim gibi hissediyorum.,3,25,17,,False,False,2,1.3
+S4,ngram,True,103,Biraz daha sağa.,3,13,14,,False,False,3,35.9
+S4,ngram,True,104,Biraz daha aşağı.,3,14,15,,False,False,3,30.9
+S4,ngram,True,105,Yatak hareket etmiyor.,3,19,16,,False,False,2,10.8
+S4,ngram,True,106,Askıyı düzgün tak.,3,15,16,,False,False,3,27.1
+S4,ngram,True,107,Askı beni sıkıyor.,3,15,11,,False,False,2,16.1
+S4,ngram,True,108,Kaldırırken korkuyorum.,2,21,15,,False,False,1,8.7
+S4,ngram,True,109,Masaya yanaşmak istiyorum.,3,23,18,,False,False,2,12.3
+S4,ngram,True,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,12.4
+S4,ngram,True,111,Kapıdan geçerken dikkat et.,4,23,23,,False,False,3,45.7
+S4,ngram,True,112,Ayağım yatağın ucuna değiyor.,4,25,26,,False,False,4,18.1
+S4,ngram,True,113,Başımı biraz öne eğer misin?,5,23,22,,False,False,4,33.7
+S4,ngram,True,114,Battaniye çok ağır.,3,16,12,,False,False,1,26.7
+S4,ngram,True,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,25.4
+S4,ngram,True,116,Kolyemi takar mısın?,3,17,16,,False,False,2,12.8
+S4,ngram,True,117,Gözlüğüm burnumdan kaydı.,3,22,23,,False,False,3,6.6
+S4,ngram,True,118,Göz merhemimi sürer misin?,4,22,21,,False,False,3,24.8
+S4,ngram,True,119,Dişlerimi diş ipiyle temizler misin?,5,31,30,,False,False,4,38.2
+S4,ngram,True,120,Kameranın önünde bir şey var.,5,24,19,,False,False,2,39.0
+S4,ngram,True,121,Masayı yatağın üstüne getir.,4,24,21,,False,False,3,32.2
+S4,ngram,True,122,Sesini duymak bana iyi geldi.,5,24,20,,False,False,3,50.0
+S4,ngram,True,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,34,,False,False,5,51.9
+S4,ngram,True,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,30,,False,False,4,22.0
+S4,ngram,True,125,Yürüyemediğim için üzülüyorum.,3,27,21,,False,False,2,2.6
+S4,ngram,True,126,Kırgınım.,1,8,9,,False,False,1,2.4
+S4,ngram,True,127,Kimse beni anlamıyor.,3,18,19,,False,False,3,20.5
+S4,ngram,True,128,Bazen çok yalnız hissediyorum.,4,26,18,,False,False,3,31.6
+S4,ngram,True,129,Hiçbir şey yapmak istemiyorum.,4,26,20,,False,False,3,25.9
+S4,ngram,True,130,Kafam çok karışık.,3,15,16,,False,False,3,37.8
+S4,ngram,True,131,Kendime kızıyorum.,2,16,17,,False,False,2,3.2
+S4,ngram,True,132,Sesini duymayı özledim.,3,20,17,,False,False,2,28.8
+S4,ngram,True,133,Saçımı okşar mısın?,3,16,15,,False,False,2,6.4
+S4,ngram,True,134,Kendimi suçlu hissediyorum.,3,24,16,,False,False,2,12.9
+S4,ngram,True,135,Allah'a şükür.,3,11,12,,False,False,3,19.4
+S4,ngram,True,136,Cihazla konuşabildiğim için mutluyum.,4,33,25,,False,False,2,14.8
+S4,ngram,True,137,Benden bir şey saklamayın.,4,22,23,,False,False,4,41.7
+S4,ngram,True,138,"Bana şaka yapma, ciddiyim.",4,21,22,,False,False,4,28.7
+S4,ngram,True,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,23,,False,False,4,52.7
+S4,ngram,True,140,Çocukluğumu düşündüm.,2,19,20,,False,False,2,1.7
+S4,ngram,True,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,10.9
+S4,ngram,True,142,Bayram hangi gün?,3,14,9,,False,False,1,26.0
+S4,ngram,True,143,Saatler ileri mi alındı?,4,20,21,,False,False,4,9.8
+S4,ngram,True,144,Neden bu kadar sessizsin?,4,21,22,,False,False,4,47.9
+S4,ngram,True,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,33,,False,False,6,405.5
+S4,ngram,True,146,Dinlenebildin mi?,2,15,16,,False,False,1,1.0
+S4,ngram,True,147,Bir şey ister misin?,4,16,15,,False,False,3,17.0
+S4,ngram,True,148,Ocağı kapattın mı?,3,15,11,,False,False,1,5.4
+S4,ngram,True,149,Cihazın ayarları doğru mu?,4,22,23,,False,False,3,19.2
+S4,ngram,True,150,Hafta sonu kim burada?,4,18,19,,False,False,4,152.3
+S4,ngram,True,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,7.8
+S4,ngram,True,152,Ne yapmamı istersin?,3,17,12,,False,False,2,5.0
+S4,ngram,True,153,Ne izliyorsun?,2,12,13,,False,False,2,1.5
+S4,ngram,True,154,Bu nasıl çalışıyor?,3,16,10,,False,False,2,8.8
+S4,ngram,True,155,Bunu nereden duydun?,3,17,9,,False,False,1,7.8
+S4,ngram,True,156,Ekranı görebiliyor musun?,3,22,21,,False,False,2,5.1
+S4,ngram,True,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,30.5
+S4,ngram,True,158,Videoyu tekrar açar mısın?,4,22,18,,False,False,2,25.1
+S4,ngram,True,159,Yeni bir uygulama yükleyebilir misin?,5,32,31,,False,False,4,46.7
+S4,ngram,True,160,Ne zaman?,2,7,3,1,True,True,0,2.0
+S4,ngram,True,161,Olur mu?,2,6,7,,False,False,1,3.1
+S4,ngram,True,162,Bekler misin?,2,11,10,,False,False,1,6.8
+S4,ngram,True,163,Hoşça kal.,2,8,9,,False,False,2,19.0
+S4,ngram,True,164,Rahat uyu.,2,8,9,,False,False,2,5.4
+S4,ngram,True,165,Haklısın.,1,8,9,,False,False,1,0.5
+S4,ngram,True,166,Şimdi olmaz.,2,10,4,2,False,True,0,1.5
+S4,ngram,True,167,Lütfen yavaş.,2,11,12,,False,False,2,11.2
+S4,ngram,True,168,Dert etme.,2,8,7,,False,False,1,4.8
+S4,ngram,True,169,Olur böyle şeyler.,3,15,12,,False,False,2,13.9
+S4,ngram,True,170,Hayırlı ramazanlar.,2,17,18,,False,False,2,4.0
+S4,ngram,True,171,Allah kabul etsin.,3,15,16,,False,False,3,28.8
+S4,ngram,True,172,Ağzına sağlık.,2,12,13,,False,False,2,15.2
+S4,ngram,True,173,Buna sevindim.,2,12,8,,False,False,1,3.8
+S4,ngram,True,174,Dinliyorum.,1,10,11,,False,False,1,0.5
+S4,ngram,True,175,Ona merak etmemesini söyle.,4,23,24,,False,False,4,32.3
+S4,ngram,True,176,Telefonu sessize al.,3,17,17,,False,False,2,31.6
+S4,ngram,True,177,Bir dahakine çocukları da getir.,5,27,24,,False,False,4,59.3
+S4,ngram,True,178,Yaşlandık artık.,2,14,11,,False,False,1,2.3
+S4,ngram,True,179,Senin yaşında ben de öyleydim.,5,25,26,,False,False,5,69.6
+S4,ngram,True,180,Bu da geçer.,3,9,10,,False,False,3,28.9
+S4,ngram,True,181,Suyumu her saat başı hatırlatır mısın?,6,32,31,,False,False,5,46.4
+S4,ngram,True,182,Gece uyanırsam yanımda su olsun.,5,27,24,,False,False,4,27.6
+S4,ngram,True,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,34,,False,False,6,52.3
+S4,ngram,True,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,28,,False,False,3,21.9
+S4,ngram,True,185,Markete gidersen bana yoğurt ve muz al.,7,32,32,,False,False,6,65.7
+S4,ngram,True,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,20.3
+S4,ngram,True,187,Bugün odamı birlikte toplayalım.,4,28,29,,False,False,4,27.3
+S4,ngram,True,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,37,,False,False,4,22.9
+S4,ngram,True,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,34,,False,False,5,90.4
+S4,ngram,True,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,31,,False,False,5,57.5
+S4,ngram,True,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,29,,False,False,4,49.1
+S4,ngram,True,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,36,,False,False,6,49.7
+S4,ngram,True,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,32,,False,False,6,261.6
+S4,ngram,True,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,24,,False,False,3,27.2
+S4,ngram,True,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,36,,False,False,4,27.2
+S4,ngram,True,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,27,,False,False,5,51.7
+S4,ngram,True,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,30,,False,False,5,48.9
+S4,ngram,True,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,37,,False,False,6,90.2
+S4,ngram,True,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,52,,False,False,8,68.3
+S4,ngram,True,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,36,,False,False,4,34.3
+S4,ngram,True,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,32,,False,False,4,51.7
+S4,ngram,True,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,35,,False,False,5,9.9
+S4,ngram,True,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,34,,False,False,5,100.5
+S4,ngram,True,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,41,,False,False,5,65.9
+S4,ngram,True,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,51,,False,False,8,75.5
+S4,ngram,True,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,42,,False,False,5,32.8
+S4,ngram,True,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,40,,False,False,5,31.0
+S4,ngram,True,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,34,,False,False,5,33.1
+S4,ngram,True,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,44,,False,False,7,59.5
+S4,ngram,True,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,41,,False,False,5,35.1
+S4,ngram,True,211,Gelirken bana gazete getirmeyi unutma.,5,33,30,,False,False,4,28.5
+S4,ngram,True,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,27,,False,False,3,20.4
+S4,ngram,True,213,İkindi çayını birlikte içelim.,4,26,27,,False,False,4,15.4
+S4,ngram,True,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,30.8
+S4,ngram,True,215,Balığın kılçıklarını iyice ayıkla.,4,30,31,,False,False,4,21.6
+S4,ngram,True,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,30,,False,False,5,73.9
+S4,ngram,True,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,3.2
+S4,ngram,True,218,Ben uyurken süpürge çalıştırma.,4,27,28,,False,False,4,17.6
+S4,ngram,True,219,Eski mektuplarımı okumak istiyorum.,4,31,26,,False,False,3,5.3
+S4,ngram,True,220,Balıkların yemini verdin mi?,4,24,22,,False,False,2,6.5
+S4,ngram,True,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,36,,False,False,4,244.7
+S4,ngram,True,222,Evden yemek getirebilir misin?,4,26,25,,False,False,3,15.7
+S4,ngram,True,223,Ne zaman taburcu olacağımı sordun mu?,6,31,32,,False,False,5,19.2
+S4,ngram,True,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,5.0
+S4,ngram,True,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,13.9
+S4,ngram,True,226,Diş etlerim şişti.,3,15,13,,False,False,2,3.5
+S4,ngram,True,227,Ayak parmaklarım uyuşuyor.,3,23,10,,False,False,1,2.8
+S4,ngram,True,228,Dudağımın kenarı çatladı.,3,22,18,,False,False,2,6.9
+S4,ngram,True,229,Parmaklarımı tek tek açıp kapat.,5,27,24,,False,False,4,55.0
+S4,ngram,True,230,Beni banyoya sandalyeyle götür.,4,27,28,,False,False,4,33.0
+S4,ngram,True,231,Ekranın açısını biraz aşağı indir.,5,29,22,,False,False,3,37.7
+S4,ngram,True,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,34.8
+S4,ngram,True,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,40,,False,False,6,75.1
+S4,ngram,True,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,36,,False,False,5,34.3
+S4,ngram,True,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,28,,False,False,6,33.5
+S4,ngram,True,236,Bu yıl bayramı nerede geçireceğiz?,5,29,30,,False,False,5,22.9
+S4,ngram,True,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,39,,False,False,8,133.6
+S4,ngram,True,238,Kahveni nasıl içiyorsun?,3,21,22,,False,False,3,2.6
+S4,ngram,True,239,Cenazeye benim yerime sen git.,5,25,26,,False,False,5,39.8
+S4,ngram,True,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,51.8
+S4,ngram,True,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,38,,False,False,5,14.2
+S4,ngram,True,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,31,,False,False,4,33.9
+S4,ngram,True,243,Barışmak istediğim biri var.,4,24,23,,False,False,3,25.7
+S4,ngram,True,244,Yaşadıklarımdan pişman değilim.,3,28,24,,False,False,2,1.5
+S4,ngram,True,245,Neşelenmek için komik bir şey izleyelim.,6,34,24,,False,False,3,42.3
+S4,ngram,True,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,30.6
+S4,ngram,True,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,2.9
+S4,ngram,True,248,Onların mutluluğu benim mutluluğum.,4,31,32,,False,False,4,25.4
+S4,ngram,True,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,19.6
+S4,ngram,True,250,Maç hangi kanalda yayınlanıyor?,4,27,28,,False,False,4,22.1
+S4,ngram,True,251,Eniştem hastaneden çıktı mı?,4,24,22,,False,False,2,4.1
+S4,ngram,True,252,Apartmana yeni kim taşındı?,4,23,24,,False,False,4,24.4
+S4,ngram,True,253,Bu fotoğraf hangi yıl çekildi?,5,25,26,,False,False,5,25.1
+S4,ngram,True,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,30,,False,False,6,26.4
+S4,ngram,True,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,4,6.3
+S4,ngram,True,256,"Ailen nasıl, herkes iyi mi?",5,21,20,,False,False,3,12.4
+S4,ngram,True,257,Bu akşamki sohbet çok güzeldi.,5,25,21,,False,False,4,24.3
+S4,ngram,True,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,25,,False,False,2,28.7
+S4,ngram,True,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,28,,False,False,4,60.0
+S4,ngram,True,260,Lütfen benim yerime cümle tamamlama.,5,31,32,,False,False,5,19.9
+S4,ngram,True,261,"Doktor bana sorsun, sana değil.",5,25,22,,False,False,4,256.0
+S4,ngram,True,262,Bunu torunlarıma anlatmayı unutma.,4,30,27,,False,False,3,11.1
+S4,ngram,True,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,11.9
+S4,ngram,True,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,39.2
+S4,ngram,True,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,40,,False,False,5,47.8
+S4,ngram,True,266,Kaymaz çoraplarımı giydir.,3,23,19,,False,False,2,6.2
+S4,ngram,True,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,26,,False,False,3,7.0
+S4,ngram,True,268,Yastık kılıfını değiştirir misin?,4,29,28,,False,False,3,23.9
+S4,ngram,True,269,Kollarımı battaniyenin altına sok.,4,30,31,,False,False,4,28.4
+S4,ngram,True,270,Kulaklığın sesi çok yüksek.,4,23,17,,False,False,2,27.7
+S4,ngram,True,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,31,,False,False,6,57.9
+S4,ngram,True,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,14.0
+S4,ngram,True,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,4,34.1
+S4,ngram,True,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,22.5
+S4,ngram,True,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,17.4
+S4,ngram,True,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,31,,False,False,4,22.1
+S4,ngram,True,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,6.0
+S4,ngram,True,278,Grip aşısı için randevu alalım.,5,26,23,,False,False,4,18.1
+S4,ngram,True,279,Nemlendiricinin suyunu değiştir.,3,29,23,,False,False,2,14.4
+S4,ngram,True,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,39,,False,False,4,36.0
+S4,ngram,True,281,Montumun fermuarını çenemin altına kadar çek.,6,39,38,,False,False,5,52.0
+S4,ngram,True,282,Göz takip cihazını sabah ilk iş aç.,7,28,25,,False,False,4,60.8
+S4,ngram,True,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,27,,False,False,4,21.0
+S4,ngram,True,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,37,,False,False,4,14.9
+S4,ngram,True,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,29.0
+S4,ngram,True,286,Kimseye derdimi anlatamıyorum.,3,27,28,,False,False,3,10.3
+S4,ngram,True,287,İçimde hiç kin yok.,4,15,14,,False,False,3,34.3
+S4,ngram,True,288,Herkesi affettim.,2,15,16,,False,False,2,2.4
+S4,ngram,True,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,20.5
+S4,ngram,True,290,Yolculuk kaç saat sürdü?,4,20,18,,False,False,3,22.3
+S4,ngram,True,291,Postacı ne getirdi?,3,16,17,,False,False,3,2.8
+S4,ngram,True,292,Vekâletname vermem gerekiyor mu?,4,28,29,,False,False,3,2.4
+S4,ngram,True,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,34.2
+S4,ngram,True,294,Lafın arasında söylemeyi unuttum.,4,29,26,,False,False,3,16.0
+S4,ngram,True,295,Komposto istiyorum.,2,17,12,,False,False,1,4.3
+S4,ngram,True,296,Kahvaltı istiyorum.,2,17,12,,False,False,1,4.4
+S4,ngram,True,297,Sade olsun.,2,9,6,,False,False,1,4.8
+S4,ngram,True,298,Perdeyi aç.,2,9,9,,False,False,1,5.5
+S4,ngram,True,299,Telefonu şarja tak.,3,16,11,,False,False,1,10.7
+S4,ngram,True,300,Telefonu getir.,2,13,10,,False,False,1,5.8
+S4,ngram,True,301,Gazete getir.,2,11,8,,False,False,1,6.1
+S4,ngram,True,302,Acil durum.,2,9,10,,False,False,2,6.5
+S4,ngram,True,303,Kötü hissediyorum.,2,16,8,,False,False,1,4.2
+S4,ngram,True,304,Kötüyüm.,1,7,8,,False,False,1,1.2
+S4,ngram,True,305,Hiç iyi değilim.,3,13,9,,False,False,2,5.3
+S4,ngram,True,306,Sonda rahatsız ediyor.,3,19,9,,False,False,1,3.8
+S4,ngram,True,307,Beni çevir.,2,9,6,,False,False,1,4.7
+S4,ngram,True,308,Sola çevir.,2,9,6,,False,False,1,4.8
+S4,ngram,True,309,Biraz sola.,2,9,3,5,False,True,0,9.0
+S4,ngram,True,310,Elimi tut.,2,8,9,,False,False,2,4.2
+S4,ngram,True,311,Biraz kalkmak istiyorum.,3,21,16,,False,False,2,12.4
+S4,ngram,True,312,Çorabımı çıkar.,2,13,10,,False,False,1,1.5
+S4,ngram,True,313,Tırnaklarımı kes.,2,15,16,,False,False,2,5.4
+S4,ngram,True,314,Üzülme.,1,6,7,,False,False,1,0.1
+S4,ngram,True,315,Nereye gittin?,2,12,13,,False,False,2,1.3
+S4,ngram,True,316,Neden gelmedin?,2,13,14,,False,False,2,0.9
+S4,ngram,True,317,Yemek hazır mı?,3,12,9,,False,False,1,5.7
+S4,ngram,True,318,Beni anlıyor musun?,3,16,15,,False,False,2,4.2
+S4,ngram,True,319,İyi misin?,2,8,5,2,False,True,0,1.3
+S4,ngram,True,320,Yanlış.,1,6,7,,False,False,1,2.8
+S4,ngram,True,321,Var.,1,3,2,1,True,True,0,0.4
+S4,ngram,True,322,Gidebilirsin.,1,12,13,,False,False,1,0.3
+S4,ngram,True,323,Sonra gel.,2,8,7,,False,False,1,7.2
+S4,ngram,True,324,İyi uykular.,2,10,11,,False,False,2,1.4

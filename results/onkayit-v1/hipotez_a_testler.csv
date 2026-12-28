@@ -1,0 +1,7 @@
+hipotez,karsilastirma,test,n,birinci,ikinci,fark,ga_alt,ga_ust,etki,etki_adi,istatistik,p,p_holm,not
+H-A1,"S1 → S4 (ince ayarlı, bağlamsız)",Wilcoxon işaretli sıralar,295,17.5051,17.8508,1.0000,0.0000,1.0000,0.3114,sıra-iki serili r,7628.0000,0.000071,,birinci/ikinci: ortalama seçim; fark: medyan; sıfır fark 85 cümle
+H-A2,"S1 → S2 (ince ayarlı, bağlamsız)",kesin McNemar,295,0.0237,0.1051,0.0814,0.0475,0.1153,0.0814,oran farkı,2.0000,0.000003,0.000015,"yalnız birinci doğru 2, yalnız ikinci doğru 26"
+H-A2,"S1 → S3 (ince ayarlı, bağlamsız)",kesin McNemar,295,0.0237,0.0780,0.0542,0.0271,0.0814,0.0542,oran farkı,1.0000,0.000145,0.000580,"yalnız birinci doğru 1, yalnız ikinci doğru 17"
+H-A2,"S1 → S4 (ince ayarlı, bağlamsız)",kesin McNemar,295,0.0237,0.0441,0.0203,0.0068,0.0373,0.0203,oran farkı,0.0000,0.031250,0.062500,"yalnız birinci doğru 0, yalnız ikinci doğru 6"
+H-A3,"sıfır atış → ince ayarlı (S1, bağlamsız)",kesin McNemar,295,0.0034,0.0237,0.0203,0.0068,0.0373,0.0203,oran farkı,0.0000,0.031250,0.062500,"yalnız birinci doğru 0, yalnız ikinci doğru 6"
+H-A4,"bağlamsız → bağlamlı (ince ayarlı, S1)",kesin McNemar,295,0.0237,0.0780,0.0542,0.0237,0.0847,0.0542,oran farkı,3.0000,0.000855,0.002566,"yalnız birinci doğru 3, yalnız ikinci doğru 19"
