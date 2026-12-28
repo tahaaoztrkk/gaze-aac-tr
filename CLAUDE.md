@@ -57,7 +57,8 @@ frontend/src/
   lib/               ws.ts (yeniden bağlanan GazeSocket), speech.ts (Web Speech API, tr-TR)
   components/        TargetTile, CandidateList, StatusBar, StudyPanel, GazeCursor,
                      CalibrationScreen (kamera modunda kalibrasyon + GazeHoldBanner)
-  features/keyboard/ layout.ts: 12 hücrelik ızgara, iki adımlı harf seçimi (grup → harf), S4 etiket satırı
+  features/keyboard/ layout.ts: 12 hücrelik 6×2 ızgara (eylemler alt satırın son 4 hücresi), iki adımlı
+                     harf seçimi (grup → harf), S4 etiket ekranı
   features/study/    useStudy (plan akışı), normalize.ts (sunucudaki normalize_sentence'ın eşi)
   features/gaze/     Tarayıcıda MediaPipe: camera, landmarker, useFaceTracking, features.ts
                      (features.py'nin birebir eşi), gazeLinear.ts, dwellTrial.ts (?bakis D denemesi),
@@ -444,8 +445,11 @@ Aynı karelerde esnetmeli → esnetmesiz: 3,4→2,4 · 2,3→2,1 · **2,1→2,2 
   yanlış satıra geçebilir.
 - Fiziksel sınır: 9 noktada ekranın %80'i, köşeye göre dikeyde yalnızca ~0,7 mm'dir
   (1–2 piksel); 0,1 mm ≈ 2,3 cm.
-- **Izgara kararı verilmedi.** Ana klavye hâlâ 4×3. Yusuf son sürümle 4×3'te ölçütü geçti (test 3: 2,4° / 2,7°,
-  9/10). Berkay, Polat ve Taha son sürümle 4×3'ü denemedi; kural dördünün de ≥ 8/10 olmasını ister.
+- **Izgara 6×2 (28 Aralık ekip kararı).** Ana klavye 6 sütun × 2 satır; 12 hücre, harf grupları ve
+  `SUFFIX_TAGS` sırası aynı, eylemler alt satırın son 4 hücresi. Kuralın 4×3 adımı
+  (`?bakis&alan=uygulama`, herkes) tamamlanmadan geçildi; ölçümler ve bu sapma ön kayıt günlüğüne yazılır.
+  6×2'de tuşun kısa kenarı eni (pencerenin %15,2'si); ana uygulamadaki tuş `?bakis&izgara=6x2&alan=uygulama`
+  hücresinden aralık (`GAP`) kadar dar olduğu için `?deney`'deki θ `?bakis`'tekinden biraz küçüktür.
 - Sağ-sol hata farkı kayıttan kayda yön değiştiriyor; karar için kullanılmamalı.
 - Gözlüksüz ölçüm yapılmadı, gözlüğün etkisi bilinmiyor.
 - Klavyenin altındaki ince boşluğa (y > 0,98) düşen bakış hiçbir tuşu seçmiyordu; 26 Aralık'ta
@@ -467,8 +471,8 @@ Aynı karelerde esnetmeli → esnetmesiz: 3,4→2,4 · 2,3→2,1 · **2,1→2,2 
    `fitLinear`), `browserGaze.ts` (`fineTune`, `postureWarning`),
    `useWebcamGaze.ts` (`calibrate`).
 
-Karar bekleyenler: dengeli karma + ince ayar `main`'e girsin mi, 4×3 mü 6×2 mi,
-`LEGACY_SPEC` kıyası ve teşhis satırları deneyden önce kaldırılsın mı.
+Karar bekleyenler: dengeli karma + ince ayar `main`'e girsin mi,
+`LEGACY_SPEC` kıyası ve teşhis satırları deneyden önce kaldırılsın mı (ızgara: 6×2, 28 Aralık).
 
 ## Çalıştırma ve test
 
@@ -524,9 +528,13 @@ rezerve edilir. Ayrıntılı kurulum, ince ayar ve llama.cpp adımları
   geçen kalibrasyonda bile kayar (kamerayla denemede yanlış cümle seçildi). Ölçüm
   (Playwright, 1280×720'den 1920×1080'e 7 pencere boyutu, `?deney`'de hedef cümle
   görünürken): aday / tuş kısa kenar oranı 1,13–1,36; önceki alt alta ya da
-  2 sütun × 3 satır düzende aynı koşulda 0,24–0,40'tı. Üst alana satır eklenirse
-  (ör. hedef cümlenin altına bir şey) bu oran yeniden ölçülür. Yanıt süresi bu yüzden aday listesinin altında
-  değil, durum çubuğundadır (`yanıt: … ms`).
+  2 sütun × 3 satır düzende aynı koşulda 0,24–0,40'tı. 6×2'de (28 Aralık) tuşun kısa
+  kenarı eni oldu ve ~%33 büyüdü; hedef cümle adayların üstünde ayrı satırdayken oran
+  0,83–1,02'ye düştü. Bu yüzden deneyde hedef cümle sol sütunun (kısaltmanın) başında durur
+  ve sol sütun dardır (`.composer`, pencerenin %16'sı): 8 pencere boyutunda (1280×720–1920×1200)
+  oran `?deney`'de ve ana sayfada 1,04–1,07. Beş adayın eni en az beş tuş eni (%76) olmalı;
+  sol sütun genişletilirse ya da üst alana satır eklenirse bu oran yeniden ölçülür. Yanıt süresi
+  bu yüzden aday listesinin altında değil, durum çubuğundadır (`yanıt: … ms`).
 - **Cümle normalleştirme:** `study/protocol.py:normalize_sentence` ile
   `frontend/src/features/study/normalize.ts` aynı kuralı uygular.
 - **Simülasyon kuralları:** varsayılan deneme sınırı yok (`MAX_ROUNDS = 0`,

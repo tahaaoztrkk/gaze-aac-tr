@@ -110,7 +110,7 @@ yalnızca kelimelerin ilk harflerini yazıyorsunuz, örneğin 'saat kaç' için 
 sistem birkaç cümle öneriyor, doğru olanı seçiyorsunuz. Doğru cümle listede yoksa bir kelimeyi açık yazıp yeniden
 deneyebilirsiniz."
 
-» "Her bölümde ekranın üstünde yazmanızı istediğimiz cümle görünecek. Cümle doğru seslendirilince kendiliğinden sıradakine
+» "Her bölümde ekranın sol üstünde yazmanızı istediğimiz cümle görünecek. Cümle doğru seslendirilince kendiliğinden sıradakine
 geçilir. Hız önemli ama acele etmeyin; yanlış yazarsanız Sil ile düzeltebilirsiniz."
 
 - [ ] Katılımcı anladığını söyledi. Eğitimde **örnek cümle olarak deney cümlelerinden hiçbiri kullanılmaz.** Örnek ('saat kaç')
