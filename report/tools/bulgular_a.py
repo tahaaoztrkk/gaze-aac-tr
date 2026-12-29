@@ -363,7 +363,7 @@ def table_4_2(tests: Sequence[Test], n: int, stamp: str) -> Table:
             "p (Holm)",
         ],
         rows=rows,
-        widths_cm=[2.1, 4.25, 1.35, 1.6, 3.05, 1.25, 1.5],
+        widths_cm=[2.1, 3.9, 1.35, 1.6, 3.05, 1.55, 1.55],
         align="llrrrrr",
         note=note,
     )

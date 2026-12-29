@@ -1,0 +1,326 @@
+sema,saglayici,baglam,cumle_no,cumle,kelime,harf,secim,ilk_sira,ilk1,ilk5,bulunan_tur,gecikme_ms
+S2,hf_local+lora,False,0,Acıktım.,1,7,8,,False,False,1,12972.0
+S2,hf_local+lora,False,1,Kahve içebilir miyim?,3,18,10,,False,False,1,14137.4
+S2,hf_local+lora,False,2,Ilık su istiyorum.,3,15,7,1,True,True,0,5256.7
+S2,hf_local+lora,False,3,"Doydum, teşekkürler.",2,17,9,,False,False,1,12202.3
+S2,hf_local+lora,False,4,Biraz daha yemek istiyorum.,4,23,9,1,True,True,0,7156.9
+S2,hf_local+lora,False,5,Dışarı çıkmak istiyorum.,3,21,7,1,True,True,0,3682.6
+S2,hf_local+lora,False,6,Biraz temiz hava almak istiyorum.,5,28,11,1,True,True,0,9643.9
+S2,hf_local+lora,False,7,Bahçeye çıkmak istiyorum.,3,22,12,,False,False,1,12846.5
+S2,hf_local+lora,False,8,Nefes almakta zorlanıyorum.,3,24,15,,False,False,2,19423.3
+S2,hf_local+lora,False,9,Nefesim daralıyor.,2,16,10,,False,False,1,12454.5
+S2,hf_local+lora,False,10,Midem bulanıyor.,2,14,5,3,False,True,0,6846.2
+S2,hf_local+lora,False,11,Kusacak gibiyim.,2,14,10,,False,False,1,12869.5
+S2,hf_local+lora,False,12,Ateşim var gibi.,3,13,11,,False,False,1,13076.7
+S2,hf_local+lora,False,13,Kulağım ağrıyor.,2,14,5,3,False,True,0,6464.0
+S2,hf_local+lora,False,14,Oturmak istiyorum.,2,16,5,1,True,True,0,6543.4
+S2,hf_local+lora,False,15,Kolumu düzeltir misin?,3,19,7,2,False,True,0,7292.8
+S2,hf_local+lora,False,16,Bacağımı biraz oynatır mısın?,4,25,15,,False,False,1,16503.6
+S2,hf_local+lora,False,17,Kafamı sağa çevirir misin?,4,22,13,,False,False,1,15923.3
+S2,hf_local+lora,False,18,Yüzümü kurular mısın?,3,18,16,,False,False,2,21997.0
+S2,hf_local+lora,False,19,Tıraş olmak istiyorum.,3,19,7,1,True,True,0,8438.8
+S2,hf_local+lora,False,20,Sakalımı tıraş eder misin?,4,22,15,,False,False,1,14285.7
+S2,hf_local+lora,False,21,Sakalım uzadı.,2,12,10,,False,False,1,9266.6
+S2,hf_local+lora,False,22,Yatak ıslandı.,2,12,8,,False,False,1,9166.6
+S2,hf_local+lora,False,23,Bugün kendimi iyi hissediyorum.,4,27,12,,False,False,1,12288.9
+S2,hf_local+lora,False,24,Yanımda kalır mısın?,3,17,12,,False,False,1,11730.7
+S2,hf_local+lora,False,25,Bana kızgın mısın?,3,15,9,,False,False,1,9980.0
+S2,hf_local+lora,False,26,Kızgın mısın?,2,11,9,,False,False,1,10536.1
+S2,hf_local+lora,False,27,Nereye gidiyorsun?,2,16,9,,False,False,1,9067.5
+S2,hf_local+lora,False,28,Haberlerde ne var?,3,15,15,,False,False,1,12259.6
+S2,hf_local+lora,False,29,Neden geç kaldın?,3,14,7,1,True,True,0,6987.2
+S2,hf_local+lora,False,30,Ne oldu?,2,6,7,,False,False,2,17259.1
+S2,hf_local+lora,False,31,Bir sorun mu var?,4,13,9,1,True,True,0,7114.9
+S2,hf_local+lora,False,32,Bu ne kadar sürecek?,4,16,9,1,True,True,0,6310.1
+S2,hf_local+lora,False,33,Bayramda kim gelecek?,3,18,13,,False,False,1,13510.4
+S2,hf_local+lora,False,34,Hoş geldin.,2,9,5,1,True,True,0,6636.5
+S2,hf_local+lora,False,35,"Hoş geldiniz, buyurun.",3,18,14,,False,False,2,16770.0
+S2,hf_local+lora,False,36,Çok güzel olmuş.,3,13,7,1,True,True,0,7667.8
+S2,hf_local+lora,False,37,Çok komiksin.,2,11,12,,False,False,2,17029.4
+S2,hf_local+lora,False,38,Yine gel.,2,7,8,,False,False,2,14568.3
+S2,hf_local+lora,False,39,Yine bekleriz.,2,12,13,,False,False,2,17082.6
+S2,hf_local+lora,False,40,Çay demlendi mi?,3,13,14,,False,False,2,20150.1
+S2,hf_local+lora,False,41,Çayım soğudu.,2,11,12,,False,False,2,15401.5
+S2,hf_local+lora,False,42,Çayımı tazeler misin?,3,18,16,,False,False,2,22417.5
+S2,hf_local+lora,False,43,Pipet bitmiş.,2,11,12,,False,False,,18043.7
+S2,hf_local+lora,False,44,Peynir ve zeytin istiyorum.,4,23,9,1,True,True,0,8511.7
+S2,hf_local+lora,False,45,Karpuz keser misin?,3,16,11,,False,False,1,15418.6
+S2,hf_local+lora,False,46,Şekersiz olsun.,2,13,11,,False,False,1,8490.6
+S2,hf_local+lora,False,47,Ellerim kurudu.,2,13,5,1,True,True,0,5912.5
+S2,hf_local+lora,False,48,Kulaklarımı temizler misin?,3,24,16,,False,False,1,15196.7
+S2,hf_local+lora,False,49,Ojemi sürer misin?,3,15,10,,False,False,1,13693.9
+S2,hf_local+lora,False,50,Banyoda sandalyeye oturayım.,3,25,26,,False,False,3,22004.7
+S2,hf_local+lora,False,51,Tenime pudra sürer misin?,4,21,13,,False,False,1,15278.8
+S2,hf_local+lora,False,52,Kaloriferi açar mısın?,3,19,7,2,False,True,0,7071.8
+S2,hf_local+lora,False,53,Vantilatörü bana çevirme.,3,22,23,,False,False,3,28580.4
+S2,hf_local+lora,False,54,Çiçekleri sulamayı unutma.,3,23,14,,False,False,1,15667.6
+S2,hf_local+lora,False,55,Çiçekleri pencerenin önüne koy.,4,27,16,,False,False,1,15449.8
+S2,hf_local+lora,False,56,Yazılar çok küçük.,3,15,12,,False,False,1,7033.6
+S2,hf_local+lora,False,57,Bunu kaldırır mısın?,3,17,15,,False,False,2,19232.5
+S2,hf_local+lora,False,58,Yardıma ihtiyacım var.,3,19,12,,False,False,1,10724.0
+S2,hf_local+lora,False,59,Ne istediğimi tahmin edebilir misin?,5,31,11,2,False,True,0,8840.4
+S2,hf_local+lora,False,60,Su içerken başımı tutar mısın?,5,25,11,1,True,True,0,7986.3
+S2,hf_local+lora,False,61,Sıcak bir çorba iyi gelir.,5,21,18,,False,False,3,29509.5
+S2,hf_local+lora,False,62,Simit alır mısın?,3,14,10,,False,False,1,13859.6
+S2,hf_local+lora,False,63,Kuru fasulye yemek istiyorum.,4,25,9,1,True,True,0,8488.5
+S2,hf_local+lora,False,64,Salata yapar mısın?,3,16,11,,False,False,1,13528.8
+S2,hf_local+lora,False,65,Salatayı ince doğrar mısın?,4,23,15,,False,False,1,15338.4
+S2,hf_local+lora,False,66,Çekirdeksiz üzüm istiyorum.,3,24,16,,False,False,1,15306.2
+S2,hf_local+lora,False,67,Kaşlarımı alır mısın?,3,18,14,,False,False,1,14808.9
+S2,hf_local+lora,False,68,Tıraş makinesini getirir misin?,4,27,20,,False,False,2,16398.3
+S2,hf_local+lora,False,69,Uyumadan önce biraz kitap okuyalım.,5,30,11,2,False,True,0,8006.9
+S2,hf_local+lora,False,70,Kedimi sevmek istiyorum.,3,21,15,,False,False,2,19841.8
+S2,hf_local+lora,False,71,Çöpü boşaltır mısın?,3,17,7,3,False,True,0,7373.3
+S2,hf_local+lora,False,72,Takvimi göreceğim yere koy.,4,23,14,,False,False,1,15865.7
+S2,hf_local+lora,False,73,"Sesi kapat, sadece görüntü kalsın.",5,28,29,,False,False,5,51355.5
+S2,hf_local+lora,False,74,Bilgisayarda oyun oynamak istiyorum.,4,32,19,,False,False,1,15947.8
+S2,hf_local+lora,False,75,Ağrım ondan sekiz.,3,15,10,,False,False,1,14326.9
+S2,hf_local+lora,False,76,Ağrı gece artıyor.,3,15,11,,False,False,2,21043.4
+S2,hf_local+lora,False,77,Zonklayan bir ağrı var.,4,19,16,,False,False,1,10702.9
+S2,hf_local+lora,False,78,Dünden beri ağrım var.,4,18,9,1,True,True,0,7591.1
+S2,hf_local+lora,False,79,Bu ağrıyı daha önce hiç yaşamadım.,6,28,17,,False,False,2,24517.2
+S2,hf_local+lora,False,80,Bu ilaçtan sonra başım dönüyor.,5,26,16,,False,False,2,25055.8
+S2,hf_local+lora,False,81,İlacım bitmek üzere.,3,17,7,1,True,True,0,6867.6
+S2,hf_local+lora,False,82,Bu ilacın adı ne?,4,13,9,1,True,True,0,6407.0
+S2,hf_local+lora,False,83,Bu ilaç ne için?,4,12,9,2,False,True,0,6669.3
+S2,hf_local+lora,False,84,İlaç kutularını bana göster.,4,24,19,,False,False,2,29844.6
+S2,hf_local+lora,False,85,Sonuçlarımı doktora gösterdin mi?,4,29,30,,False,False,3,25045.5
+S2,hf_local+lora,False,86,Kan verirken acıdı.,3,16,17,,False,False,3,28255.1
+S2,hf_local+lora,False,87,Film çekilecek mi?,3,15,16,,False,False,2,19150.2
+S2,hf_local+lora,False,88,Raporumu yeniletmemiz gerekiyor.,3,29,23,,False,False,2,21737.8
+S2,hf_local+lora,False,89,Hastanede kalmak istemiyorum.,3,26,14,,False,False,1,12325.8
+S2,hf_local+lora,False,90,Kararı ben vermek istiyorum.,4,24,13,,False,False,1,16935.3
+S2,hf_local+lora,False,91,Biraz düşünmem lazım.,3,18,7,2,False,True,0,6534.2
+S2,hf_local+lora,False,92,Öksürmekte zorlanıyorum.,2,22,13,,False,False,1,10461.8
+S2,hf_local+lora,False,93,Hıçkırık tuttu.,2,13,14,,False,False,2,17336.9
+S2,hf_local+lora,False,94,Hapşırık geliyor.,2,15,16,,False,False,2,18645.4
+S2,hf_local+lora,False,95,Ağzımda yara var.,3,14,7,1,True,True,0,6288.7
+S2,hf_local+lora,False,96,Yaram kötü kokuyor.,3,16,10,,False,False,1,14899.4
+S2,hf_local+lora,False,97,Ayaklarım şişti.,2,14,5,1,True,True,0,6474.6
+S2,hf_local+lora,False,98,Kaslarım seğiriyor.,2,17,11,,False,False,1,11397.0
+S2,hf_local+lora,False,99,Bugün egzersiz yapamayacağım.,3,26,27,,False,False,3,28938.2
+S2,hf_local+lora,False,100,Uyuyunca geçer.,2,13,11,,False,False,1,11870.5
+S2,hf_local+lora,False,101,Yüzüstü yatamıyorum.,2,18,19,,False,False,2,18864.3
+S2,hf_local+lora,False,102,Düşeceğim gibi hissediyorum.,3,25,14,,False,False,1,15162.8
+S2,hf_local+lora,False,103,Biraz daha sağa.,3,13,7,1,True,True,0,5827.9
+S2,hf_local+lora,False,104,Biraz daha aşağı.,3,14,7,2,False,True,0,6093.1
+S2,hf_local+lora,False,105,Yatak hareket etmiyor.,3,19,15,,False,False,2,21644.3
+S2,hf_local+lora,False,106,Askıyı düzgün tak.,3,15,15,,False,False,2,20806.6
+S2,hf_local+lora,False,107,Askı beni sıkıyor.,3,15,11,,False,False,2,22687.2
+S2,hf_local+lora,False,108,Kaldırırken korkuyorum.,2,21,14,,False,False,1,12144.2
+S2,hf_local+lora,False,109,Masaya yanaşmak istiyorum.,3,23,17,,False,False,2,16100.0
+S2,hf_local+lora,False,110,Sandalyenin minderi kaydı.,3,23,24,,False,False,3,27008.3
+S2,hf_local+lora,False,111,Kapıdan geçerken dikkat et.,4,23,20,,False,False,2,22977.2
+S2,hf_local+lora,False,112,Ayağım yatağın ucuna değiyor.,4,25,18,,False,False,2,25953.0
+S2,hf_local+lora,False,113,Başımı biraz öne eğer misin?,5,23,11,3,False,True,0,8092.6
+S2,hf_local+lora,False,114,Battaniye çok ağır.,3,16,14,,False,False,1,6506.7
+S2,hf_local+lora,False,115,Kıyafetimi düzeltir misin?,3,23,15,,False,False,1,14642.4
+S2,hf_local+lora,False,116,Kolyemi takar mısın?,3,17,12,,False,False,1,14252.3
+S2,hf_local+lora,False,117,Gözlüğüm burnumdan kaydı.,3,22,20,,False,False,2,21170.3
+S2,hf_local+lora,False,118,Göz merhemimi sürer misin?,4,22,17,,False,False,2,25403.7
+S2,hf_local+lora,False,119,Dişlerimi diş ipiyle temizler misin?,5,31,18,,False,False,1,20450.2
+S2,hf_local+lora,False,120,Kameranın önünde bir şey var.,5,24,18,,False,False,1,14402.9
+S2,hf_local+lora,False,121,Masayı yatağın üstüne getir.,4,24,18,,False,False,2,23476.4
+S2,hf_local+lora,False,122,Sesini duymak bana iyi geldi.,5,24,19,,False,False,2,22956.1
+S2,hf_local+lora,False,123,"Bunu duyunca gözlerim doldu, sevinçten.",5,33,11,2,False,True,0,8898.0
+S2,hf_local+lora,False,124,Eskisi gibi olamayacağım için üzülüyorum.,5,36,27,,False,False,3,34581.8
+S2,hf_local+lora,False,125,Yürüyemediğim için üzülüyorum.,3,27,18,,False,False,1,16244.6
+S2,hf_local+lora,False,126,Kırgınım.,1,8,9,,False,False,1,11306.0
+S2,hf_local+lora,False,127,Kimse beni anlamıyor.,3,18,10,,False,False,1,11874.3
+S2,hf_local+lora,False,128,Bazen çok yalnız hissediyorum.,4,26,12,,False,False,1,14735.1
+S2,hf_local+lora,False,129,Hiçbir şey yapmak istemiyorum.,4,26,13,,False,False,1,14727.3
+S2,hf_local+lora,False,130,Kafam çok karışık.,3,15,10,,False,False,1,10285.1
+S2,hf_local+lora,False,131,Kendime kızıyorum.,2,16,10,,False,False,1,13711.5
+S2,hf_local+lora,False,132,Sesini duymayı özledim.,3,20,16,,False,False,2,22077.9
+S2,hf_local+lora,False,133,Saçımı okşar mısın?,3,16,14,,False,False,2,20784.1
+S2,hf_local+lora,False,134,Kendimi suçlu hissediyorum.,3,24,12,,False,False,1,15783.2
+S2,hf_local+lora,False,135,Allah'a şükür.,3,11,12,,False,False,,29626.4
+S2,hf_local+lora,False,136,Cihazla konuşabildiğim için mutluyum.,4,33,26,,False,False,2,24628.5
+S2,hf_local+lora,False,137,Benden bir şey saklamayın.,4,22,9,1,True,True,0,7272.9
+S2,hf_local+lora,False,138,"Bana şaka yapma, ciddiyim.",4,21,16,,False,False,3,30751.6
+S2,hf_local+lora,False,139,Bu fotoğraf bana eski günleri hatırlattı.,6,35,13,1,True,True,0,9390.9
+S2,hf_local+lora,False,140,Çocukluğumu düşündüm.,2,19,14,,False,False,1,14288.2
+S2,hf_local+lora,False,141,Askerlik anılarımı anlatayım.,3,26,20,,False,False,2,22671.4
+S2,hf_local+lora,False,142,Bayram hangi gün?,3,14,14,,False,False,2,20654.0
+S2,hf_local+lora,False,143,Saatler ileri mi alındı?,4,20,21,,False,False,4,29862.7
+S2,hf_local+lora,False,144,Neden bu kadar sessizsin?,4,21,9,3,False,True,0,7105.4
+S2,hf_local+lora,False,145,"Neden bugün bu kadar sessizsin, iyi misin?",7,34,31,,False,False,5,48457.6
+S2,hf_local+lora,False,146,Dinlenebildin mi?,2,15,16,,False,False,1,11386.9
+S2,hf_local+lora,False,147,Bir şey ister misin?,4,16,14,,False,False,3,24650.8
+S2,hf_local+lora,False,148,Ocağı kapattın mı?,3,15,16,,False,False,2,22700.2
+S2,hf_local+lora,False,149,Cihazın ayarları doğru mu?,4,22,14,,False,False,1,15604.4
+S2,hf_local+lora,False,150,Hafta sonu kim burada?,4,18,19,,False,False,4,38200.1
+S2,hf_local+lora,False,151,Benim fikrimi sordunuz mu?,4,22,23,,False,False,3,29591.6
+S2,hf_local+lora,False,152,Ne yapmamı istersin?,3,17,12,,False,False,2,9671.5
+S2,hf_local+lora,False,153,Ne izliyorsun?,2,12,13,,False,False,2,18730.3
+S2,hf_local+lora,False,154,Bu nasıl çalışıyor?,3,16,17,,False,False,3,27091.4
+S2,hf_local+lora,False,155,Bunu nereden duydun?,3,17,7,1,True,True,0,6653.9
+S2,hf_local+lora,False,156,Ekranı görebiliyor musun?,3,22,11,,False,False,1,15579.0
+S2,hf_local+lora,False,157,Bu kelimeyi nasıl yazarım?,4,22,23,,False,False,4,35162.1
+S2,hf_local+lora,False,158,Videoyu tekrar açar mısın?,4,22,14,,False,False,1,16556.3
+S2,hf_local+lora,False,159,Yeni bir uygulama yükleyebilir misin?,5,32,30,,False,False,4,40511.7
+S2,hf_local+lora,False,160,Ne zaman?,2,7,5,1,True,True,0,2630.2
+S2,hf_local+lora,False,161,Olur mu?,2,6,5,1,True,True,0,4845.7
+S2,hf_local+lora,False,162,Bekler misin?,2,11,9,,False,False,1,11857.9
+S2,hf_local+lora,False,163,Hoşça kal.,2,8,8,,False,False,1,12741.3
+S2,hf_local+lora,False,164,Rahat uyu.,2,8,9,,False,False,,15195.5
+S2,hf_local+lora,False,165,Haklısın.,1,8,9,,False,False,1,11174.2
+S2,hf_local+lora,False,166,Şimdi olmaz.,2,10,5,1,True,True,0,4990.7
+S2,hf_local+lora,False,167,Lütfen yavaş.,2,11,12,,False,False,2,10809.8
+S2,hf_local+lora,False,168,Dert etme.,2,8,9,,False,False,,17628.2
+S2,hf_local+lora,False,169,Olur böyle şeyler.,3,15,16,,False,False,3,25665.7
+S2,hf_local+lora,False,170,Hayırlı ramazanlar.,2,17,5,1,True,True,0,6145.4
+S2,hf_local+lora,False,171,Allah kabul etsin.,3,15,13,,False,False,2,21013.9
+S2,hf_local+lora,False,172,Ağzına sağlık.,2,12,9,,False,False,1,13338.0
+S2,hf_local+lora,False,173,Buna sevindim.,2,12,7,,False,False,1,11662.1
+S2,hf_local+lora,False,174,Dinliyorum.,1,10,11,,False,False,1,11545.1
+S2,hf_local+lora,False,175,Ona merak etmemesini söyle.,4,23,21,,False,False,3,26847.6
+S2,hf_local+lora,False,176,Telefonu sessize al.,3,17,7,1,True,True,0,8987.2
+S2,hf_local+lora,False,177,Bir dahakine çocukları da getir.,5,27,28,,False,False,5,54203.6
+S2,hf_local+lora,False,178,Yaşlandık artık.,2,14,12,,False,False,1,13481.7
+S2,hf_local+lora,False,179,Senin yaşında ben de öyleydim.,5,25,19,,False,False,2,24630.8
+S2,hf_local+lora,False,180,Bu da geçer.,3,9,10,,False,False,3,24241.7
+S2,hf_local+lora,False,181,Suyumu her saat başı hatırlatır mısın?,6,32,30,,False,False,5,58256.9
+S2,hf_local+lora,False,182,Gece uyanırsam yanımda su olsun.,5,27,25,,False,False,3,37281.2
+S2,hf_local+lora,False,183,Şeker hastası olduğum için tatlıyı az ver.,7,35,35,,False,False,5,64067.8
+S2,hf_local+lora,False,184,Komşunun getirdiği böreği ısıtır mısın?,5,34,24,,False,False,2,27977.4
+S2,hf_local+lora,False,185,Markete gidersen bana yoğurt ve muz al.,7,32,32,,False,False,4,50997.2
+S2,hf_local+lora,False,186,Pişik kremini çekmecenin içine koymuştuk.,5,36,37,,False,False,5,59674.0
+S2,hf_local+lora,False,187,Bugün odamı birlikte toplayalım.,4,28,21,,False,False,3,28777.6
+S2,hf_local+lora,False,188,Gazetedeki bulmacayı birlikte çözelim mi?,5,36,32,,False,False,3,39959.0
+S2,hf_local+lora,False,189,Bugünkü gazeteyi bana baştan sona okur musun?,7,38,32,,False,False,4,53620.4
+S2,hf_local+lora,False,190,Bir şey istediğimde gözümü iki kez kırpacağım.,7,39,30,,False,False,4,48702.1
+S2,hf_local+lora,False,191,Sağ omzumdaki ağrı sabahtan beri geçmedi.,6,35,29,,False,False,4,52467.4
+S2,hf_local+lora,False,192,Ağrı kesiciyi aç karnına verince midem yanıyor.,7,40,36,,False,False,6,75768.3
+S2,hf_local+lora,False,193,Göz damlamı günde üç kez damlatman gerekiyor.,7,38,32,,False,False,6,69875.7
+S2,hf_local+lora,False,194,Gece maskeyi takınca daha rahat uyuyorum.,6,35,25,,False,False,3,33865.2
+S2,hf_local+lora,False,195,Maskenin kayışlarını biraz gevşetir misin?,5,37,26,,False,False,2,28052.0
+S2,hf_local+lora,False,196,Kan tahlili için sabah aç gitmem gerekiyor.,7,36,30,,False,False,6,65487.7
+S2,hf_local+lora,False,197,Bugün dünden biraz daha güçsüz hissediyorum.,6,38,29,,False,False,5,51589.5
+S2,hf_local+lora,False,198,Uyumadan önce yatağı tamamen düz yapar mısın?,7,38,27,,False,False,3,46582.8
+S2,hf_local+lora,False,199,Dizlerimin altına küçük bir yastık koyarsan belim rahatlar.,8,51,46,,False,False,7,92627.6
+S2,hf_local+lora,False,200,Gece yatak korkuluklarını kaldırmayı unutma.,5,39,28,,False,False,3,35001.6
+S2,hf_local+lora,False,201,Beni koltuğa geçirirken kaldırma cihazını kullanalım.,6,47,34,,False,False,4,51656.4
+S2,hf_local+lora,False,202,Saçımı arkadan toplarsan yüzüme düşmez.,5,34,31,,False,False,4,51510.5
+S2,hf_local+lora,False,203,Bugün bahçeden gelen kuş sesleri beni çok mutlu etti.,9,44,28,,False,False,2,34502.2
+S2,hf_local+lora,False,204,Bu cihaz sayesinde yeniden konuşabildiğim için mutluyum.,7,49,42,,False,False,5,55974.7
+S2,hf_local+lora,False,205,"Bana acıyarak bakmanızı istemiyorum, ben hâlâ aynı insanım.",8,50,46,,False,False,7,102526.4
+S2,hf_local+lora,False,206,Hastalığım hakkında açık konuşmanızı tercih ederim.,6,45,38,,False,False,4,53588.7
+S2,hf_local+lora,False,207,Raporumu yenilemek için hangi hastaneye gitmemiz gerekiyor?,7,52,40,,False,False,5,61862.9
+S2,hf_local+lora,False,208,Okullar açılınca torunlar daha az mı gelecek?,7,38,20,,False,False,1,15408.7
+S2,hf_local+lora,False,209,Benimle konuşurken bana bakarsan daha iyi anlarım.,7,43,36,,False,False,4,49745.9
+S2,hf_local+lora,False,210,Grubumuza herkese teşekkür ettiğimi yazar mısın?,6,42,37,,False,False,4,47262.6
+S2,hf_local+lora,False,211,Gelirken bana gazete getirmeyi unutma.,5,33,23,,False,False,3,32784.8
+S2,hf_local+lora,False,212,Kahvaltıdan sonra gazeteye bakalım.,4,31,27,,False,False,3,39489.6
+S2,hf_local+lora,False,213,İkindi çayını birlikte içelim.,4,26,23,,False,False,3,33607.7
+S2,hf_local+lora,False,214,Gece yarısı acıkırsam bisküvi verirsin.,5,34,35,,False,False,5,54645.8
+S2,hf_local+lora,False,215,Balığın kılçıklarını iyice ayıkla.,4,30,24,,False,False,2,18880.3
+S2,hf_local+lora,False,216,Kışın sıcak bir tarhana çorbası iyi gelir.,7,35,32,,False,False,5,58801.0
+S2,hf_local+lora,False,217,Kurumuş çamaşırları katlayalım.,3,28,29,,False,False,3,33681.1
+S2,hf_local+lora,False,218,Ben uyurken süpürge çalıştırma.,4,27,20,,False,False,3,35041.3
+S2,hf_local+lora,False,219,Eski mektuplarımı okumak istiyorum.,4,31,9,2,False,True,0,7749.8
+S2,hf_local+lora,False,220,Balıkların yemini verdin mi?,4,24,21,,False,False,2,23783.4
+S2,hf_local+lora,False,221,Saksıdaki fesleğenden biraz koparır mısın?,5,37,30,,False,False,3,33549.0
+S2,hf_local+lora,False,222,Evden yemek getirebilir misin?,4,26,24,,False,False,3,28944.9
+S2,hf_local+lora,False,223,Ne zaman taburcu olacağımı sordun mu?,6,31,28,,False,False,4,51447.3
+S2,hf_local+lora,False,224,Yatarken sırtım terliyor.,3,22,23,,False,False,3,30156.3
+S2,hf_local+lora,False,225,Ağzımın içinde aft çıktı.,4,21,19,,False,False,3,29638.8
+S2,hf_local+lora,False,226,Diş etlerim şişti.,3,15,8,,False,False,1,10822.7
+S2,hf_local+lora,False,227,Ayak parmaklarım uyuşuyor.,3,23,18,,False,False,2,26260.0
+S2,hf_local+lora,False,228,Dudağımın kenarı çatladı.,3,22,18,,False,False,2,23034.4
+S2,hf_local+lora,False,229,Parmaklarımı tek tek açıp kapat.,5,27,25,,False,False,4,47264.0
+S2,hf_local+lora,False,230,Beni banyoya sandalyeyle götür.,4,27,25,,False,False,3,33198.5
+S2,hf_local+lora,False,231,Ekranın açısını biraz aşağı indir.,5,29,16,,False,False,1,17194.8
+S2,hf_local+lora,False,232,Bu cihazla konuşmaya alışmak zamanımı aldı.,6,37,36,,False,False,5,54863.1
+S2,hf_local+lora,False,233,Benim için bu kadar fedakârlık yapmanızı istemiyorum.,7,46,31,,False,False,5,55942.1
+S2,hf_local+lora,False,234,Hayatın tadını çıkarmaya devam etmek istiyorum.,6,41,32,,False,False,4,48603.2
+S2,hf_local+lora,False,235,"Evde bir şey bozuldu mu, sesler geliyor?",7,32,28,,False,False,6,62863.6
+S2,hf_local+lora,False,236,Bu yıl bayramı nerede geçireceğiz?,5,29,17,,False,False,3,29098.8
+S2,hf_local+lora,False,237,Bu ay elektrik faturası neden bu kadar yüksek?,8,38,17,1,True,True,0,8899.1
+S2,hf_local+lora,False,238,Kahveni nasıl içiyorsun?,3,21,12,,False,False,1,13681.9
+S2,hf_local+lora,False,239,Cenazeye benim yerime sen git.,5,25,25,,False,False,4,40194.3
+S2,hf_local+lora,False,240,Hastanedeki arkadaşıma benden selam götür.,5,37,38,,False,False,5,55281.9
+S2,hf_local+lora,False,241,Kimse beni ziyaret etmeyince unutulmuş hissediyorum.,6,46,37,,False,False,5,59844.8
+S2,hf_local+lora,False,242,İçimdeki korkuyu sana anlatmak istiyorum.,5,36,17,,False,False,1,17218.8
+S2,hf_local+lora,False,243,Barışmak istediğim biri var.,4,24,22,,False,False,2,23025.7
+S2,hf_local+lora,False,244,Yaşadıklarımdan pişman değilim.,3,28,20,,False,False,1,14913.6
+S2,hf_local+lora,False,245,Neşelenmek için komik bir şey izleyelim.,6,34,21,,False,False,1,17430.9
+S2,hf_local+lora,False,246,Bu kadar ilgiye alışkın değilim.,5,27,23,,False,False,4,44403.1
+S2,hf_local+lora,False,247,Heyecandan uyuyamadım.,2,20,21,,False,False,2,20925.5
+S2,hf_local+lora,False,248,Onların mutluluğu benim mutluluğum.,4,31,21,,False,False,2,23612.3
+S2,hf_local+lora,False,249,Saat kaçta güneş batıyor?,4,21,17,,False,False,3,29582.4
+S2,hf_local+lora,False,250,Maç hangi kanalda yayınlanıyor?,4,27,9,2,False,True,0,7981.4
+S2,hf_local+lora,False,251,Eniştem hastaneden çıktı mı?,4,24,14,,False,False,1,15894.5
+S2,hf_local+lora,False,252,Apartmana yeni kim taşındı?,4,23,16,,False,False,1,12747.1
+S2,hf_local+lora,False,253,Bu fotoğraf hangi yıl çekildi?,5,25,20,,False,False,3,35837.5
+S2,hf_local+lora,False,254,Bana yardım etmek için ne yapmam gerekiyor?,7,36,30,,False,False,6,59136.5
+S2,hf_local+lora,False,255,Benim hakkımda ne konuştunuz?,4,25,26,,False,False,4,38795.9
+S2,hf_local+lora,False,256,"Ailen nasıl, herkes iyi mi?",5,21,17,,False,False,2,23709.2
+S2,hf_local+lora,False,257,Bu akşamki sohbet çok güzeldi.,5,25,16,,False,False,2,22502.1
+S2,hf_local+lora,False,258,"Söylediğimi tekrar etmene gerek yok, anladın.",6,38,33,,False,False,4,38276.1
+S2,hf_local+lora,False,259,"İlk kelimeyi doğru tahmin ettin, devam et.",7,34,32,,False,False,5,57764.7
+S2,hf_local+lora,False,260,Lütfen benim yerime cümle tamamlama.,5,31,25,,False,False,4,43456.5
+S2,hf_local+lora,False,261,"Doktor bana sorsun, sana değil.",5,25,26,,False,False,5,48560.3
+S2,hf_local+lora,False,262,Bunu torunlarıma anlatmayı unutma.,4,30,11,,False,False,1,18452.6
+S2,hf_local+lora,False,263,Bunu duyunca çok güleceksin.,4,24,25,,False,False,4,38967.6
+S2,hf_local+lora,False,264,Uzun süre oturunca kuyruk sokumum ağrıyor.,6,36,32,,False,False,5,44464.3
+S2,hf_local+lora,False,265,Beni yataktan kaldırmadan önce çoraplarımı giydir.,6,44,41,,False,False,5,55499.0
+S2,hf_local+lora,False,266,Kaymaz çoraplarımı giydir.,3,23,20,,False,False,2,21903.5
+S2,hf_local+lora,False,267,Eşofmanın lastiği karnımı sıkıyor.,4,30,16,,False,False,1,18273.3
+S2,hf_local+lora,False,268,Yastık kılıfını değiştirir misin?,4,29,19,,False,False,2,20730.8
+S2,hf_local+lora,False,269,Kollarımı battaniyenin altına sok.,4,30,26,,False,False,2,24320.6
+S2,hf_local+lora,False,270,Kulaklığın sesi çok yüksek.,4,23,17,,False,False,1,15775.8
+S2,hf_local+lora,False,271,"Pipetin ucu çok sert, yumuşak olanı ver.",7,32,32,,False,False,6,65993.6
+S2,hf_local+lora,False,272,Çorbanın tuzu tam olmuş.,4,20,18,,False,False,3,29316.9
+S2,hf_local+lora,False,273,Banyo paspasını kurumaya as.,4,24,25,,False,False,3,34054.7
+S2,hf_local+lora,False,274,Gece koridorun ışığı yansın.,4,24,25,,False,False,4,39565.1
+S2,hf_local+lora,False,275,Duvar saati geri kalıyor.,4,21,22,,False,False,4,36839.8
+S2,hf_local+lora,False,276,Sabah kalkınca eklemlerim tutuk oluyor.,5,34,31,,False,False,4,41130.1
+S2,hf_local+lora,False,277,İğneyi karnıma mı yapacaksın?,4,25,26,,False,False,4,43488.8
+S2,hf_local+lora,False,278,Grip aşısı için randevu alalım.,5,26,11,1,True,True,0,6917.0
+S2,hf_local+lora,False,279,Nemlendiricinin suyunu değiştir.,3,29,24,,False,False,2,21652.8
+S2,hf_local+lora,False,280,Tekerlekli sandalyeyi arabanın bagajına koyalım.,5,43,33,,False,False,3,39683.2
+S2,hf_local+lora,False,281,Montumun fermuarını çenemin altına kadar çek.,6,39,32,,False,False,3,43475.7
+S2,hf_local+lora,False,282,Göz takip cihazını sabah ilk iş aç.,7,28,28,,False,False,4,48175.3
+S2,hf_local+lora,False,283,Sizi uzun süre görmeyince çok özlüyorum.,6,34,35,,False,False,,68413.0
+S2,hf_local+lora,False,284,Seninle konuşunca dertlerimi unutuyorum.,4,36,29,,False,False,3,30569.7
+S2,hf_local+lora,False,285,Doğum günümü hatırlamanız beni çok duygulandırdı.,6,43,44,,False,False,6,67611.6
+S2,hf_local+lora,False,286,Kimseye derdimi anlatamıyorum.,3,27,17,,False,False,2,14458.4
+S2,hf_local+lora,False,287,İçimde hiç kin yok.,4,15,13,,False,False,1,18532.3
+S2,hf_local+lora,False,288,Herkesi affettim.,2,15,16,,False,False,2,18041.4
+S2,hf_local+lora,False,289,Bu hafta sonu nereye gideceksiniz?,5,29,30,,False,False,5,42414.1
+S2,hf_local+lora,False,290,Yolculuk kaç saat sürdü?,4,20,16,,False,False,2,16658.2
+S2,hf_local+lora,False,291,Postacı ne getirdi?,3,16,12,,False,False,1,11482.5
+S2,hf_local+lora,False,292,Vekâletname vermem gerekiyor mu?,4,28,18,,False,False,1,13634.9
+S2,hf_local+lora,False,293,Hastane sırası ne zaman bize gelecek?,6,31,27,,False,False,5,52332.2
+S2,hf_local+lora,False,294,Lafın arasında söylemeyi unuttum.,4,29,25,,False,False,3,21746.2
+S2,hf_local+lora,False,295,Komposto istiyorum.,2,17,11,,False,False,1,11353.4
+S2,hf_local+lora,False,296,Kahvaltı istiyorum.,2,17,11,,False,False,1,11631.9
+S2,hf_local+lora,False,297,Sade olsun.,2,9,7,,False,False,1,10604.6
+S2,hf_local+lora,False,298,Perdeyi aç.,2,9,10,,False,False,1,5743.0
+S2,hf_local+lora,False,299,Telefonu şarja tak.,3,16,7,1,True,True,0,7676.2
+S2,hf_local+lora,False,300,Telefonu getir.,2,13,11,,False,False,1,10749.5
+S2,hf_local+lora,False,301,Gazete getir.,2,11,12,,False,False,2,16513.4
+S2,hf_local+lora,False,302,Acil durum.,2,9,7,,False,False,1,11079.5
+S2,hf_local+lora,False,303,Kötü hissediyorum.,2,16,5,2,False,True,0,6834.3
+S2,hf_local+lora,False,304,Kötüyüm.,1,7,8,,False,False,1,12538.3
+S2,hf_local+lora,False,305,Hiç iyi değilim.,3,13,7,2,False,True,0,6303.7
+S2,hf_local+lora,False,306,Sonda rahatsız ediyor.,3,19,10,,False,False,1,13391.6
+S2,hf_local+lora,False,307,Beni çevir.,2,9,5,1,True,True,0,6253.2
+S2,hf_local+lora,False,308,Sola çevir.,2,9,7,,False,False,1,10953.6
+S2,hf_local+lora,False,309,Biraz sola.,2,9,5,2,False,True,0,6156.4
+S2,hf_local+lora,False,310,Elimi tut.,2,8,5,4,False,True,0,5549.2
+S2,hf_local+lora,False,311,Biraz kalkmak istiyorum.,3,21,15,,False,False,2,21807.7
+S2,hf_local+lora,False,312,Çorabımı çıkar.,2,13,11,,False,False,1,12080.6
+S2,hf_local+lora,False,313,Tırnaklarımı kes.,2,15,5,1,True,True,0,6328.2
+S2,hf_local+lora,False,314,Üzülme.,1,6,7,,False,False,1,11062.5
+S2,hf_local+lora,False,315,Nereye gittin?,2,12,9,,False,False,1,8489.0
+S2,hf_local+lora,False,316,Neden gelmedin?,2,13,14,,False,False,2,14397.9
+S2,hf_local+lora,False,317,Yemek hazır mı?,3,12,7,2,False,True,0,7398.3
+S2,hf_local+lora,False,318,Beni anlıyor musun?,3,16,7,2,False,True,0,7630.3
+S2,hf_local+lora,False,319,İyi misin?,2,8,5,1,True,True,0,6128.4
+S2,hf_local+lora,False,320,Yanlış.,1,6,7,,False,False,1,12590.3
+S2,hf_local+lora,False,321,Var.,1,3,4,,False,False,1,12194.3
+S2,hf_local+lora,False,322,Gidebilirsin.,1,12,13,,False,False,1,11263.9
+S2,hf_local+lora,False,323,Sonra gel.,2,8,9,,False,False,2,18477.4
+S2,hf_local+lora,False,324,İyi uykular.,2,10,11,,False,False,2,14891.2

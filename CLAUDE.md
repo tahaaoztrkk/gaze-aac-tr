@@ -71,6 +71,8 @@ data/corpus/aac_sentences.jsonl   ~3.200 cümle (2.907 + 11 Aralık'ta 300 kısa
                                   yapay zekâyla taslaklandı, hepsini Taha okudu (rapor 3.1.6)
 data/study/                       Kullanıcı testi cümleleri (sentences.json) ve anket şablonları
 data/processed/, data/sessions/, models/, results/*   Repoya girmez (.gitignore)
+results/onkayit-v1/               Çalışma A'nın tek test koşusunun çıktıları (26–28 Aralık; repoda, rapordaki
+                                  4.1 tabloları bunlardan üretilir; koşu kaydı hipotezler.md günlüğünde)
 docs/                             architecture, setup, ws-protocol (+ ws-schema.json), hipotezler, yönergeler
 notebooks/qlora_colab.ipynb       Colab'da ince ayar ve GGUF dışa aktarma
 notebooks/test_kosusu_colab.ipynb Çalışma A test koşusu: kilitten önce süre denemesi, sonra bir kez
@@ -547,7 +549,9 @@ rezerve edilir. Ayrıntılı kurulum, ince ayar ve llama.cpp adımları
 
 - **Test kümesi ön kayıt kilidine (`onkayit-v1`) kadar açılmaz**, sonra bir kez
   çalıştırılır (en geç 29 Aralık; `docs/hipotezler.md` 3.2). `test.jsonl` o zamana kadar yalnızca sızıntı
-  denetiminde okunur; simülasyon varsayılan olarak doğrulama kümesinde ölçer.
+  denetiminde okunur; simülasyon varsayılan olarak doğrulama kümesinde ölçer. Koşu 26–28 Aralık'ta
+  yapıldı (`results/onkayit-v1/`); test kümesi yeniden koşulmaz, ayar, istem ya da model değişirse
+  yeni sonuç ek analizdir.
 - Deney cümleleri (`data/study/sentences.json`) derleme eklenmez ve testler
   başladıktan sonra değiştirilmez; bir test bunu denetler, her kayıt dosyanın
   özetini taşır.
