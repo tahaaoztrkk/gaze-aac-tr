@@ -443,7 +443,8 @@ describe('thresholdDeg', () => {
       windowWidthPx: 1920,
       windowHeightPx: 1080,
     };
-    // Ana uygulamanın 4×3 tuşu: 0,232 × 0,2027 (pencereye göre).
+    // 28 Aralık'a kadarki 4×3 tuş: 0,232 × 0,2027 (pencereye göre), kısa kenarı boyu.
+    // 6×2'de kısa kenar eni: bkz. layout.test.ts.
     const { thetaDeg, keyShortCm } = thresholdDeg(0.232, 0.62 / 3 - 0.008, geo);
     const expectedK = (0.62 / 3 - 0.008) * 1080 * (34.5 / 1920);
     expect(keyShortCm).toBeCloseTo(expectedK, 5);

@@ -1,8 +1,14 @@
 /**
  * Türkçe klavye düzeni.
  *
- * Tek tasarım kısıtı: hiçbir hedef 4 cm'den küçük olmayacak. 1920x1080
- * ekranda 3x4'lük ızgara bunu sağlar (hedef başına ~480x240 piksel).
+ * Izgara 6 sütun × 2 satır, 12 hücre (28 Aralık ekip kararı; önceden 4×3).
+ * Hata en çok dikeyde olduğu için tuşu daraltıp uzatmak alanı doğru yöne
+ * verir: kısa kenar (k) 4×3'te tuşun boyuydu, 6×2'de eni; 16:9 ekranda
+ * k ~%33 büyür, θ da onunla (docs/oneri-canli-bakis-mesaji.md, "Güncel
+ * karar kuralı").
+ *
+ * Grup ekranı:  a b c ç | d e f g | ğ h ı i | j k l m | n o ö p | r s ş t
+ *               u ü v y z | Boşluk | Tamamla | Sil | Seslendir | Geri
  *
  * Harf seçimi iki adımlıdır: önce grup, sonra gruptaki harf aynı ızgarada
  * açılır. Bu, 29 harfi 12 hedefe sığdırmanın tek yolu.
@@ -33,8 +39,9 @@ export const LETTER_GROUPS: readonly string[][] = [
  * küme ve aynı sıra: kısaltmada etiketler bu sırayla yazılır.
  *
  * Bir kelimeye birden çok etiket verilebilir ("istemiyorum" ->
- * `i-NEG+PROG+1S`). Sekiz etiket, eylem satırının üstündeki sekiz hücreyi
- * tam doldurur; hal ekleri (-e, -de, -den, -i) bu yüzden listede yok.
+ * `i-NEG+PROG+1S`). Sekiz etiket, eylemlerden önceki sekiz hücreyi (üst
+ * satırın altısı ve alt satırın ilk ikisi) tam doldurur; hal ekleri (-e,
+ * -de, -den, -i) bu yüzden listede yok.
  */
 export const SUFFIX_TAGS: readonly { id: string; label: string }[] = [
   { id: 'NEG', label: 'olumsuz' },
@@ -82,11 +89,12 @@ export function toggleSuffix(abbreviation: string, tag: string): string {
   return next.length > 0 ? `${before}${head}-${next.join('+')}` : `${before}${head}`;
 }
 
-export const GRID_COLUMNS = 4;
-export const GRID_ROWS = 3;
+export const GRID_COLUMNS = 6;
+export const GRID_ROWS = 2;
 
 /**
  * Izgaranın ekranda kapladığı alan (normalize). Üstteki üçte bir metin için.
+ * Izgara 4×3'ten 6×2'ye geçerken bu alan değişmedi.
  * `?bakis&alan=uygulama` bu dikdörtgeni test ızgarasına da uygular (PR #28,
  * dikey hata ana uygulamadaki alçak tuşla aynı büyüklükte ölçülsün diye).
  */
@@ -200,9 +208,11 @@ export function buildTargets(
     });
   }
 
-  // Eylemler her zaman son satırda, sabit konumda: kullanıcı yerlerini
-  // ezberler ve aramak için ekranı taramak zorunda kalmaz.
-  const actionStart = (GRID_ROWS - 1) * GRID_COLUMNS;
+  // Eylemler her zaman son dört hücrede (alt satırın sağı), sabit konumda:
+  // kullanıcı yerlerini ezberler ve aramak için ekranı taramak zorunda
+  // kalmaz. Satırın başından sayılmaz: 6×2'de alt satırın ilk iki hücresi
+  // 7. harf grubu ve Boşluk'tur (ek ekranında son iki etiket).
+  const actionStart = GRID_COLUMNS * GRID_ROWS - ACTIONS.length;
   ACTIONS.forEach((action, index) => {
     if (!expand && action.id === 'action:expand') return;
     // Ek ekranında 'Geri' kelimeyi bitirir: etiket seçimi bu tuşla kapanır.

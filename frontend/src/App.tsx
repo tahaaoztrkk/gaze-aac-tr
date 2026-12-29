@@ -366,11 +366,17 @@ export default function App() {
         </StatusBar>
 
         {practicing && <FreePracticeBanner />}
-        {block && trial && <StudyTarget study={study} block={block} trial={trial} />}
 
-        {/* Kısaltma solda, adaylar sağda: adaylar üst alanın bütün yüksekliğini kullanır. */}
+        {/*
+         * Kısaltma solda, adaylar sağda: adaylar üst alanın bütün yüksekliğini kullanır.
+         * Deneyde hedef cümle de sol sütunun başında durur, adayların üstünde değil:
+         * 6×2'de tuşun kısa kenarı büyüdüğü için ayrı satırdayken aday kutucuğu
+         * tuştan alçak kalıyordu (CandidateList.tsx). Aday listesi yoksa (A koşulu,
+         * serbest deneme) sol sütun bütün genişliği alır.
+         */}
         <div className="workspace">
-          <section className="composer">
+          <section className={`composer${lettersOnly ? ' composer--wide' : ''}`}>
+            {block && trial && <StudyTarget study={study} block={block} trial={trial} />}
             <p className="composer__label">{lettersOnly ? 'Metin' : 'Kısaltma'}</p>
             <p className="composer__value">{abbreviation || '—'}</p>
             <p className="composer__hint">

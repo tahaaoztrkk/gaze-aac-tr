@@ -227,22 +227,66 @@ button {
  * Kısaltma ile adaylar yan yana durur. Alt alta dizildiklerinde kısaltma
  * alanı ~110 px yiyordu ve küçük pencerelerde beş aday birkaç piksele
  * eziliyor, metin okunmuyordu.
+ *
+ * Sol sütun dar tutulur (6×2, 28 Aralık): beş adayın her biri en az bir harf
+ * tuşu kadar geniş olmalı ve 6×2'de tuşun eni pencerenin %15,2'si; beşi
+ * %76 eder. Sütun %22 iken 1280–1536 px pencerede aday tuştan dardı.
  */
 .workspace {
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
-  gap: 16px;
+  gap: 12px;
   padding-top: 4px;
 }
 
 .composer {
-  flex: 0 0 clamp(200px, 22%, 360px);
+  flex: 0 0 clamp(170px, 16%, 300px);
   min-width: 0;
   display: flex;
   flex-direction: column;
   padding: 6px 4px;
   overflow: hidden;
+}
+
+/* Aday listesi yokken (A koşulu, serbest deneme) yazılan metin bütün genişliği alır. */
+.composer--wide {
+  flex: 1 1 auto;
+}
+
+/*
+ * Sütun kısa: sığmayan önce ipucu ve geçmiş kesilir, hedef cümle ve kısaltma
+ * hiç ezilmez (ezilince satırları ipucunun üstüne biniyordu).
+ */
+.composer > * {
+  flex: none;
+}
+
+.composer > .composer__hint,
+.composer > .history {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Hedef cümle kısaltmanın üstünde; A ve B koşulunda aynı yerde, aynı boyda. */
+.composer .study-target {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0 0 6px;
+  margin-bottom: 6px;
+}
+
+.composer .study-target__text {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.composer:not(.composer--wide) .composer__value {
+  font-size: 28px;
+  min-height: 34px;
+  letter-spacing: 0.08em;
 }
 
 .composer__label {
