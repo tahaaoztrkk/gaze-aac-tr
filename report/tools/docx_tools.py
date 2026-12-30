@@ -166,7 +166,10 @@ def _merge_down(grid: DocxTable, values: Sequence[Sequence[str]]) -> None:
 
 def insert_figure(anchor: Paragraph, figure: Figure) -> None:
     """``anchor``'dan önce resim ve başlığı; ikisi aynı sayfada kalır."""
-    picture = new_before(anchor, "Figure")
+    # Resim paragrafı "Figure" stilini almaz: o stil şekil listesine (TOC \t "Figure;1") girer ve
+    # listede boş bir satır bırakır. Görünüşü aynı: Normal + ortalı.
+    picture = new_before(anchor)
+    picture.alignment = WD_ALIGN_PARAGRAPH.CENTER
     picture.add_run().add_picture(str(figure.path), width=Cm(figure.width_cm))
     picture.paragraph_format.keep_with_next = True
     caption = new_before(anchor, "Figure")
